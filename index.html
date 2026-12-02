@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gurbani & Kirtan App</title>
+    <title>Jagat-Pita — Gurbani, Audio, Video & Photos</title>
     <style>
         :root {
-            --primary: #d97706; /* Kesari / Saffron */
-            --dark-blue: #1e3a8a; /* Navy Blue */
+            --primary: #d97706;
+            --dark-blue: #1e3a8a;
             --bg-light: #fffbeb;
             --card-bg: #ffffff;
             --text-dark: #1f2937;
@@ -23,14 +23,13 @@
         body {
             background-color: var(--bg-light);
             color: var(--text-dark);
-            padding-bottom: 75px;
+            padding-bottom: 80px;
         }
 
-        /* Header */
         header {
             background: linear-gradient(135deg, var(--dark-blue), #172554);
             color: white;
-            padding: 18px 15px;
+            padding: 16px 15px;
             text-align: center;
             position: sticky;
             top: 0;
@@ -39,8 +38,8 @@
         }
 
         header h1 {
-            font-size: 1.4rem;
-            letter-spacing: 0.5px;
+            font-size: 1.35rem;
+            letter-spacing: 0.4px;
         }
 
         header p {
@@ -49,9 +48,8 @@
             margin-top: 3px;
         }
 
-        /* Main Container */
         .container {
-            max-width: 700px;
+            max-width: 720px;
             margin: 0 auto;
             padding: 15px;
         }
@@ -62,15 +60,14 @@
 
         .section.active {
             display: block;
-            animation: fadeIn 0.3s ease-in-out;
+            animation: fadeIn 0.25s ease-in-out;
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(5px); }
+            from { opacity: 0; transform: translateY(4px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Font Size Controls */
         .font-controls {
             display: flex;
             justify-content: flex-end;
@@ -88,11 +85,10 @@
             cursor: pointer;
         }
 
-        /* Cards */
         .card {
             background: var(--card-bg);
             border-radius: 12px;
-            padding: 18px;
+            padding: 16px;
             margin-bottom: 16px;
             box-shadow: 0 2px 6px rgba(0,0,0,0.08);
             border-left: 5px solid var(--primary);
@@ -101,12 +97,12 @@
         .card h3 {
             color: var(--dark-blue);
             margin-bottom: 10px;
-            font-size: 1.15rem;
+            font-size: 1.12rem;
         }
 
         .gurbani-text {
-            font-size: 1.25rem;
-            line-height: 1.8;
+            font-size: 20px;
+            line-height: 1.85;
             color: #111827;
             font-weight: 500;
         }
@@ -117,16 +113,15 @@
             color: #4b5563;
             border-top: 1px dashed #e5e7eb;
             padding-top: 8px;
+            line-height: 1.5;
         }
 
-        /* Audio Player */
         audio {
             width: 100%;
             margin-top: 10px;
             border-radius: 8px;
         }
 
-        /* Video Container (Responsive 16:9) */
         .video-wrapper {
             position: relative;
             padding-bottom: 56.25%;
@@ -134,6 +129,7 @@
             overflow: hidden;
             border-radius: 8px;
             margin-top: 10px;
+            background: #000;
         }
 
         .video-wrapper iframe {
@@ -145,7 +141,6 @@
             border: 0;
         }
 
-        /* Photo Gallery */
         .photo-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -171,9 +166,9 @@
             font-size: 0.85rem;
             text-align: center;
             color: var(--text-dark);
+            font-weight: 500;
         }
 
-        /* Bottom Navigation Bar */
         .bottom-nav {
             position: fixed;
             bottom: 0;
@@ -183,7 +178,7 @@
             display: flex;
             justify-content: space-around;
             padding: 10px 0;
-            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.12);
             z-index: 100;
         }
 
@@ -212,13 +207,13 @@
 <body>
 
     <header>
-        <h1>ੴ Gurbani & Kirtan</h1>
+        <h1>ੴ Jagat-Pita Gurbani App</h1>
         <p>Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh</p>
     </header>
 
     <div class="container">
 
-        <!-- 1. GURBANI PADHNE KA SECTION -->
+        <!-- 1. GURBANI SECTION -->
         <div id="gurbani" class="section active">
             <div class="font-controls">
                 <button class="font-btn" onclick="changeFontSize(-2)">A-</button>
@@ -234,11 +229,11 @@
                     ਆਦਿ ਸਚੁ ਜੁਗਾਦਿ ਸਚੁ ॥ ਹੈ ਭੀ ਸਚੁ ਨਾਨਕ ਹੋਸੀ ਭੀ ਸਚੁ ॥੧॥
                 </p>
                 <p class="meaning-text">
-                    <strong>Arth:</strong> Akal Purakh ek hai, uska naam satya hai, woh sabka rachanhara hai, nirbhay aur nirvair hai...
+                    <strong>Arth:</strong> Akal Purakh ek hai, uska naam satya hai, woh sabka rachanhara hai, nirbhay aur nirvair hai.
                 </p>
             </div>
 
-            <!-- Nayi Gurbani jodne ke liye upar wala card copy-paste karein -->
+            <!-- Gurbani Card 2 -->
             <div class="card">
                 <h3>ਸਲੋਕੁ (Salok)</h3>
                 <p class="gurbani-text">
@@ -246,58 +241,60 @@
                     ਦਿਵਸੁ ਰਾਤਿ ਦੁਇ ਦਾਈ ਦਾਇਆ ਖੇਲੈ ਸਗਲ ਜਗਤੁ ॥
                 </p>
                 <p class="meaning-text">
-                    <strong>Arth:</strong> Pawan (hawa) guru hai, paani pita hai aur badi dharti mata hai...
+                    <strong>Arth:</strong> Pawan guru hai, paani pita hai aur badi dharti mata hai.
                 </p>
             </div>
+
+            <!-- Nayi Gurbani add karne ke liye upar wala <div class="card">...</div> copy karke neeche paste karein -->
         </div>
 
-        <!-- 2. AUDIO SUNNE KA SECTION -->
+        <!-- 2. AUDIO SECTION -->
         <div id="audio" class="section">
             <div class="card">
-                <h3>Japji Sahib - Audio Paath</h3>
+                <h3>APNA_AUDIO_TITLE_1 (Jaise: Japji Sahib Paath)</h3>
                 <p style="font-size: 0.9rem; color: #555;">Niche play button dabakar sunein:</p>
-                <!-- Yahan apni MP3 file ka link dalein -->
-                <audio controls>
-                    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                <audio controls preload="none">
+                    <source src="APNA_MP3_LINK_1.mp3" type="audio/mpeg">
                     Aapka browser audio support nahi karta.
                 </audio>
             </div>
+
+            <!-- Naya Audio add karne ke liye upar wala <div class="card">...</div> copy karke neeche paste karein -->
         </div>
 
-        <!-- 3. VIDEO DEKHNE KA SECTION -->
+        <!-- 3. VIDEO SECTION -->
         <div id="videos" class="section">
-            <!-- Video Card 1 -->
             <div class="card">
-                <h3>Gurbani Kirtan Video</h3>
+                <h3>APNA_VIDEO_TITLE_1 (Jaise: Gurbani Kirtan)</h3>
                 <div class="video-wrapper">
-                    <!-- YouTube link mein 'watch?v=' ki jagah 'embed/' lagayein -->
-                    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+                    <!-- YouTube link ke watch?v= ke baad wala ID yahan dalein -->
+                    <iframe src="https://www.youtube.com/embed/APNA_YOUTUBE_VIDEO_ID_1" allowfullscreen></iframe>
                 </div>
             </div>
-            <!-- Naya Video dalne ke liye upar wala card copy karke YouTube ID badlein -->
+
+            <!-- Naya Video add karne ke liye upar wala <div class="card">...</div> copy karke neeche paste karein -->
         </div>
 
-        <!-- 4. PHOTOS GALLERY SECTION -->
+        <!-- 4. PHOTOS SECTION -->
         <div id="photos" class="section">
             <div class="photo-grid">
-                <!-- Photo 1 -->
                 <div class="photo-card">
-                    <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=500" alt="Darbar Sahib">
-                    <p>Sri Harmandir Sahib</p>
+                    <!-- Repo mein photo upload karke uska naam likhein, jaise photo1.jpg -->
+                    <img src="photo1.jpg" alt="APNA_PHOTO_CAPTION_1">
+                    <p>APNA_PHOTO_CAPTION_1</p>
                 </div>
 
-                <!-- Photo 2 -->
                 <div class="photo-card">
-                    <img src="https://images.unsplash.com/photo-1609947017136-9daf32a5eb16?w=500" alt="Gurbani Quote">
-                    <p>Waheguru Ji</p>
+                    <img src="photo2.jpg" alt="APNA_PHOTO_CAPTION_2">
+                    <p>APNA_PHOTO_CAPTION_2</p>
                 </div>
-                <!-- Nayi photo dalne ke liye upar wala photo-card copy karein -->
+
+                <!-- Nayi photo add karne ke liye upar wala <div class="photo-card">...</div> copy karke neeche paste karein -->
             </div>
         </div>
 
     </div>
 
-    <!-- Bottom Navigation -->
     <nav class="bottom-nav">
         <button class="nav-item active" onclick="showTab('gurbani', this)">
             <span>📖</span>
@@ -318,16 +315,14 @@
     </nav>
 
     <script>
-        // Tab switch karne ka function
         function showTab(tabId, btnElement) {
             document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
             document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
-            
+
             document.getElementById(tabId).classList.add('active');
             btnElement.classList.add('active');
         }
 
-        // Gurbani font size badhane/ghatane ka function
         let currentSize = 20;
         function changeFontSize(change) {
             currentSize += change;
