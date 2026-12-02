@@ -389,6 +389,41 @@ if(item.path){
  };
 
  card.append(fav);
+
+if(isAdmin){
+  const editContentBtn = document.createElement('button');
+  editContentBtn.textContent = 'Edit Content';
+  editContentBtn.onclick = async()=>{
+    const title = prompt('Edit title', item.title);
+    if(title === null || !title.trim()) return;
+    const description = prompt('Edit description', item.description || '');
+    if(description === null) return;
+    try{
+      await setDoc(doc(db,'content',item.id),{
+        title:title.trim(),
+        description
+      },{merge:true});
+      await loadContent();
+      status('Content updated');
+    }catch(e){status(e.message);}
+  };
+
+  const del = document.createElement('button');
+  del.textContent = 'Delete Content';
+  del.style.background = '#922B21';
+  del.style.color = 'white';
+  del.onclick = async()=>{
+    if(!confirm('Delete this content permanently?')) return;
+    try{
+      await deleteDoc(doc(db,'content',item.id));
+      await loadContent();
+      status('Content deleted');
+    }catch(e){status(e.message);}
+  };
+
+  card.append(editContentBtn,del);
+}
+
  root.append(card);
  }
 }
