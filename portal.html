@@ -1,107 +1,121 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width,initial-scale=1">
-<title>Jagat Pita Online</title>
-<link rel="icon" href="logo.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102820">
+<title>Jagat Pita – Divine Portal</title>
+<link rel="manifest" href="./manifest.json">
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#061713;
- color:#fff;
- font-family:Arial,sans-serif;
+ margin:0;background:#091b15;color:#fff;
+ font-family:system-ui,sans-serif;
 }
 header{
- padding:25px;
- text-align:center;
- background:#102822;
- color:#eac477;
+ padding:25px 15px;text-align:center;
+ background:#102820;border-bottom:1px solid #cda654;
 }
+h1,h2,h3{color:#eac77c}
 header img{
- width:90px;
- border-radius:50%;
- box-shadow:0 0 25px #c9a45466;
+ width:85px;height:85px;border-radius:50%;
+ object-fit:cover;border:2px solid #eac77c;
 }
-main{
- max-width:850px;
- margin:auto;
- padding:16px;
-}
+main{max-width:950px;margin:auto;padding:15px}
 section,article{
- background:#102822;
- padding:18px;
- border:1px solid #d4af3740;
- border-radius:16px;
- margin-bottom:16px;
+ background:#102820;border:1px solid #665a35;
+ border-radius:20px;padding:20px;margin:15px 0;
 }
-input,textarea,select,button{
- width:100%;
- padding:13px;
- margin:6px 0;
- border-radius:9px;
- font-size:16px;
+input,select,textarea,button{
+ width:100%;padding:14px;margin:7px 0;
+ border-radius:12px;font-size:16px;
 }
-input,textarea,select{
- background:#061713;
- color:white;
- border:1px solid #526c60;
+input,select,textarea{
+ background:#091b15;color:white;
+ border:1px solid #61776c;
 }
+textarea{min-height:110px}
 button{
- background:linear-gradient(120deg,#ffe4a1,#bd8c39);
- color:#071713;
- font-weight:bold;
- border:0;
- cursor:pointer;
+ background:linear-gradient(110deg,#ffe5a0,#bc8a36);
+ color:#091b15;border:0;font-weight:700;cursor:pointer;
 }
-h2,h3,a{color:#eac477}
-img,video,audio{max-width:100%}
-article img,video{width:100%;border-radius:12px}
-article p{white-space:pre-wrap}
+button:disabled{opacity:.5}
+a{color:#eac77c}
+.danger{background:#922b21;color:white}
+.secondary{background:#29483c;color:#ffe5a0}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:10px;
+}
+.stat{
+ background:#091b15;padding:15px;
+ border-radius:12px;text-align:center;
+}
+.stat strong{
+ display:block;color:#eac77c;font-size:25px;
+}
+.media{width:100%;max-height:450px;border-radius:12px}
+#status{
+ position:sticky;top:0;z-index:10;
+ background:#17392b;color:#ffe5a0;
+ padding:12px;border-radius:10px;
+ overflow-wrap:anywhere;
+}
+article p{white-space:pre-wrap;overflow-wrap:anywhere}
+footer{text-align:center;padding:25px;color:#eac77c}
 [hidden]{display:none!important}
-#status{overflow-wrap:anywhere;color:#eac477}
 </style>
 </head>
 <body>
+
 <header>
-<img src="logo.jpg" alt="Hari Logo">
-<h1>JAGAT PITA</h1>
+<img src="./guru.jpg" alt="Gurudev">
+<h1>जगत पिता</h1>
 <p>जय गुरुदेव • धन गुरुदेव</p>
-<a href="index.html">Back to Home</a>
+<a href="./index.html">Back to Home</a>
 </header>
 
 <main>
-<p id="status">Connecting...</p>
+<div id="status" role="status">Connecting...</div>
 
 <section id="account">
 <h2>Member Account</h2>
 <input id="name" placeholder="Your name">
 <input id="email" type="email" placeholder="Email">
-<input id="password" type="password"
-placeholder="Password (minimum 6 characters)">
+<input id="password" type="password" placeholder="Password">
 <input id="referrer" placeholder="Referral code (optional)">
 <button id="register">Create Account</button>
 <button id="login">Login</button>
-<button id="reset">Reset Password</button>
+<button id="reset" class="secondary">Reset Password</button>
 </section>
 
 <section id="profile" hidden>
 <h2>My Profile</h2>
-<p id="identity"></p>
+<p id="userEmail"></p>
 <p id="membership"></p>
 <button id="share">Share Referral Link</button>
-<button id="logout">Logout</button>
+<button id="logout" class="secondary">Logout</button>
 </section>
 
-<section id="premium" hidden>
+<section id="locked" hidden>
 <h2>Premium Membership</h2>
-<p>Subscription activation is pending.
-Online payments are not enabled yet.</p>
+<p>Premium membership is required to access the Divine Collection.</p>
+<p>Contact the administrator for membership activation.</p>
 </section>
 
-<section id="admin" hidden>
+<section id="dashboard" hidden>
+<h2>Admin Dashboard</h2>
+<div class="grid">
+<div class="stat"><strong id="total">0</strong>Total Content</div>
+<div class="stat"><strong id="members">0</strong>Member Profiles</div>
+<div class="stat"><strong id="paths">0</strong>Gurbani Path</div>
+<div class="stat"><strong id="mediaCount">0</strong>Media</div>
+</div>
+<button id="showMembers">View Members</button>
+<div id="memberList" hidden></div>
+</section>
+
+<section id="studio" hidden>
 <h2>Admin Studio</h2>
 <input id="title" placeholder="Content title">
 <select id="type">
@@ -110,8 +124,7 @@ Online payments are not enabled yet.</p>
 <option value="image">Divine Gallery</option>
 <option value="video">Gurbani Video</option>
 </select>
-<textarea id="description"
-placeholder="Gurbani text or description"></textarea>
+<textarea id="description" placeholder="Gurbani text or description"></textarea>
 <input id="media" type="url" placeholder="Paste HTTPS Media URL">
 <button id="publish">Publish Content</button>
 </section>
@@ -121,18 +134,26 @@ placeholder="Gurbani text or description"></textarea>
 <input id="search" placeholder="Search Gurbani...">
 <select id="filter">
 <option value="all">All Content</option>
-<option value="gurbani">Gurbani</option>
-<option value="audio">Music</option>
-<option value="image">Photos</option>
-<option value="video">Videos</option>
-<option value="saved">Favourites</option>
+<option value="gurbani">Gurbani Path</option>
+<option value="audio">Gurbani Music</option>
+<option value="image">Divine Gallery</option>
+<option value="video">Gurbani Video</option>
+<option value="saved">My Favourites</option>
 </select>
+<select id="sort">
+<option value="new">Newest First</option>
+<option value="old">Oldest First</option>
+<option value="az">Title A-Z</option>
+</select>
+<button id="refresh" class="secondary">Refresh Collection</button>
 <div id="collection"></div>
 </section>
 </main>
 
+<footer>जय गुरुदेव • धन गुरुदेव<br>Jagat Pita Divine Portal</footer>
+
 <script type="module">
-import {firebaseConfig} from './firebase-config.js?v=2';
+import {firebaseConfig} from './firebase-config.js?v=3';
 
 import {initializeApp}
 from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
@@ -140,243 +161,326 @@ from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
 import {
  getAuth,createUserWithEmailAndPassword,
  signInWithEmailAndPassword,signOut,
- onAuthStateChanged,sendPasswordResetEmail,
+ sendPasswordResetEmail,onAuthStateChanged,
  getIdTokenResult
 } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
 
 import {
- getFirestore,collection,addDoc,getDocs,
- doc,setDoc,deleteDoc,serverTimestamp
+ getFirestore,collection,doc,getDocs,
+ addDoc,setDoc,deleteDoc,serverTimestamp
 } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
 
 import {
- getStorage,ref,uploadBytes,getBlob,deleteObject
+ getStorage,ref,getBlob
 } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js';
 
-const $ = id => document.getElementById(id);
-const status = text => $('status').textContent = text;
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const storage=getStorage(app);
+const $=id=>document.getElementById(id);
+let isAdmin=false;
+let isMember=false;
+let items=[];
+let saved=new Set();
+let urls=[];
+let session=0;
 
-if(firebaseConfig.apiKey.startsWith('YOUR_')){
- status('Firebase setup required. Add your project configuration.');
- throw new Error('Firebase not configured');
+function status(msg){
+ $('status').textContent=msg;
 }
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-const storage = getStorage(app);
-
-let items = [];
-let saved = new Set();
-let isAdmin = false;
-let urls = [];
-
-const incoming = new URLSearchParams(location.search).get('ref');
-if(incoming) $('referrer').value = incoming;
+function show(id,visible){
+ $(id).hidden=!visible;
+}
 
 function action(id,fn){
- $(id).onclick = async () => {
-  $(id).disabled = true;
+ $(id).onclick=async()=>{
+  $(id).disabled=true;
   try{await fn()}
   catch(e){status(e.message)}
-  finally{$(id).disabled = false}
+  finally{$(id).disabled=false}
  };
 }
 
-action('register',async()=>{
- const name = $('name').value.trim();
- const referral = $('referrer').value.trim();
- if(!name) throw new Error('Enter your name');
+function email(){
+ const value=$('email').value.trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))
+ throw new Error('Enter a valid email address');
+ return value;
+}
 
- const result = await createUserWithEmailAndPassword(
- auth,$('email').value,$('password').value);
+function safeURL(value){
+ const url=new URL(value);
+ if(url.protocol!=='https:')
+ throw new Error('Use HTTPS media URL');
+ return url.href;
+}
+
+$('referrer').value=
+ new URLSearchParams(location.search).get('ref')||'';
+
+action('register',async()=>{
+ const name=$('name').value.trim();
+ const address=email();
+ const password=$('password').value;
+ if(!name)throw new Error('Enter your name');
+ if(password.length<6)
+ throw new Error('Minimum 6 character password');
+
+ const result=await createUserWithEmailAndPassword(
+ auth,address,password);
 
  await setDoc(doc(db,'users',result.user.uid),{
- name:name,
- referrer:referral === result.user.uid ? '' : referral,
+ name,
+ referrer:$('referrer').value.trim(),
  createdAt:serverTimestamp()
  });
-
  status('Account created successfully');
 });
 
 action('login',async()=>{
  await signInWithEmailAndPassword(
- auth,$('email').value,$('password').value);
+ auth,email(),$('password').value);
+ $('password').value='';
 });
 
 action('reset',async()=>{
- await sendPasswordResetEmail(auth,$('email').value);
- status('Password reset email requested');
+ await sendPasswordResetEmail(auth,email());
+ status('Password reset email sent');
 });
 
-action('logout',async()=>await signOut(auth));
+action('logout',async()=>{
+ await signOut(auth);
+});
 
 action('share',async()=>{
- const url = new URL(location.href);
- url.search = '';
+ const url=new URL(location.href);
+ url.search='';
  url.searchParams.set('ref',auth.currentUser.uid);
+ if(navigator.share){
+ await navigator.share({
+ title:'Jagat Pita',url:url.href
+ });
+ }else{
  await navigator.clipboard.writeText(url.href);
  status('Referral link copied');
+ }
 });
 
 onAuthStateChanged(auth,async user=>{
- try{
- items = [];
+ const current=++session;
+ isAdmin=false;
+ isMember=false;
+ items=[];
  saved.clear();
- urls.forEach(URL.revokeObjectURL);
- urls = [];
- $('collection').replaceChildren();
+ render();
 
- $('account').hidden = !!user;
- $('profile').hidden = !user;
- $('library').hidden = true;
- $('admin').hidden = true;
- $('premium').hidden = true;
+ show('account',!user);
+ show('profile',!!user);
+ for(const id of ['dashboard','studio','library','locked'])
+ show(id,false);
 
  if(!user){
- status('Please register or login');
+ status('Welcome to Jagat Pita');
  return;
  }
 
- const token = await getIdTokenResult(user,true);
- isAdmin = token.claims.admin === true;
- const premium = token.claims.premium === true || isAdmin;
+ try{
+ const token=await getIdTokenResult(user,true);
+ if(current!==session)return;
 
- $('identity').textContent = user.email;
- $('membership').textContent =
- isAdmin ? 'Administrator' :
- premium ? 'Premium Member' : 'Free Account';
+ isAdmin=token.claims.admin===true;
+ isMember=isAdmin||token.claims.premium===true;
 
- $('admin').hidden = !isAdmin;
- $('premium').hidden = premium;
- $('library').hidden = !premium;
+ $('userEmail').textContent=user.email;
+ $('membership').textContent=isAdmin
+ ?'Administrator'
+ :isMember?'Premium Member':'Free Member';
 
- if(premium) await loadContent();
+ show('dashboard',isAdmin);
+ show('studio',isAdmin);
+ show('library',isMember);
+ show('locked',!isMember);
+
  status('Welcome to Jagat Pita');
+
+ if(isMember)await loadContent();
+ if(isAdmin)await loadMembers(false);
+
  }catch(e){status(e.message)}
 });
 
-action('publish',async()=>{
-  if(!isAdmin) throw new Error('Admin access required');
+async function loadContent(){
+ const uid=auth.currentUser.uid;
+ const current=session;
 
-  const title = $('title').value.trim();
-  const type = $('type').value;
-  const description = $('description').value;
-  const mediaUrl = $('media').value.trim();
+ const [content,fav]=await Promise.all([
+ getDocs(collection(db,'content')),
+ getDocs(collection(db,'users',uid,'favourites'))
+ ]);
 
-  if(!title) throw new Error('Enter title');
+ if(current!==session)return;
 
-  if(type !== 'gurbani'){
-    if(!mediaUrl) throw new Error('Enter media URL');
-    if(new URL(mediaUrl).protocol !== 'https:')
-      throw new Error('Use HTTPS URL');
-  }
+ items=content.docs.map(d=>({ ...d.data(),id:d.id }));
+ saved=new Set(fav.docs.map(d=>d.id));
 
-  await addDoc(collection(db,'content'),{
-    title,type,description,
-    path:'',
-    mediaUrl:type === 'gurbani' ? '' : mediaUrl,
-    createdAt:serverTimestamp()
-  });
+ $('total').textContent=items.length;
+ $('paths').textContent=
+ items.filter(x=>x.type==='gurbani').length;
+ $('mediaCount').textContent=
+ items.filter(x=>x.type!=='gurbani').length;
 
-  $('title').value = '';
-  $('description').value = '';
-  $('media').value = '';
-  await loadContent();
-  status('Content published');
+ render();
+}
+
+async function loadMembers(display){
+ if(!isAdmin)return;
+ const current=session;
+ const result=await getDocs(collection(db,'users'));
+ if(current!==session)return;
+
+ $('members').textContent=result.size;
+ const root=$('memberList');
+ root.replaceChildren();
+
+ if(display){
+ for(const d of result.docs){
+ const row=document.createElement('article');
+ const name=document.createElement('h3');
+ name.textContent=d.data().name||'Member';
+ const uid=document.createElement('p');
+ uid.textContent='UID: '+d.id;
+ const referral=document.createElement('p');
+ referral.textContent='Referrer: '+(d.data().referrer||'None');
+ row.append(name,uid,referral);
+ root.append(row);
+ }
+ show('memberList',true);
+ }
+}
+
+action('showMembers',async()=>{
+ if(!$('memberList').hidden){
+ show('memberList',false);
+ }else await loadMembers(true);
 });
 
-async function loadContent(){
- const uid = auth.currentUser.uid;
- const result = await getDocs(collection(db,'content'));
- items = result.docs.map(d=>({id:d.id,...d.data()}));
+action('publish',async()=>{
+ if(!isAdmin)throw new Error('Admin access required');
 
- const fav = await getDocs(
- collection(db,'users',uid,'favourites'));
+ const title=$('title').value.trim();
+ const type=$('type').value;
+ const description=$('description').value.trim();
+ const mediaUrl=$('media').value.trim();
 
- saved = new Set(fav.docs.map(d=>d.id));
- render();
+ if(!title)throw new Error('Enter content title');
+ if(type==='gurbani'&&!description)
+ throw new Error('Enter Gurbani text');
+
+ if(type!=='gurbani'&&!mediaUrl)
+ throw new Error('Enter media URL');
+
+ await addDoc(collection(db,'content'),{
+ title,type,description,
+ mediaUrl:type==='gurbani'?'':safeURL(mediaUrl),
+ path:'',
+ createdAt:serverTimestamp()
+ });
+
+ $('title').value='';
+ $('description').value='';
+ $('media').value='';
+ status('Content published successfully');
+ await loadContent();
+});
+
+function button(label,fn,style=''){
+ const b=document.createElement('button');
+ b.textContent=label;
+ b.className=style;
+ b.onclick=async()=>{
+ b.disabled=true;
+ try{await fn()}
+ catch(e){status(e.message)}
+ finally{b.disabled=false}
+ };
+ return b;
+}
+
+function mediaElement(item,url){
+ const tag=item.type==='image'?'img':item.type;
+ if(!['img','audio','video'].includes(tag))return null;
+ const el=document.createElement(tag);
+ el.src=url;
+ el.className='media';
+ if(tag==='img'){
+ el.alt=item.title;
+ el.loading='lazy';
+ }else{
+ el.controls=true;
+ el.preload='none';
+ }
+ el.onerror=()=>status('Media could not load. Check its direct URL.');
+ return el;
 }
 
 function render(){
  urls.forEach(URL.revokeObjectURL);
- urls = [];
- const root = $('collection');
+ urls=[];
+ const root=$('collection');
  root.replaceChildren();
 
- const q = $('search').value.toLowerCase();
- const filter = $('filter').value;
+ const query=$('search').value.toLowerCase().trim();
+ const filter=$('filter').value;
+ const sort=$('sort').value;
 
- for(const item of items){
- if(!item.title.toLowerCase().includes(q)) continue;
- if(filter === 'saved' && !saved.has(item.id)) continue;
- if(filter !== 'all' && filter !== 'saved'
- && item.type !== filter) continue;
+ const list=[...items].sort((a,b)=>{
+ if(sort==='az')
+ return (a.title||'').localeCompare(b.title||'');
+ const at=a.createdAt?.seconds||0;
+ const bt=b.createdAt?.seconds||0;
+ return sort==='old'?at-bt:bt-at;
+ });
 
- const card = document.createElement('article');
- const h = document.createElement('h3');
- h.textContent = item.title;
- card.append(h);
+ for(const item of list){
+ if(!((item.title||'')+' '+(item.description||''))
+ .toLowerCase().includes(query))continue;
 
- const p = document.createElement('p');
- p.textContent = item.description || '';
- card.append(p);
+ if(filter==='saved'&&!saved.has(item.id))continue;
+ if(filter!=='all'&&filter!=='saved'&&item.type!==filter)
+ continue;
+
+ const card=document.createElement('article');
+ const h=document.createElement('h3');
+ h.textContent=item.title||'Untitled';
+ const p=document.createElement('p');
+ p.textContent=item.description||'';
+ card.append(h,p);
 
  if(item.mediaUrl){
-  try{
-    const url = new URL(item.mediaUrl);
-    if(url.protocol === 'https:'){
-      const media = document.createElement(
-        item.type === 'image' ? 'img' : item.type
-      );
-      media.src = url.href;
-      media.style.maxWidth = '100%';
-      if(item.type === 'image'){
-        media.alt = item.title;
-        media.loading = 'lazy';
-      }else{
-        media.controls = true;
-        media.preload = 'none';
-      }
-      card.append(media);
-    }
-  }catch(e){}
-}
-if(item.path){
- const play = document.createElement('button');
- play.textContent = 'Open Media';
- play.onclick = async()=>{
  try{
- play.disabled = true;
- const blob = await getBlob(
+ const media=mediaElement(item,safeURL(item.mediaUrl));
+ if(media)card.append(media);
+ }catch(e){status(e.message)}
+ }else if(item.path){
+ card.append(button('Open Media',async()=>{
+ const blob=await getBlob(
  ref(storage,item.path),100*1024*1024);
- if(!card.isConnected) return;
- const url = URL.createObjectURL(blob);
+ if(!card.isConnected)return;
+ const url=URL.createObjectURL(blob);
  urls.push(url);
-
- const media = document.createElement(
- item.type === 'image' ? 'img' : item.type);
- media.src = url;
- if(item.type !== 'image') media.controls = true;
- else media.alt = item.title;
- play.replaceWith(media);
- }catch(e){
- status(e.message);
- play.disabled = false;
- }
- };
- card.append(play);
+ const media=mediaElement(item,url);
+ if(media)card.append(media);
+ }));
  }
 
- const fav = document.createElement('button');
- fav.textContent = saved.has(item.id)
- ? 'Remove Favourite' : 'Save Favourite';
+ card.append(button(
+ saved.has(item.id)?'Remove Favourite':'Save Favourite',
+ async()=>{
+ const target=doc(db,'users',auth.currentUser.uid,
+ 'favourites',item.id);
 
- fav.onclick = async()=>{
- try{
- const target = doc(db,'users',
- auth.currentUser.uid,'favourites',item.id);
  if(saved.has(item.id)){
  await deleteDoc(target);
  saved.delete(item.id);
@@ -385,51 +489,50 @@ if(item.path){
  saved.add(item.id);
  }
  render();
- }catch(e){status(e.message)}
- };
+ }));
 
- card.append(fav);
+ if(isAdmin){
+ card.append(button('Edit Content',async()=>{
+ const title=prompt('Content title',item.title);
+ if(title===null||!title.trim())return;
 
-if(isAdmin){
-  const editContentBtn = document.createElement('button');
-  editContentBtn.textContent = 'Edit Content';
-  editContentBtn.onclick = async()=>{
-    const title = prompt('Edit title', item.title);
-    if(title === null || !title.trim()) return;
-    const description = prompt('Edit description', item.description || '');
-    if(description === null) return;
-    try{
-      await setDoc(doc(db,'content',item.id),{
-        title:title.trim(),
-        description
-      },{merge:true});
-      await loadContent();
-      status('Content updated');
-    }catch(e){status(e.message);}
-  };
+ const description=prompt(
+ 'Description',item.description||'');
+ if(description===null)return;
 
-  const del = document.createElement('button');
-  del.textContent = 'Delete Content';
-  del.style.background = '#922B21';
-  del.style.color = 'white';
-  del.onclick = async()=>{
-    if(!confirm('Delete this content permanently?')) return;
-    try{
-      await deleteDoc(doc(db,'content',item.id));
-      await loadContent();
-      status('Content deleted');
-    }catch(e){status(e.message);}
-  };
+ const update={title:title.trim(),description};
 
-  card.append(editContentBtn,del);
-}
+ if(item.type!=='gurbani'){
+ const url=prompt('Media URL',item.mediaUrl||'');
+ if(url===null)return;
+ if(url.trim())update.mediaUrl=safeURL(url.trim());
+ }
+
+ await setDoc(doc(db,'content',item.id),update,{merge:true});
+ await loadContent();
+ status('Content updated');
+ }));
+
+ card.append(button('Delete Content',async()=>{
+ if(!confirm('Delete this content permanently?'))return;
+ await deleteDoc(doc(db,'content',item.id));
+ await loadContent();
+ status('Content deleted');
+ },'danger'));
+ }
 
  root.append(card);
  }
+
+ if(!root.children.length)
+ root.textContent='No content found';
 }
 
-$('search').oninput = render;
-$('filter').onchange = render;
+$('search').oninput=render;
+$('filter').onchange=render;
+$('sort').onchange=render;
+action('refresh',loadContent);
+
 </script>
 </body>
 </html>
