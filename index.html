@@ -1,407 +1,956 @@
+
 <!DOCTYPE html>
-<html lang="pa">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jagat-Pita — Gurbani, Audio, Video & Photos</title>
-    <style>
-        :root {
-            --primary: #d97706;
-            --dark-blue: #1e3a8a;
-            --bg-light: #fffbeb;
-            --card-bg: #ffffff;
-            --text-dark: #1f2937;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b13">
+<title>Jagat Pita | Gurbani</title>
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+:root{
+ --gold:#eac477;
+ --bg:#080b13;
+ --panel:#121824;
+ --muted:#a1a7b5;
+}
+body{
+ background:var(--bg);
+ color:white;
+ font-family:Arial,sans-serif;
+ padding-bottom:95px;
+}
+button,input,textarea,select{
+ font:inherit;
+}
+button{
+ cursor:pointer;
+}
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:20px;
+ position:sticky;
+ top:0;
+ z-index:20;
+ background:#080b13ed;
+ backdrop-filter:blur(20px);
+ border-bottom:1px solid #ffffff10;
+}
+.brand{
+ color:var(--gold);
+ font-size:22px;
+ font-weight:bold;
+ letter-spacing:2px;
+}
+.logo{
+ font-size:35px;
+ color:var(--gold);
+}
+.gold-btn{
+ background:linear-gradient(135deg,#ffe4a1,#b98330);
+ color:#15100a;
+ border:none;
+ padding:13px 22px;
+ border-radius:12px;
+ font-weight:bold;
+}
+.hero{
+ min-height:420px;
+ padding:45px 22px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ background:
+ radial-gradient(ellipse at top,#78501d70,transparent 65%),
+ linear-gradient(160deg,#171c2a,#080b13);
+ position:relative;
+ overflow:hidden;
+}
+.hero-symbol{
+ font-size:100px;
+ color:var(--gold);
+ text-shadow:0 0 50px #eac47780;
+ animation:glow 4s infinite alternate;
+}
+@keyframes glow{
+ from{transform:scale(1);opacity:.8}
+ to{transform:scale(1.07);opacity:1}
+}
+.hero h1{
+ font-size:clamp(35px,8vw,65px);
+ letter-spacing:5px;
+ margin:20px 0 10px;
+ color:var(--gold);
+}
+.hero p{
+ color:#c4c7d0;
+ line-height:1.7;
+ margin-bottom:25px;
+}
+.eyebrow{
+ color:var(--gold);
+ letter-spacing:4px;
+ font-size:11px;
+}
+section{
+ padding:22px;
+ animation:appear .5s ease;
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(10px)}
+ to{opacity:1;transform:translateY(0)}
+}
+h2{
+ margin-bottom:18px;
+ font-size:23px;
+}
+h3{
+ margin-bottom:10px;
+}
+.muted{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.6;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:14px;
+}
+.tile{
+ min-height:145px;
+ border:1px solid #eac47725;
+ background:linear-gradient(145deg,#222737,#10141e);
+ border-radius:18px;
+ padding:20px 14px;
+ color:white;
+ text-align:left;
+ transition:.3s;
+}
+.tile:hover{
+ transform:translateY(-4px);
+ border-color:var(--gold);
+}
+.tile span{
+ display:block;
+ font-size:32px;
+ margin-bottom:16px;
+}
+.panel{
+ background:var(--panel);
+ border:1px solid #ffffff12;
+ padding:20px;
+ border-radius:18px;
+ margin-bottom:15px;
+}
+.panel p{
+ line-height:1.8;
+}
+input,textarea,select{
+ width:100%;
+ background:#080b13;
+ border:1px solid #ffffff25;
+ border-radius:10px;
+ padding:14px;
+ color:white;
+ margin:8px 0;
+}
+textarea{
+ min-height:140px;
+ resize:vertical;
+}
+audio,video{
+ width:100%;
+ margin-top:15px;
+}
+.media-image{
+ width:100%;
+ border-radius:14px;
+ max-height:400px;
+ object-fit:contain;
+ background:#080b13;
+}
+nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ z-index:30;
+ background:#101521f5;
+ backdrop-filter:blur(20px);
+ display:flex;
+ justify-content:space-around;
+ padding:12px 4px 18px;
+ border-top:1px solid #eac47730;
+}
+nav button{
+ background:none;
+ border:none;
+ color:#a1a7b5;
+ font-size:11px;
+ flex:1;
+}
+nav span{
+ display:block;
+ font-size:23px;
+ margin-bottom:5px;
+}
+nav button.active{
+ color:var(--gold);
+}
+.page{
+ display:none;
+}
+.page.active{
+ display:block;
+}
+.price{
+ font-size:35px;
+ color:var(--gold);
+ margin:15px 0;
+}
+.tag{
+ display:inline-block;
+ color:var(--gold);
+ background:#eac47715;
+ padding:7px 12px;
+ border-radius:20px;
+ font-size:11px;
+ margin-bottom:12px;
+}
+.outline-btn{
+ background:transparent;
+ color:var(--gold);
+ border:1px solid #eac47760;
+ padding:10px 15px;
+ border-radius:10px;
+ margin-top:12px;
+}
+.full{
+ width:100%;
+ margin-top:12px;
+}
+.notice{
+ padding:12px;
+ background:#eac47710;
+ border-left:3px solid var(--gold);
+ color:#d6c8ad;
+ font-size:12px;
+ line-height:1.6;
+ margin-bottom:18px;
+}
+#toast{
+ position:fixed;
+ bottom:100px;
+ left:50%;
+ transform:translateX(-50%);
+ background:#eac477;
+ color:#111;
+ padding:12px 20px;
+ border-radius:12px;
+ z-index:100;
+ display:none;
+ max-width:90%;
+}
+footer{
+ text-align:center;
+ color:var(--muted);
+ font-size:12px;
+ padding:25px;
+}
+@media(min-width:800px){
+ main{max-width:1100px;margin:auto}
+ .grid{grid-template-columns:repeat(4,1fr)}
+}
+</style>
 
-        body {
-            background-color: var(--bg-light);
-            color: var(--text-dark);
-            padding-bottom: 80px;
-        }
+<link rel="icon" href="logo.jpg">
+<style>
+:root {
+ --bg:#061713;
+ --panel:#102822;
+ --gold:#eac477;
+}
+#jagatWelcome {
+ position:fixed;
+ inset:0;
+ z-index:999999;
+ background:radial-gradient(#194238,#020a08);
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:20px;
+}
+#jagatWelcome img {
+ width:85%;
+ max-width:380px;
+ max-height:70vh;
+ object-fit:contain;
+ border-radius:14px;
+ box-shadow:0 0 35px #d4af3755;
+ animation:jagatIntro 2s ease;
+}
+#jagatWelcome h1 {
+ color:#eac477;
+ font-size:25px;
+ margin-top:22px;
+ letter-spacing:3px;
+ animation:jagatIntro 2s ease;
+}
+#jagatWelcome p {
+ color:#eac477;
+ margin-top:12px;
+}
+@keyframes jagatIntro {
+ from {opacity:0;transform:scale(.94)}
+ to {opacity:1;transform:scale(1)}
+}
+.jagatLogo {
+ width:44px;
+ height:44px;
+ border-radius:50%;
+ object-fit:cover;
+ vertical-align:middle;
+ margin-right:8px;
+}
+</style>
 
-        header {
-            background: linear-gradient(135deg, var(--dark-blue), #172554);
-            color: white;
-            padding: 16px 15px;
-            text-align: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-        }
-
-        header h1 {
-            font-size: 1.35rem;
-            letter-spacing: 0.4px;
-        }
-
-        header p {
-            font-size: 0.85rem;
-            color: #fcd34d;
-            margin-top: 3px;
-        }
-
-        .container {
-            max-width: 720px;
-            margin: 0 auto;
-            padding: 15px;
-        }
-
-        .section {
-            display: none;
-        }
-
-        .section.active {
-            display: block;
-            animation: fadeIn 0.25s ease-in-out;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .font-controls {
-            display: flex;
-            justify-content: flex-end;
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-
-        .font-btn {
-            background: var(--dark-blue);
-            color: white;
-            border: none;
-            padding: 6px 12px;
-            border-radius: 6px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 16px;
-            margin-bottom: 16px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-            border-left: 5px solid var(--primary);
-        }
-
-        .card h3 {
-            color: var(--dark-blue);
-            margin-bottom: 10px;
-            font-size: 1.12rem;
-        }
-
-        .gurbani-text {
-            font-size: 20px;
-            line-height: 1.85;
-            color: #111827;
-            font-weight: 500;
-        }
-
-        .meaning-text {
-            margin-top: 10px;
-            font-size: 0.95rem;
-            color: #4b5563;
-            border-top: 1px dashed #e5e7eb;
-            padding-top: 8px;
-            line-height: 1.5;
-        }
-
-        audio {
-            width: 100%;
-            margin-top: 10px;
-            border-radius: 8px;
-        }
-
-        .video-wrapper {
-            position: relative;
-            padding-bottom: 56.25%;
-            height: 0;
-            overflow: hidden;
-            border-radius: 8px;
-            margin-top: 10px;
-            background: #000;
-        }
-
-        .video-wrapper iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
-
-        .photo-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-            gap: 12px;
-        }
-
-        .photo-card {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-
-        .photo-card img {
-            width: 100%;
-            height: 170px;
-            object-fit: cover;
-            display: block;
-        }
-
-        .photo-card p {
-            padding: 8px;
-            font-size: 0.85rem;
-            text-align: center;
-            color: var(--text-dark);
-            font-weight: 500;
-        }
-
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: white;
-            display: flex;
-            justify-content: space-around;
-            padding: 10px 0;
-            box-shadow: 0 -2px 10px rgba(0,0,0,0.12);
-            z-index: 100;
-        }
-
-        .nav-item {
-            background: none;
-            border: none;
-            color: #6b7280;
-            font-size: 0.8rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            cursor: pointer;
-            font-weight: 600;
-        }
-
-        .nav-item span {
-            font-size: 1.3rem;
-            margin-bottom: 2px;
-        }
-
-        .nav-item.active {
-            color: var(--primary);
-        }
-    </style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#061713">
 </head>
+
 <body>
+<div id="jagatWelcome">
+ <img src="guru.jpg" alt="Guru Ravidas Ji Maharaj">
+ <h1>WELCOME TO<br>JAGAT PITA APP</h1>
+ <p>जय गुरुदेव • धन गुरुदेव</p>
+</div>
+<script>
+setTimeout(function(){
+ const screen = document.getElementById('jagatWelcome');
+ if(screen) screen.remove();
+},4000);
 
-    <header>
-        <h1>ੴ Jagat-Pita Gurbani App</h1>
-        <p>Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh</p>
-    </header>
-
-    <div class="container">
-
-        <!-- 1. GURBANI SECTION -->
-        <div id="gurbani" class="section active">
-            <div class="font-controls">
-                <button class="font-btn" onclick="changeFontSize(-2)">A-</button>
-                <button class="font-btn" onclick="changeFontSize(2)">A+</button>
-            </div>
-
-            <!-- Gurbani Card 1 -->
-            <div class="card">
-                <h3>ਮੂਲ ਮੰਤਰ (Mool Mantar)</h3>
-                <p class="gurbani-text">
-                    ੴ ਸਤਿ ਨਾਮੁ ਕਰਤਾ ਪੁਰਖੁ ਨਿਰਭਉ ਨਿਰਵੈਰੁ ਅਕਾਲ ਮੂਰਤਿ ਅਜੂਨੀ ਸੈਭੰ ਗੁਰ ਪ੍ਰਸਾਦਿ ॥<br>
-                    ॥ ਜਪੁ ॥<br>
-                    ਆਦਿ ਸਚੁ ਜੁਗਾਦਿ ਸਚੁ ॥ ਹੈ ਭੀ ਸਚੁ ਨਾਨਕ ਹੋਸੀ ਭੀ ਸਚੁ ॥੧॥
-                </p>
-                <p class="meaning-text">
-                    <strong>Arth:</strong> Akal Purakh ek hai, uska naam satya hai, woh sabka rachanhara hai, nirbhay aur nirvair hai.
-                </p>
-            </div>
-
-            <!-- Gurbani Card 2 -->
-            <div class="card">
-                <h3>ਸਲੋਕੁ (Salok)</h3>
-                <p class="gurbani-text">
-                    ਪਵਣੁ ਗੁਰੂ ਪਾਣੀ ਪਿਤਾ ਮਾਤਾ ਧਰਤਿ ਮਹਤੁ ॥<br>
-                    ਦਿਵਸੁ ਰਾਤਿ ਦੁਇ ਦਾਈ ਦਾਇਆ ਖੇਲੈ ਸਗਲ ਜਗਤੁ ॥
-                </p>
-                <p class="meaning-text">
-                    <strong>Arth:</strong> Pawan guru hai, paani pita hai aur badi dharti mata hai.
-                </p>
-            </div>
-
-            <!-- Nayi Gurbani add karne ke liye upar wala <div class="card">...</div> copy karke neeche paste karein -->
-        </div>
-
-        <!-- 2. AUDIO SECTION -->
-        <div id="audio" class="section">
-            <div class="card">
-                <h3>APNA_AUDIO_TITLE_1 (Jaise: Japji Sahib Paath)</h3>
-                <p style="font-size: 0.9rem; color: #555;">Niche play button dabakar sunein:</p>
-                <audio controls preload="none">
-                    <source src="APNA_MP3_LINK_1.mp3" type="audio/mpeg">
-                    Aapka browser audio support nahi karta.
-                </audio>
-            </div>
-
-            <!-- Naya Audio add karne ke liye upar wala <div class="card">...</div> copy karke neeche paste karein -->
-        </div>
-
-        <!-- 3. VIDEO SECTION -->
-        <div id="videos" class="section">
-            <div class="card">
-                <h3>APNA_VIDEO_TITLE_1 (Jaise: Gurbani Kirtan)</h3>
-                <div class="video-wrapper">
-                    <!-- YouTube link ke watch?v= ke baad wala ID yahan dalein -->
-                    <iframe src="https://www.youtube.com/embed/APNA_YOUTUBE_VIDEO_ID_1" allowfullscreen></iframe>
-                </div>
-            </div>
-
-            <!-- Naya Video add karne ke liye upar wala <div class="card">...</div> copy karke neeche paste karein -->
-        </div>
-
-        <!-- 4. PHOTOS SECTION -->
-        <div id="photos" class="section">
-            <div class="photo-grid">
-                <div class="photo-card">
-                    <!-- Repo mein photo upload karke uska naam likhein, jaise photo1.jpg -->
-                    <img src="photo1.jpg" alt="APNA_PHOTO_CAPTION_1">
-                    <p>APNA_PHOTO_CAPTION_1</p>
-                </div>
-
-                <div class="photo-card">
-                    <img src="photo2.jpg" alt="APNA_PHOTO_CAPTION_2">
-                    <p>APNA_PHOTO_CAPTION_2</p>
-                </div>
-
-                <!-- Nayi photo add karne ke liye upar wala <div class="photo-card">...</div> copy karke neeche paste karein -->
-            </div>
-        </div>
-
-    </div>
-
-    <nav class="bottom-nav">
-        <button class="nav-item active" onclick="showTab('gurbani', this)">
-            <span>📖</span>
-            Gurbani
-        </button>
-        <button class="nav-item" onclick="showTab('audio', this)">
-            <span>🎧</span>
-            Sunein
-        </button>
-        <button class="nav-item" onclick="showTab('videos', this)">
-            <span>🎬</span>
-            Videos
-        </button>
-        <button class="nav-item" onclick="showTab('photos', this)">
-            <span>🖼️</span>
-            Photos
-        </button>
-    </nav>
-
-    <script>
-        function showTab(tabId, btnElement) {
-            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
-            document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
-
-            document.getElementById(tabId).classList.add('active');
-            btnElement.classList.add('active');
-        }
-
-        let currentSize = 20;
-        function changeFontSize(change) {
-            currentSize += change;
-            if (currentSize < 14) currentSize = 14;
-            if (currentSize > 36) currentSize = 36;
-            document.querySelectorAll('.gurbani-text').forEach(el => {
-                el.style.fontSize = currentSize + 'px';
-            });
-        }
-    </script>
-<script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
-
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-  const firebaseConfig = {
-    apiKey: "AIzaSyCw6QMZyrdKOJZXpiku7YWf76wj7TGulnE",
-    authDomain: "jagat-pita.firebaseapp.com",
-    projectId: "jagat-pita",
-    storageBucket: "jagat-pita.firebasestorage.app",
-    messagingSenderId: "1047799633303",
-    appId: "1:1047799633303:web:95f6b626205a05418fa0d2",
-    measurementId: "G-MYH4Z0VLX4"
-  };
-
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
+document.addEventListener('DOMContentLoaded',function(){
+ const brand = document.querySelector('.brand');
+ if(brand){
+ brand.textContent = 'JAGAT PITA';
+ const logo = document.createElement('img');
+ logo.src = 'logo.jpg';
+ logo.alt = 'Hari Logo';
+ logo.className = 'jagatLogo';
+ brand.prepend(logo);
+ }
+});
 </script>
-    <script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
 
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-  const firebaseConfig = {
-    apiKey: "AIzaSyCw6QMZyrdKOJZXpiku7YWf76wj7TGulnE",
-    authDomain: "jagat-pita.firebaseapp.com",
-    projectId: "jagat-pita",
-    storageBucket: "jagat-pita.firebasestorage.app",
-    messagingSenderId: "1047799633303",
-    appId: "1:1047799633303:web:95f6b626205a05418fa0d2",
-    measurementId: "G-MYH4Z0VLX4"
+
+<header>
+ <div class="brand">ੴ JAGAT PITA</div>
+ <button class="gold-btn" onclick="showPage('account')">
+ Account
+ </button>
+</header>
+
+<main>
+
+<!-- HOME -->
+
+<div id="home" class="page active">
+
+ <div class="hero">
+  <div class="eyebrow">THE DIVINE EXPERIENCE</div>
+  <div class="hero-symbol">ੴ</div>
+  <h1>JAGAT PITA</h1>
+  <p>Gurbani • Kirtan • Simran<br>
+  A journey towards spiritual peace.</p>
+  <button class="gold-btn" onclick="showPage('music')">
+   ▶ Explore Gurbani
+  </button>
+ </div>
+
+ <section>
+  <div class="panel" style="text-align:center">
+   <div class="eyebrow">WAHEGURU</div>
+   <h2 style="margin-top:15px;color:#eac477">
+    ਵਾਹਿਗੁਰੂ ਜੀ ਕਾ ਖਾਲਸਾ<br>
+    ਵਾਹਿਗੁਰੂ ਜੀ ਕੀ ਫਤਹਿ
+   </h2>
+   <p class="muted">Welcome to Jagat Pita</p>
+  </div>
+
+  <h2>Explore Collection</h2>
+
+  <div class="grid">
+
+   <button class="tile" onclick="showPage('music')">
+    <span>🎧</span>
+    <h3>Gurbani Music</h3>
+    <small class="muted">Shabad & Kirtan</small>
+   </button>
+
+   <button class="tile" onclick="showPage('gurbani')">
+    <span>📖</span>
+    <h3>Gurbani Path</h3>
+    <small class="muted">Read & Reflect</small>
+   </button>
+
+   <button class="tile" onclick="showPage('photos')">
+    <span>🖼️</span>
+    <h3>Divine Gallery</h3>
+    <small class="muted">Sacred Moments</small>
+   </button>
+
+   <button class="tile" onclick="showPage('videos')">
+    <span>🎬</span>
+    <h3>Gurbani Videos</h3>
+    <small class="muted">Kirtan & Katha</small>
+   </button>
+
+   <button class="tile" onclick="showPage('premium')">
+    <span>👑</span>
+    <h3>Premium</h3>
+    <small class="muted">Membership</small>
+   </button>
+
+   <button class="tile" onclick="showPage('refer')">
+    <span>🎁</span>
+    <h3>Refer & Earn</h3>
+    <small class="muted">Referral Dashboard</small>
+   </button>
+
+   <button class="tile" onclick="showPage('favorites')">
+    <span>♡</span>
+    <h3>Favourites</h3>
+    <small class="muted">Saved Collection</small>
+   </button>
+
+   <button class="tile" onclick="showPage('admin')">
+    <span>⚙️</span>
+    <h3>Admin Studio</h3>
+    <small class="muted">Content Management</small>
+   </button>
+
+  </div>
+ </section>
+</div>
+
+<!-- MUSIC -->
+
+<section id="music" class="page">
+ <div class="eyebrow">DIVINE AUDIO</div>
+ <h2>🎧 Gurbani Music</h2>
+ <input placeholder="Search Shabad or Kirtan..."
+ oninput="render('music',this.value)">
+ <div id="musicList"></div>
+</section>
+
+<!-- GURBANI -->
+
+<section id="gurbani" class="page">
+ <div class="eyebrow">SACRED WORDS</div>
+ <h2>📖 Gurbani Path</h2>
+ <input placeholder="Search Gurbani..."
+ oninput="render('gurbani',this.value)">
+ <div id="gurbaniList"></div>
+</section>
+
+<!-- PHOTOS -->
+
+<section id="photos" class="page">
+ <div class="eyebrow">SACRED MOMENTS</div>
+ <h2>🖼️ Photo Gallery</h2>
+ <div id="photosList"></div>
+</section>
+
+<!-- VIDEOS -->
+
+<section id="videos" class="page">
+ <div class="eyebrow">DIVINE CINEMA</div>
+ <h2>🎬 Gurbani Videos</h2>
+ <div id="videosList"></div>
+</section>
+
+<!-- ACCOUNT -->
+
+<section id="account" class="page">
+ <h2>My Account</h2>
+
+ <div class="notice">
+  Demo registration only. Real authentication
+  will require a secure backend.
+ </div>
+
+ <div class="panel">
+  <h3>Create Account</h3>
+  <input id="username" placeholder="Your name">
+  <input id="email" type="email" placeholder="Email address">
+
+  <button class="gold-btn full" onclick="register()">
+   Create Demo Profile
+  </button>
+
+  <button class="outline-btn full" onclick="logout()">
+   Logout
+  </button>
+ </div>
+
+ <div class="panel" id="profile"></div>
+
+ <button class="gold-btn full" onclick="showPage('premium')">
+  View Membership
+ </button>
+</section>
+
+<!-- SUBSCRIPTION -->
+
+<section id="premium" class="page">
+ <div class="eyebrow">EXCLUSIVE MEMBERSHIP</div>
+ <h2>👑 Jagat Pita Premium</h2>
+
+ <div class="notice">
+  Sample subscription prices.
+  No real payment will be collected.
+ </div>
+
+ <div class="panel">
+  <span class="tag">MONTHLY PLAN</span>
+  <h3>Premium Monthly</h3>
+  <div class="price">₹49 <small class="muted">/month</small></div>
+  <p>✓ Gurbani Music</p>
+  <p>✓ Video Collection</p>
+  <p>✓ Photo Gallery</p>
+  <p>✓ Gurbani Reading</p>
+  <button class="gold-btn full" onclick="subscribe('Monthly')">
+   Preview Monthly Plan
+  </button>
+ </div>
+
+ <div class="panel">
+  <span class="tag">ANNUAL PLAN</span>
+  <h3>Premium Yearly</h3>
+  <div class="price">₹499 <small class="muted">/year</small></div>
+  <p>✓ All Premium Features</p>
+  <p>✓ Complete Media Library</p>
+  <p>✓ Future Content Updates</p>
+  <button class="gold-btn full" onclick="subscribe('Yearly')">
+   Preview Yearly Plan
+  </button>
+ </div>
+</section>
+
+<!-- REFERRAL -->
+
+<section id="refer" class="page">
+ <h2>🎁 Refer & Earn</h2>
+
+ <div class="notice">
+  Referral dashboard preview. Real rewards,
+  verification and payouts are not connected.
+ </div>
+
+ <div class="panel">
+  <p class="muted">Total Demo Rewards</p>
+  <div class="price">₹0.00</div>
+  <p>Successful referrals: 0</p>
+ </div>
+
+ <div class="panel">
+  <h3>Your Referral Code</h3>
+  <input id="refcode" readonly value="Register first">
+  <button class="gold-btn full" onclick="copyReferral()">
+   Copy Referral Code
+  </button>
+ </div>
+</section>
+
+<!-- FAVORITES -->
+
+<section id="favorites" class="page">
+ <h2>♡ My Favourites</h2>
+ <div id="favoritesList"></div>
+</section>
+
+<!-- ADMIN -->
+
+<section id="admin" class="page">
+ <div class="eyebrow">CREATOR STUDIO</div>
+ <h2>⚙️ Admin Dashboard</h2>
+
+ <div class="notice">
+  Local demo studio. This is not a secured
+  public admin panel. Content is saved only
+  in this browser.
+ </div>
+
+ <div class="panel">
+  <h3>Add New Content</h3>
+
+  <select id="category" onchange="updateFields()">
+   <option value="gurbani">Gurbani Text</option>
+   <option value="music">Gurbani Music</option>
+   <option value="photos">Photo</option>
+   <option value="videos">Video</option>
+  </select>
+
+  <input id="contentTitle" placeholder="Content title">
+
+  <textarea id="contentText"
+   placeholder="Write Gurbani here..."></textarea>
+
+  <input id="mediaUrl" type="url"
+   placeholder="Direct HTTPS media URL"
+   style="display:none">
+
+  <button class="gold-btn full" onclick="addContent()">
+   Publish Locally
+  </button>
+ </div>
+
+ <h2>Manage Content</h2>
+ <div id="adminList"></div>
+</section>
+
+<footer>
+ ੴ JAGAT PITA<br><br>
+ Gurbani • Peace • Devotion<br><br>
+ © Jagat Pita
+</footer>
+
+</main>
+
+<nav>
+ <button data-page="home" class="active" onclick="showPage('home')">
+  <span>⌂</span>Home
+ </button>
+ <button data-page="music" onclick="showPage('music')">
+  <span>♫</span>Music
+ </button>
+ <button data-page="gurbani" onclick="showPage('gurbani')">
+  <span>📖</span>Gurbani
+ </button>
+ <button data-page="videos" onclick="showPage('videos')">
+  <span>▷</span>Videos
+ </button>
+ <button data-page="account" onclick="showPage('account')">
+  <span>♙</span>Profile
+ </button>
+</nav>
+
+<div id="toast"></div>
+
+<script>
+
+function readStorage(key,fallback){
+ try{
+  return JSON.parse(localStorage.getItem(key)) ?? fallback;
+ }catch{
+  return fallback;
+ }
+}
+
+let content = readStorage("jp_content",[]);
+let favorites = readStorage("jp_favorites",[]);
+let user = readStorage("jp_user",null);
+
+function save(){
+ localStorage.setItem("jp_content",JSON.stringify(content));
+ localStorage.setItem("jp_favorites",JSON.stringify(favorites));
+ localStorage.setItem("jp_user",JSON.stringify(user));
+}
+
+function toast(message){
+ const el=document.getElementById("toast");
+ el.textContent=message;
+ el.style.display="block";
+ setTimeout(()=>el.style.display="none",2500);
+}
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.remove("active");
+ });
+
+ document.querySelectorAll("audio,video").forEach(m=>m.pause());
+
+ document.getElementById(id).classList.add("active");
+
+ document.querySelectorAll("nav button").forEach(b=>{
+  b.classList.toggle("active",b.dataset.page===id);
+ });
+
+ renderAll();
+ window.scrollTo(0,0);
+}
+
+function updateFields(){
+ const type=document.getElementById("category").value;
+ document.getElementById("contentText").style.display=
+ type==="gurbani"?"block":"none";
+ document.getElementById("mediaUrl").style.display=
+ type==="gurbani"?"none":"block";
+}
+
+function addContent(){
+ const type=document.getElementById("category").value;
+ const title=document.getElementById("contentTitle").value.trim();
+ const text=document.getElementById("contentText").value.trim();
+ const url=document.getElementById("mediaUrl").value.trim();
+
+ if(!title){
+  toast("Please enter a title");
+  return;
+ }
+
+ if(type==="gurbani"&&!text){
+  toast("Please write Gurbani");
+  return;
+ }
+
+ if(type!=="gurbani"){
+  try{
+   if(new URL(url).protocol!=="https:")throw Error();
+  }catch{
+   toast("Enter a valid HTTPS media URL");
+   return;
+  }
+ }
+
+ content.unshift({
+  id:Date.now().toString(),
+  type,
+  title,
+  text,
+  url
+ });
+
+ save();
+ renderAll();
+
+ document.getElementById("contentTitle").value="";
+ document.getElementById("contentText").value="";
+ document.getElementById("mediaUrl").value="";
+
+ toast("Content saved locally");
+}
+
+function createCard(item){
+ const card=document.createElement("div");
+ card.className="panel";
+
+ const heading=document.createElement("h3");
+ heading.textContent=item.title;
+ card.appendChild(heading);
+
+ if(item.type==="gurbani"){
+  const p=document.createElement("p");
+  p.textContent=item.text;
+  p.style.whiteSpace="pre-wrap";
+  p.style.fontSize="21px";
+  card.appendChild(p);
+ }
+
+ if(item.type==="music"||item.type==="videos"){
+  const media=document.createElement(
+   item.type==="music"?"audio":"video"
+  );
+  media.controls=true;
+  media.preload="none";
+  media.src=item.url;
+  card.appendChild(media);
+ }
+
+ if(item.type==="photos"){
+  const img=document.createElement("img");
+  img.src=item.url;
+  img.alt=item.title;
+  img.loading="lazy";
+  img.className="media-image";
+  card.appendChild(img);
+ }
+
+ const btn=document.createElement("button");
+ btn.className="outline-btn";
+ btn.textContent=favorites.includes(item.id)
+  ?"♥ Saved":"♡ Add to Favourites";
+
+ btn.onclick=()=>{
+  if(favorites.includes(item.id)){
+   favorites=favorites.filter(id=>id!==item.id);
+  }else{
+   favorites.push(item.id);
+  }
+  save();
+  renderAll();
+ };
+
+ card.appendChild(btn);
+ return card;
+}
+
+function render(type,search=""){
+ const list=document.getElementById(type+"List");
+ if(!list)return;
+
+ list.replaceChildren();
+
+ const items=content.filter(item=>
+  item.type===type &&
+  item.title.toLowerCase().includes(search.toLowerCase())
+ );
+
+ if(!items.length){
+  const p=document.createElement("p");
+  p.className="muted";
+  p.textContent="No content available yet.";
+  list.appendChild(p);
+ }
+
+ items.forEach(item=>list.appendChild(createCard(item)));
+}
+
+function renderFavorites(){
+ const list=document.getElementById("favoritesList");
+ list.replaceChildren();
+
+ const items=content.filter(item=>favorites.includes(item.id));
+
+ if(!items.length){
+  list.textContent="Your saved collection will appear here.";
+ }
+
+ items.forEach(item=>list.appendChild(createCard(item)));
+}
+
+function renderAdmin(){
+ const list=document.getElementById("adminList");
+ list.replaceChildren();
+
+ content.forEach(item=>{
+  const card=document.createElement("div");
+  card.className="panel";
+
+  const title=document.createElement("h3");
+  title.textContent=item.title;
+
+  const btn=document.createElement("button");
+  btn.className="outline-btn";
+  btn.textContent="Delete";
+
+  btn.onclick=()=>{
+   if(!confirm("Delete this content?"))return;
+   content=content.filter(c=>c.id!==item.id);
+   favorites=favorites.filter(id=>id!==item.id);
+   save();
+   renderAll();
   };
 
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
-    </script>
-    <script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
+  card.append(title,btn);
+  list.appendChild(card);
+ });
+}
 
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-  const firebaseConfig = {
-    apiKey: "AIzaSyCw6QMZyrdKOJZXpiku7YWf76wj7TGulnE",
-    authDomain: "jagat-pita.firebaseapp.com",
-    projectId: "jagat-pita",
-    storageBucket: "jagat-pita.firebasestorage.app",
-    messagingSenderId: "1047799633303",
-    appId: "1:1047799633303:web:95f6b626205a05418fa0d2",
-    measurementId: "G-MYH4Z0VLX4"
-  };
+function register(){
+ const name=document.getElementById("username").value.trim();
+ const email=document.getElementById("email").value.trim();
 
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
+ if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+  toast("Enter name and valid email");
+  return;
+ }
+
+ user={
+  name,
+  email,
+  plan:"Not subscribed",
+  referral:"JP"+Math.random().toString(36)
+   .slice(2,8).toUpperCase()
+ };
+
+ save();
+ renderProfile();
+ toast("Demo profile created");
+}
+
+function renderProfile(){
+ const profile=document.getElementById("profile");
+
+ profile.textContent=user
+  ?"Welcome, "+user.name+" | "+user.plan
+  :"No profile registered.";
+
+ document.getElementById("refcode").value=
+  user?user.referral:"Register first";
+}
+
+function logout(){
+ user=null;
+ save();
+ renderProfile();
+ toast("Logged out");
+}
+
+function subscribe(plan){
+ if(!user){
+  showPage("account");
+  toast("Create a demo profile first");
+  return;
+ }
+
+ user.plan=plan+" — Demo";
+ save();
+ renderProfile();
+ toast("Demo plan selected. No payment taken.");
+}
+
+async function copyReferral(){
+ if(!user){
+  toast("Register first");
+  return;
+ }
+
+ try{
+  await navigator.clipboard.writeText(user.referral);
+  toast("Referral code copied");
+ }catch{
+  toast("Select and copy the referral code manually");
+ }
+}
+
+function renderAll(){
+ ["music","gurbani","photos","videos"].forEach(t=>render(t));
+ renderFavorites();
+ renderAdmin();
+ renderProfile();
+}
+
+renderAll();
+
+</script>
+
+<a id="jagatOnlinePortal" href="portal.html"
+style="position:fixed;right:16px;bottom:100px;
+z-index:100;background:#eac477;color:#061713;
+padding:14px;border-radius:30px;
+font-weight:bold;text-decoration:none">
+Online Membership
+</a>
+<script>
+if('serviceWorker' in navigator){
+ navigator.serviceWorker.register('./sw.js')
+ .catch(console.error);
+}
 </script>
 </body>
-    
 </html>

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1">
+<title>Jagat Pita Online</title>
+<link rel="icon" href="logo.jpg">
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#061713;
+ color:#fff;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:25px;
+ text-align:center;
+ background:#102822;
+ color:#eac477;
+}
+header img{
+ width:90px;
+ border-radius:50%;
+ box-shadow:0 0 25px #c9a45466;
+}
+main{
+ max-width:850px;
+ margin:auto;
+ padding:16px;
+}
+section,article{
+ background:#102822;
+ padding:18px;
+ border:1px solid #d4af3740;
+ border-radius:16px;
+ margin-bottom:16px;
+}
+input,textarea,select,button{
+ width:100%;
+ padding:13px;
+ margin:6px 0;
+ border-radius:9px;
+ font-size:16px;
+}
+input,textarea,select{
+ background:#061713;
+ color:white;
+ border:1px solid #526c60;
+}
+button{
+ background:linear-gradient(120deg,#ffe4a1,#bd8c39);
+ color:#071713;
+ font-weight:bold;
+ border:0;
+ cursor:pointer;
+}
+h2,h3,a{color:#eac477}
+img,video,audio{max-width:100%}
+article img,video{width:100%;border-radius:12px}
+article p{white-space:pre-wrap}
+[hidden]{display:none!important}
+#status{overflow-wrap:anywhere;color:#eac477}
+</style>
+</head>
+<body>
+<header>
+<img src="logo.jpg" alt="Hari Logo">
+<h1>JAGAT PITA</h1>
+<p>जय गुरुदेव • धन गुरुदेव</p>
+<a href="index.html">Back to Home</a>
+</header>
+
+<main>
+<p id="status">Connecting...</p>
+
+<section id="account">
+<h2>Member Account</h2>
+<input id="name" placeholder="Your name">
+<input id="email" type="email" placeholder="Email">
+<input id="password" type="password"
+placeholder="Password (minimum 6 characters)">
+<input id="referrer" placeholder="Referral code (optional)">
+<button id="register">Create Account</button>
+<button id="login">Login</button>
+<button id="reset">Reset Password</button>
+</section>
+
+<section id="profile" hidden>
+<h2>My Profile</h2>
+<p id="identity"></p>
+<p id="membership"></p>
+<button id="share">Share Referral Link</button>
+<button id="logout">Logout</button>
+</section>
+
+<section id="premium" hidden>
+<h2>Premium Membership</h2>
+<p>Subscription activation is pending.
+Online payments are not enabled yet.</p>
+</section>
+
+<section id="admin" hidden>
+<h2>Admin Studio</h2>
+<input id="title" placeholder="Content title">
+<select id="type">
+<option value="gurbani">Gurbani Path</option>
+<option value="audio">Gurbani Music</option>
+<option value="image">Divine Gallery</option>
+<option value="video">Gurbani Video</option>
+</select>
+<textarea id="description"
+placeholder="Gurbani text or description"></textarea>
+<input id="media" type="file"
+accept="image/*,audio/*,video/*">
+<button id="publish">Publish Content</button>
+</section>
+
+<section id="library" hidden>
+<h2>Divine Collection</h2>
+<input id="search" placeholder="Search Gurbani...">
+<select id="filter">
+<option value="all">All Content</option>
+<option value="gurbani">Gurbani</option>
+<option value="audio">Music</option>
+<option value="image">Photos</option>
+<option value="video">Videos</option>
+<option value="saved">Favourites</option>
+</select>
+<div id="collection"></div>
+</section>
+</main>
+
+<script type="module">
+import {firebaseConfig} from './firebase-config.js';
+
+import {initializeApp}
+from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+
+import {
+ getAuth,createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,signOut,
+ onAuthStateChanged,sendPasswordResetEmail,
+ getIdTokenResult
+} from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+
+import {
+ getFirestore,collection,addDoc,getDocs,
+ doc,setDoc,deleteDoc,serverTimestamp
+} from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+import {
+ getStorage,ref,uploadBytes,getBlob,deleteObject
+} from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js';
+
+const $ = id => document.getElementById(id);
+const status = text => $('status').textContent = text;
+
+if(firebaseConfig.apiKey.startsWith('YOUR_')){
+ status('Firebase setup required. Add your project configuration.');
+ throw new Error('Firebase not configured');
+}
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const storage = getStorage(app);
+
+let items = [];
+let saved = new Set();
+let isAdmin = false;
+let urls = [];
+
+const incoming = new URLSearchParams(location.search).get('ref');
+if(incoming) $('referrer').value = incoming;
+
+function action(id,fn){
+ $(id).onclick = async () => {
+  $(id).disabled = true;
+  try{await fn()}
+  catch(e){status(e.message)}
+  finally{$(id).disabled = false}
+ };
+}
+
+action('register',async()=>{
+ const name = $('name').value.trim();
+ const referral = $('referrer').value.trim();
+ if(!name) throw new Error('Enter your name');
+
+ const result = await createUserWithEmailAndPassword(
+ auth,$('email').value,$('password').value);
+
+ await setDoc(doc(db,'users',result.user.uid),{
+ name:name,
+ referrer:referral === result.user.uid ? '' : referral,
+ createdAt:serverTimestamp()
+ });
+
+ status('Account created successfully');
+});
+
+action('login',async()=>{
+ await signInWithEmailAndPassword(
+ auth,$('email').value,$('password').value);
+});
+
+action('reset',async()=>{
+ await sendPasswordResetEmail(auth,$('email').value);
+ status('Password reset email requested');
+});
+
+action('logout',async()=>await signOut(auth));
+
+action('share',async()=>{
+ const url = new URL(location.href);
+ url.search = '';
+ url.searchParams.set('ref',auth.currentUser.uid);
+ await navigator.clipboard.writeText(url.href);
+ status('Referral link copied');
+});
+
+onAuthStateChanged(auth,async user=>{
+ try{
+ items = [];
+ saved.clear();
+ urls.forEach(URL.revokeObjectURL);
+ urls = [];
+ $('collection').replaceChildren();
+
+ $('account').hidden = !!user;
+ $('profile').hidden = !user;
+ $('library').hidden = true;
+ $('admin').hidden = true;
+ $('premium').hidden = true;
+
+ if(!user){
+ status('Please register or login');
+ return;
+ }
+
+ const token = await getIdTokenResult(user,true);
+ isAdmin = token.claims.admin === true;
+ const premium = token.claims.premium === true || isAdmin;
+
+ $('identity').textContent = user.email;
+ $('membership').textContent =
+ isAdmin ? 'Administrator' :
+ premium ? 'Premium Member' : 'Free Account';
+
+ $('admin').hidden = !isAdmin;
+ $('premium').hidden = premium;
+ $('library').hidden = !premium;
+
+ if(premium) await loadContent();
+ status('Welcome to Jagat Pita');
+ }catch(e){status(e.message)}
+});
+
+action('publish',async()=>{
+ if(!isAdmin) throw new Error('Admin access required');
+
+ const title = $('title').value.trim();
+ const type = $('type').value;
+ const description = $('description').value;
+ const file = $('media').files[0];
+
+ if(!title) throw new Error('Enter title');
+ if(type !== 'gurbani' && !file)
+ throw new Error('Choose a media file');
+
+ let path = '';
+
+ if(type !== 'gurbani'){
+ if(!file.type.startsWith(type+'/'))
+ throw new Error('Incorrect media type');
+
+ if(file.size > 100*1024*1024)
+ throw new Error('Maximum file size is 100 MB');
+
+ path = 'media/'+crypto.randomUUID();
+ await uploadBytes(ref(storage,path),file,{
+ contentType:file.type
+ });
+ }
+
+ try{
+ await addDoc(collection(db,'content'),{
+ title,type,description,path,
+ createdAt:serverTimestamp()
+ });
+ }catch(e){
+ if(path) await deleteObject(ref(storage,path));
+ throw e;
+ }
+
+ $('title').value = '';
+ $('description').value = '';
+ $('media').value = '';
+ await loadContent();
+ status('Content published');
+});
+
+async function loadContent(){
+ const uid = auth.currentUser.uid;
+ const result = await getDocs(collection(db,'content'));
+ items = result.docs.map(d=>({id:d.id,...d.data()}));
+
+ const fav = await getDocs(
+ collection(db,'users',uid,'favourites'));
+
+ saved = new Set(fav.docs.map(d=>d.id));
+ render();
+}
+
+function render(){
+ urls.forEach(URL.revokeObjectURL);
+ urls = [];
+ const root = $('collection');
+ root.replaceChildren();
+
+ const q = $('search').value.toLowerCase();
+ const filter = $('filter').value;
+
+ for(const item of items){
+ if(!item.title.toLowerCase().includes(q)) continue;
+ if(filter === 'saved' && !saved.has(item.id)) continue;
+ if(filter !== 'all' && filter !== 'saved'
+ && item.type !== filter) continue;
+
+ const card = document.createElement('article');
+ const h = document.createElement('h3');
+ h.textContent = item.title;
+ card.append(h);
+
+ const p = document.createElement('p');
+ p.textContent = item.description || '';
+ card.append(p);
+
+ if(item.path){
+ const play = document.createElement('button');
+ play.textContent = 'Open Media';
+ play.onclick = async()=>{
+ try{
+ play.disabled = true;
+ const blob = await getBlob(
+ ref(storage,item.path),100*1024*1024);
+ if(!card.isConnected) return;
+ const url = URL.createObjectURL(blob);
+ urls.push(url);
+
+ const media = document.createElement(
+ item.type === 'image' ? 'img' : item.type);
+ media.src = url;
+ if(item.type !== 'image') media.controls = true;
+ else media.alt = item.title;
+ play.replaceWith(media);
+ }catch(e){
+ status(e.message);
+ play.disabled = false;
+ }
+ };
+ card.append(play);
+ }
+
+ const fav = document.createElement('button');
+ fav.textContent = saved.has(item.id)
+ ? 'Remove Favourite' : 'Save Favourite';
+
+ fav.onclick = async()=>{
+ try{
+ const target = doc(db,'users',
+ auth.currentUser.uid,'favourites',item.id);
+ if(saved.has(item.id)){
+ await deleteDoc(target);
+ saved.delete(item.id);
+ }else{
+ await setDoc(target,{savedAt:serverTimestamp()});
+ saved.add(item.id);
+ }
+ render();
+ }catch(e){status(e.message)}
+ };
+
+ card.append(fav);
+ root.append(card);
+ }
+}
+
+$('search').oninput = render;
+$('filter').onchange = render;
+</script>
+</body>
+</html>
