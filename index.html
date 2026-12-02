@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gurbani & Kirtan App</title>
+    <style>
+        :root {
+            --primary: #d97706; /* Kesari / Saffron */
+            --dark-blue: #1e3a8a; /* Navy Blue */
+            --bg-light: #fffbeb;
+            --card-bg: #ffffff;
+            --text-dark: #1f2937;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            padding-bottom: 75px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--dark-blue), #172554);
+            color: white;
+            padding: 18px 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            font-size: 1.4rem;
+            letter-spacing: 0.5px;
+        }
+
+        header p {
+            font-size: 0.85rem;
+            color: #fcd34d;
+            margin-top: 3px;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Font Size Controls */
+        .font-controls {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .font-btn {
+            background: var(--dark-blue);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--primary);
+        }
+
+        .card h3 {
+            color: var(--dark-blue);
+            margin-bottom: 10px;
+            font-size: 1.15rem;
+        }
+
+        .gurbani-text {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: #111827;
+            font-weight: 500;
+        }
+
+        .meaning-text {
+            margin-top: 10px;
+            font-size: 0.95rem;
+            color: #4b5563;
+            border-top: 1px dashed #e5e7eb;
+            padding-top: 8px;
+        }
+
+        /* Audio Player */
+        audio {
+            width: 100%;
+            margin-top: 10px;
+            border-radius: 8px;
+        }
+
+        /* Video Container (Responsive 16:9) */
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Photo Gallery */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 12px;
+        }
+
+        .photo-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-card p {
+            padding: 8px;
+            font-size: 0.85rem;
+            text-align: center;
+            color: var(--text-dark);
+        }
+
+        /* Bottom Navigation Bar */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        .nav-item {
+            background: none;
+            border: none;
+            color: #6b7280;
+            font-size: 0.8rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .nav-item span {
+            font-size: 1.3rem;
+            margin-bottom: 2px;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ੴ Gurbani & Kirtan</h1>
+        <p>Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh</p>
+    </header>
+
+    <div class="container">
+
+        <!-- 1. GURBANI PADHNE KA SECTION -->
+        <div id="gurbani" class="section active">
+            <div class="font-controls">
+                <button class="font-btn" onclick="changeFontSize(-2)">A-</button>
+                <button class="font-btn" onclick="changeFontSize(2)">A+</button>
+            </div>
+
+            <!-- Gurbani Card 1 -->
+            <div class="card">
+                <h3>ਮੂਲ ਮੰਤਰ (Mool Mantar)</h3>
+                <p class="gurbani-text">
+                    ੴ ਸਤਿ ਨਾਮੁ ਕਰਤਾ ਪੁਰਖੁ ਨਿਰਭਉ ਨਿਰਵੈਰੁ ਅਕਾਲ ਮੂਰਤਿ ਅਜੂਨੀ ਸੈਭੰ ਗੁਰ ਪ੍ਰਸਾਦਿ ॥<br>
+                    ॥ ਜਪੁ ॥<br>
+                    ਆਦਿ ਸਚੁ ਜੁਗਾਦਿ ਸਚੁ ॥ ਹੈ ਭੀ ਸਚੁ ਨਾਨਕ ਹੋਸੀ ਭੀ ਸਚੁ ॥੧॥
+                </p>
+                <p class="meaning-text">
+                    <strong>Arth:</strong> Akal Purakh ek hai, uska naam satya hai, woh sabka rachanhara hai, nirbhay aur nirvair hai...
+                </p>
+            </div>
+
+            <!-- Nayi Gurbani jodne ke liye upar wala card copy-paste karein -->
+            <div class="card">
+                <h3>ਸਲੋਕੁ (Salok)</h3>
+                <p class="gurbani-text">
+                    ਪਵਣੁ ਗੁਰੂ ਪਾਣੀ ਪਿਤਾ ਮਾਤਾ ਧਰਤਿ ਮਹਤੁ ॥<br>
+                    ਦਿਵਸੁ ਰਾਤਿ ਦੁਇ ਦਾਈ ਦਾਇਆ ਖੇਲੈ ਸਗਲ ਜਗਤੁ ॥
+                </p>
+                <p class="meaning-text">
+                    <strong>Arth:</strong> Pawan (hawa) guru hai, paani pita hai aur badi dharti mata hai...
+                </p>
+            </div>
+        </div>
+
+        <!-- 2. AUDIO SUNNE KA SECTION -->
+        <div id="audio" class="section">
+            <div class="card">
+                <h3>Japji Sahib - Audio Paath</h3>
+                <p style="font-size: 0.9rem; color: #555;">Niche play button dabakar sunein:</p>
+                <!-- Yahan apni MP3 file ka link dalein -->
+                <audio controls>
+                    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                    Aapka browser audio support nahi karta.
+                </audio>
+            </div>
+        </div>
+
+        <!-- 3. VIDEO DEKHNE KA SECTION -->
+        <div id="videos" class="section">
+            <!-- Video Card 1 -->
+            <div class="card">
+                <h3>Gurbani Kirtan Video</h3>
+                <div class="video-wrapper">
+                    <!-- YouTube link mein 'watch?v=' ki jagah 'embed/' lagayein -->
+                    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+                </div>
+            </div>
+            <!-- Naya Video dalne ke liye upar wala card copy karke YouTube ID badlein -->
+        </div>
+
+        <!-- 4. PHOTOS GALLERY SECTION -->
+        <div id="photos" class="section">
+            <div class="photo-grid">
+                <!-- Photo 1 -->
+                <div class="photo-card">
+                    <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=500" alt="Darbar Sahib">
+                    <p>Sri Harmandir Sahib</p>
+                </div>
+
+                <!-- Photo 2 -->
+                <div class="photo-card">
+                    <img src="https://images.unsplash.com/photo-1609947017136-9daf32a5eb16?w=500" alt="Gurbani Quote">
+                    <p>Waheguru Ji</p>
+                </div>
+                <!-- Nayi photo dalne ke liye upar wala photo-card copy karein -->
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="showTab('gurbani', this)">
+            <span>📖</span>
+            Gurbani
+        </button>
+        <button class="nav-item" onclick="showTab('audio', this)">
+            <span>🎧</span>
+            Sunein
+        </button>
+        <button class="nav-item" onclick="showTab('videos', this)">
+            <span>🎬</span>
+            Videos
+        </button>
+        <button class="nav-item" onclick="showTab('photos', this)">
+            <span>🖼️</span>
+            Photos
+        </button>
+    </nav>
+
+    <script>
+        // Tab switch karne ka function
+        function showTab(tabId, btnElement) {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            btnElement.classList.add('active');
+        }
+
+        // Gurbani font size badhane/ghatane ka function
+        let currentSize = 20;
+        function changeFontSize(change) {
+            currentSize += change;
+            if (currentSize < 14) currentSize = 14;
+            if (currentSize > 36) currentSize = 36;
+            document.querySelectorAll('.gurbani-text').forEach(el => {
+                el.style.fontSize = currentSize + 'px';
+            });
+        }
+    </script>
+
+</body>
+</html>
