@@ -112,8 +112,7 @@ Online payments are not enabled yet.</p>
 </select>
 <textarea id="description"
 placeholder="Gurbani text or description"></textarea>
-<input id="media" type="file"
-accept="image/*,audio/*,video/*">
+<input id="media" type="url" placeholder="Paste HTTPS Media URL">
 <button id="publish">Publish Content</button>
 </section>
 
@@ -259,47 +258,33 @@ onAuthStateChanged(auth,async user=>{
 });
 
 action('publish',async()=>{
- if(!isAdmin) throw new Error('Admin access required');
+  if(!isAdmin) throw new Error('Admin access required');
 
- const title = $('title').value.trim();
- const type = $('type').value;
- const description = $('description').value;
- const file = $('media').files[0];
+  const title = $('title').value.trim();
+  const type = $('type').value;
+  const description = $('description').value;
+  const mediaUrl = $('media').value.trim();
 
- if(!title) throw new Error('Enter title');
- if(type !== 'gurbani' && !file)
- throw new Error('Choose a media file');
+  if(!title) throw new Error('Enter title');
 
- let path = '';
+  if(type !== 'gurbani'){
+    if(!mediaUrl) throw new Error('Enter media URL');
+    if(new URL(mediaUrl).protocol !== 'https:')
+      throw new Error('Use HTTPS URL');
+  }
 
- if(type !== 'gurbani'){
- if(!file.type.startsWith(type+'/'))
- throw new Error('Incorrect media type');
+  await addDoc(collection(db,'content'),{
+    title,type,description,
+    path:'',
+    mediaUrl:type === 'gurbani' ? '' : mediaUrl,
+    createdAt:serverTimestamp()
+  });
 
- if(file.size > 100*1024*1024)
- throw new Error('Maximum file size is 100 MB');
-
- path = 'media/'+crypto.randomUUID();
- await uploadBytes(ref(storage,path),file,{
- contentType:file.type
- });
- }
-
- try{
- await addDoc(collection(db,'content'),{
- title,type,description,path,
- createdAt:serverTimestamp()
- });
- }catch(e){
- if(path) await deleteObject(ref(storage,path));
- throw e;
- }
-
- $('title').value = '';
- $('description').value = '';
- $('media').value = '';
- await loadContent();
- status('Content published');
+  $('title').value = '';
+  $('description').value = '';
+  $('media').value = '';
+  await loadContent();
+  status('Content published');
 });
 
 async function loadContent(){
@@ -338,7 +323,27 @@ function render(){
  p.textContent = item.description || '';
  card.append(p);
 
- if(item.path){
+ if(item.mediaUrl){
+  try{
+    const url = new URL(item.mediaUrl);
+    if(url.protocol === 'https:'){
+      const media = document.createElement(
+        item.type === 'image' ? 'img' : item.type
+      );
+      media.src = url.href;
+      media.style.maxWidth = '100%';
+      if(item.type === 'image'){
+        media.alt = item.title;
+        media.loading = 'lazy';
+      }else{
+        media.controls = true;
+        media.preload = 'none';
+      }
+      card.append(media);
+    }
+  }catch(e){}
+}
+if(item.path){
  const play = document.createElement('button');
  play.textContent = 'Open Media';
  play.onclick = async()=>{
