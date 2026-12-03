@@ -65,6 +65,65 @@ article p{white-space:pre-wrap;overflow-wrap:anywhere}
 footer{text-align:center;padding:25px;color:#eac77c}
 [hidden]{display:none!important}
 </style>
+
+<style>
+.jp-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+.jp-card{
+ display:block;
+ background:#102820;
+ border:1px solid #b99550;
+ border-radius:18px;
+ padding:22px 10px;
+ text-align:center;
+ color:#eac77c;
+ text-decoration:none;
+ font-weight:bold;
+}
+.jp-card span{
+ display:block;
+ font-size:32px;
+ margin-bottom:10px;
+}
+.jp-nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ display:flex;
+ justify-content:space-around;
+ background:#102820;
+ border-top:1px solid #eac77c;
+ padding:12px 4px;
+ padding-bottom:calc(12px + env(safe-area-inset-bottom));
+ z-index:9999;
+}
+.jp-nav a{
+ color:#eac77c;
+ text-decoration:none;
+ text-align:center;
+ font-size:12px;
+}
+.jp-nav span{
+ display:block;
+ font-size:23px;
+}
+body{padding-bottom:90px!important}
+.jp-panel{
+ background:#102820;
+ color:#fff;
+ border:1px solid #b99550;
+ border-radius:20px;
+ padding:20px;
+ margin:20px auto;
+ max-width:900px;
+}
+.jp-panel h2{color:#eac77c}
+#jagatOnlinePortal{display:none!important}
+</style>
 </head>
 <body>
 
@@ -123,6 +182,9 @@ footer{text-align:center;padding:25px;color:#eac77c}
 <option value="audio">Gurbani Music</option>
 <option value="image">Divine Gallery</option>
 <option value="video">Gurbani Video</option>
+
+<option value="hukamnama">Daily Hukamnama</option>
+<option value="announcement">Announcement</option>
 </select>
 <textarea id="description" placeholder="Gurbani text or description"></textarea>
 <input id="media" type="url" placeholder="Paste HTTPS Media URL">
@@ -139,6 +201,9 @@ footer{text-align:center;padding:25px;color:#eac77c}
 <option value="image">Divine Gallery</option>
 <option value="video">Gurbani Video</option>
 <option value="saved">My Favourites</option>
+
+<option value="hukamnama">Daily Hukamnama</option>
+<option value="announcement">Announcement</option>
 </select>
 <select id="sort">
 <option value="new">Newest First</option>
@@ -306,6 +371,7 @@ onAuthStateChanged(auth,async user=>{
  status('Welcome to Jagat Pita');
 
  if(isMember)await loadContent();
+ openRequestedView();
  if(isAdmin)await loadMembers(false);
 
  }catch(e){status(e.message)}
@@ -375,15 +441,15 @@ action('publish',async()=>{
  const mediaUrl=$('media').value.trim();
 
  if(!title)throw new Error('Enter content title');
- if(type==='gurbani'&&!description)
+ if(['gurbani','hukamnama','announcement'].includes(type)&&!description)
  throw new Error('Enter Gurbani text');
 
- if(type!=='gurbani'&&!mediaUrl)
+ if(!['gurbani','hukamnama','announcement'].includes(type)&&!mediaUrl)
  throw new Error('Enter media URL');
 
  await addDoc(collection(db,'content'),{
  title,type,description,
- mediaUrl:type==='gurbani'?'':safeURL(mediaUrl),
+ mediaUrl:['gurbani','hukamnama','announcement'].includes(type)?'':safeURL(mediaUrl),
  path:'',
  createdAt:serverTimestamp()
  });
@@ -422,7 +488,41 @@ function mediaElement(item,url){
  el.preload='none';
  }
  el.onerror=()=>status('Media could not load. Check its direct URL.');
- return el;
+ 
+ if(tag==='img'){
+ el.style.cursor='zoom-in';
+ el.onclick=()=>{
+ const overlay=document.createElement('div');
+ overlay.style.cssText=
+ 'position:fixed;inset:0;background:#000e;z-index:20000;display:flex;align-items:center;justify-content:center;padding:15px';
+ const image=document.createElement('img');
+ image.src=el.src;
+ image.alt=el.alt;
+ image.style.cssText='max-width:100%;max-height:85vh;object-fit:contain';
+ const close=document.createElement('button');
+ close.textContent='Close ×';
+ close.style.cssText='position:absolute;top:10px;right:10px;width:auto';
+ close.onclick=()=>overlay.remove();
+ overlay.append(image,close);
+ document.body.append(overlay);
+ };
+ }
+
+
+ if(tag==='audio'){
+ el.addEventListener('play',()=>{
+ document.querySelectorAll('audio,video').forEach(other=>{
+ if(other!==el)other.pause();
+ });
+ });
+ el.addEventListener('ended',()=>{
+ const tracks=[...document.querySelectorAll('#collection audio')];
+ const next=tracks[tracks.indexOf(el)+1];
+ if(next)next.play().catch(()=>status('Tap Play for next track'));
+ });
+ }
+
+return el;
 }
 
 function render(){
@@ -502,7 +602,7 @@ function render(){
 
  const update={title:title.trim(),description};
 
- if(item.type!=='gurbani'){
+ if(['audio','image','video'].includes(item.type)){
  const url=prompt('Media URL',item.mediaUrl||'');
  if(url===null)return;
  if(url.trim())update.mediaUrl=safeURL(url.trim());
@@ -533,6 +633,34 @@ $('filter').onchange=render;
 $('sort').onchange=render;
 action('refresh',loadContent);
 
+const requestedView=new URLSearchParams(location.search).get('view');
+
+if(['gurbani','audio','image','video','saved','hukamnama','announcement'].includes(requestedView)){
+ $('filter').value=requestedView;
+}
+
+function openRequestedView(){
+ if(requestedView==='profile'){
+ $('profile').scrollIntoView({behavior:'smooth'});
+ }else if(isMember&&requestedView){
+ $('library').scrollIntoView({behavior:'smooth'});
+ }
+}
+
+
+</script>
+
+<nav id="phase2Nav" class="jp-nav">
+<a href="index.html"><span>⌂</span>Home</a>
+<a href="portal.html?view=audio"><span>♫</span>Music</a>
+<a href="portal.html?view=image"><span>▧</span>Gallery</a>
+<a href="portal.html?view=saved"><span>☆</span>Saved</a>
+<a href="portal.html?view=profile"><span>♙</span>Profile</a>
+</nav>
+<script>
+if('serviceWorker' in navigator){
+ navigator.serviceWorker.register('./sw.js').catch(console.error);
+}
 </script>
 </body>
 </html>

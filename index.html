@@ -328,6 +328,65 @@ footer{
 
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#061713">
+
+<style>
+.jp-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+.jp-card{
+ display:block;
+ background:#102820;
+ border:1px solid #b99550;
+ border-radius:18px;
+ padding:22px 10px;
+ text-align:center;
+ color:#eac77c;
+ text-decoration:none;
+ font-weight:bold;
+}
+.jp-card span{
+ display:block;
+ font-size:32px;
+ margin-bottom:10px;
+}
+.jp-nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ display:flex;
+ justify-content:space-around;
+ background:#102820;
+ border-top:1px solid #eac77c;
+ padding:12px 4px;
+ padding-bottom:calc(12px + env(safe-area-inset-bottom));
+ z-index:9999;
+}
+.jp-nav a{
+ color:#eac77c;
+ text-decoration:none;
+ text-align:center;
+ font-size:12px;
+}
+.jp-nav span{
+ display:block;
+ font-size:23px;
+}
+body{padding-bottom:90px!important}
+.jp-panel{
+ background:#102820;
+ color:#fff;
+ border:1px solid #b99550;
+ border-radius:20px;
+ padding:20px;
+ margin:20px auto;
+ max-width:900px;
+}
+.jp-panel h2{color:#eac77c}
+#jagatOnlinePortal{display:none!important}
+</style>
 </head>
 
 <body>
@@ -952,5 +1011,35 @@ if('serviceWorker' in navigator){
  .catch(console.error);
 }
 </script>
+
+<section id="phase2Home" class="jp-panel">
+<h2 style="text-align:center">Divine Services</h2>
+<div class="jp-grid">
+<a class="jp-card" href="portal.html?view=gurbani">
+<span>📖</span>Gurbani Path</a>
+<a class="jp-card" href="portal.html?view=audio">
+<span>🎵</span>Divine Music</a>
+<a class="jp-card" href="portal.html?view=image">
+<span>🖼️</span>Divine Gallery</a>
+<a class="jp-card" href="portal.html?view=video">
+<span>▶️</span>Divine Videos</a>
+<a class="jp-card" href="portal.html?view=hukamnama">
+<span>🙏</span>Daily Hukamnama</a>
+<a class="jp-card" href="portal.html?view=announcement">
+<span>📢</span>Announcements</a>
+<a class="jp-card" href="portal.html?view=saved">
+<span>⭐</span>Favourites</a>
+<a class="jp-card" href="portal.html?view=profile">
+<span>👤</span>Membership</a>
+</div>
+</section>
+
+<nav id="phase2Nav" class="jp-nav">
+<a href="index.html"><span>⌂</span>Home</a>
+<a href="portal.html?view=audio"><span>♫</span>Music</a>
+<a href="portal.html?view=image"><span>▧</span>Gallery</a>
+<a href="portal.html?view=saved"><span>☆</span>Saved</a>
+<a href="portal.html?view=profile"><span>♙</span>Profile</a>
+</nav>
 </body>
 </html>
