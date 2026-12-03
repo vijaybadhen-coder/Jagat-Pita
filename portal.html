@@ -741,6 +741,84 @@ html:not(.grb-signed-in) nav {
   display:none !important;
 }
 </style>
+
+<style id="grb-new-auth">
+#account [hidden] {
+  display:none !important;
+}
+#account {
+  width:100%;
+  max-width:440px;
+  margin:20px auto;
+  box-sizing:border-box;
+  padding:24px;
+  border-radius:28px;
+}
+.grb-auth-brand {
+  text-align:center;
+  margin-bottom:25px;
+}
+.grb-auth-brand img {
+  width:88px;
+  height:88px;
+  object-fit:cover;
+  border-radius:50%;
+  border:2px solid #ffd580;
+}
+#authTitle {
+  text-align:center;
+  color:#ffd580;
+}
+#account input {
+  width:100%;
+  box-sizing:border-box;
+  margin:8px 0;
+  min-height:52px;
+  font-size:16px;
+}
+.grb-password {
+  position:relative;
+}
+#password {
+  padding-right:75px !important;
+}
+#togglePassword {
+  position:absolute;
+  right:8px;
+  top:50%;
+  transform:translateY(-50%);
+  width:auto !important;
+  padding:8px !important;
+  margin:0 !important;
+  font-size:12px;
+}
+#login,#register {
+  width:100%;
+  border-radius:50px !important;
+  min-height:50px;
+}
+#reset.grb-auth-link {
+  background:transparent !important;
+  box-shadow:none !important;
+  border:none !important;
+  color:#ffd580 !important;
+  width:100%;
+}
+.grb-auth-space {
+  height:45px;
+}
+#switchAuth.grb-auth-outline {
+  width:100%;
+  background:transparent !important;
+  border:1px solid #ffd580 !important;
+  color:#ffd580 !important;
+  border-radius:50px !important;
+}
+html:not(.grb-signed-in) nav,
+html:not(.grb-signed-in) header {
+  display:none !important;
+}
+</style>
 </head>
 <body>
 
@@ -754,16 +832,55 @@ html:not(.grb-signed-in) nav {
 <main>
 <div id="status" role="status">Connecting...</div>
 
+
 <section id="account">
-<h2>Member Account</h2>
-<input id="name" placeholder="Your name">
-<input id="email" type="email" placeholder="Email">
-<input id="password" type="password" placeholder="Password">
-<input id="referrer" placeholder="Referral code (optional)">
-<button id="register">Create Account</button>
-<button id="login">Login</button>
-<button id="reset" class="secondary">Reset Password</button>
+  <div class="grb-auth-brand">
+    <img src="./logo.jpg" alt="App Logo">
+    <h2>Guru Ravidas Bani</h2>
+    <p>जय गुरुदेव • धन गुरुदेव</p>
+  </div>
+
+  <h2 id="authTitle">Welcome Back</h2>
+
+  <input id="name" placeholder="Full name"
+    autocomplete="name" hidden>
+
+  <input id="email" type="email"
+    placeholder="Email address"
+    autocomplete="email">
+
+  <div class="grb-password">
+    <input id="password" type="password"
+      placeholder="Password"
+      autocomplete="current-password">
+    <button type="button" id="togglePassword">
+      Show
+    </button>
+  </div>
+
+  <input id="confirmPassword" type="password"
+    placeholder="Confirm password" hidden>
+
+  <input id="referrer"
+    placeholder="Referral code (optional)" hidden>
+
+  <button id="login">Log in</button>
+
+  <button id="reset" class="grb-auth-link">
+    Forgotten Password?
+  </button>
+
+  <button id="register" hidden>
+    Create Account
+  </button>
+
+  <div class="grb-auth-space"></div>
+
+  <button id="switchAuth" class="grb-auth-outline">
+    Create new account
+  </button>
 </section>
+
 
 <section id="profile" hidden>
 <h2>My Profile</h2>
@@ -1585,5 +1702,72 @@ if(document.readyState === "loading"){
 
 </script>
 <!-- GRB MULTI PHOTO JS END -->
+
+<script id="grb-auth-interface">
+(()=>{
+  const el = id => document.getElementById(id);
+  let registering = false;
+
+  function mode(value){
+    registering = value;
+
+    ['name','referrer','confirmPassword','register']
+      .forEach(id => el(id).hidden = !value);
+
+    ['login','reset']
+      .forEach(id => el(id).hidden = value);
+
+    el('authTitle').textContent = value
+      ? 'Create new account'
+      : 'Welcome Back';
+
+    el('switchAuth').textContent = value
+      ? 'Already have an account? Log in'
+      : 'Create new account';
+
+    el('password').value = '';
+    el('confirmPassword').value = '';
+    el('password').type = 'password';
+    el('togglePassword').textContent = 'Show';
+    el('password').autocomplete = value
+      ? 'new-password' : 'current-password';
+  }
+
+  el('switchAuth').addEventListener('click',()=>{
+    mode(!registering);
+  });
+
+  el('togglePassword').addEventListener('click',()=>{
+    const p = el('password');
+    p.type = p.type === 'password'
+      ? 'text' : 'password';
+
+    el('togglePassword').textContent =
+      p.type === 'password' ? 'Show' : 'Hide';
+  });
+
+  el('register').addEventListener('click',e=>{
+    if(el('password').value !==
+       el('confirmPassword').value){
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      el('status').textContent =
+        'Passwords do not match';
+    }
+  },true);
+
+  new MutationObserver(()=>{
+    if(!document.documentElement.classList
+      .contains('grb-signed-in')){
+      mode(false);
+    }
+  }).observe(document.documentElement,{
+    attributes:true,
+    attributeFilter:['class']
+  });
+
+  mode(false);
+})();
+</script>
 </body>
 </html>

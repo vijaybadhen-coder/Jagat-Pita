@@ -1,4 +1,4 @@
-const CACHE = 'grb-launch-v2';
+const CACHE = 'grb-launch-v3';
 
 const ASSETS = [
   './index.html',
