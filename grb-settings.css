@@ -1,0 +1,311 @@
+:root {
+  --gs-accent: #0866ff;
+  --gs-bg: #f0f2f5;
+  --gs-card: #ffffff;
+  --gs-text: #17191c;
+  --gs-muted: #65676b;
+  --gs-border: #dce0e5;
+  --gs-font: Arial, sans-serif;
+  --gs-size: 16px;
+  --gs-columns: 2;
+}
+
+html[data-gs-theme="dark"] {
+  color-scheme: dark;
+  --gs-bg: #101114;
+  --gs-card: #202124;
+  --gs-text: #f1f3f5;
+  --gs-muted: #b0b3b8;
+  --gs-border: #383a40;
+}
+
+html[data-gs-theme="light"] {
+  color-scheme: light;
+}
+
+html[data-gs-ready] body {
+  background: var(--gs-bg) !important;
+  color: var(--gs-text) !important;
+  font-family: var(--gs-font) !important;
+  font-size: var(--gs-size) !important;
+}
+
+html[data-gs-ready] body :is(
+  button,input,select,textarea,p,h1,h2,h3,h4
+) {
+  font-family: var(--gs-font) !important;
+}
+
+html[data-gs-ready] body p {
+  font-size: var(--gs-size) !important;
+}
+
+html[data-gs-ready] #grb-social-header {
+  background: var(--gs-card) !important;
+  color: var(--gs-text) !important;
+  border-color: var(--gs-border) !important;
+}
+
+html[data-gs-ready] #grb-social-header
+:is(h1,h2,.active,[aria-selected="true"]) {
+  color: var(--gs-accent) !important;
+  border-color: var(--gs-accent) !important;
+}
+
+html[data-gs-ready] #grb-social-header button {
+  color: var(--gs-text);
+}
+
+html[data-gs-ready] #grb-social-header
+button.active {
+  color: var(--gs-accent) !important;
+}
+
+html[data-gs-theme="dark"] body :is(
+  .card,.post,.feed-card,.story-card,
+  .grb-post,.grb-card,.grb-composer,
+  .grb-stories,.social-card,.social-post,
+  .social-composer,.social-stories,
+  .media-card,.photo-card,.video-card,
+  .music-card,.panel,.grb-tabs
+) {
+  background-color: var(--gs-card) !important;
+  color: var(--gs-text) !important;
+  border-color: var(--gs-border) !important;
+}
+
+html[data-gs-theme="dark"] body :is(
+  input,select,textarea
+) {
+  background: var(--gs-card) !important;
+  color: var(--gs-text) !important;
+  border-color: var(--gs-border) !important;
+}
+
+html[data-gs-ready] body.grb-social
+:is(.bottom-nav,.bottomNav,#bottom-nav,#bottomNav) {
+  display: none !important;
+}
+
+html[data-gs-ready] body.grb-social {
+  padding-bottom: env(safe-area-inset-bottom,0px) !important;
+}
+
+html[data-gs-ready] #photos :is(
+  .grid,.photo-grid,.gallery-grid,
+  .media-grid,.grb-grid,.auto-grid,
+  .masonry,[class*="gallery-grid"],
+  [class*="photo-grid"]
+) {
+  display: grid !important;
+  grid-template-columns:
+    repeat(var(--gs-columns),minmax(0,1fr)) !important;
+  column-count: auto !important;
+  gap: 8px !important;
+}
+
+html[data-gs-layout="masonry"] #photos :is(
+  .photo-grid,.gallery-grid,.masonry
+) {
+  display: block !important;
+  column-count: var(--gs-columns) !important;
+  column-gap: 8px !important;
+}
+
+html[data-gs-layout="masonry"] #photos :is(
+  .photo-card,.gallery-card
+) {
+  break-inside: avoid;
+  margin-bottom: 8px;
+}
+
+#gs-overlay[hidden],
+#gs-drawer[hidden] {
+  display: none !important;
+}
+
+#gs-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  background: rgba(0,0,0,.55);
+}
+
+#gs-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(92vw,420px);
+  z-index: 2147483001;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--gs-bg);
+  color: var(--gs-text);
+  font-family: var(--gs-font);
+  font-size: var(--gs-size);
+  box-shadow: 8px 0 40px #0003;
+  padding-bottom: env(safe-area-inset-bottom,16px);
+  box-sizing: border-box;
+}
+
+#gs-drawer * {
+  box-sizing: border-box;
+}
+
+#gs-drawer .gs-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: var(--gs-card);
+  border-bottom: 1px solid var(--gs-border);
+}
+
+#gs-drawer .gs-head img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+#gs-drawer .gs-head strong {
+  color: var(--gs-accent);
+  font-size: 1.1em;
+}
+
+#gs-drawer .gs-close {
+  margin-left: auto;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 25px;
+}
+
+#gs-drawer .gs-group {
+  margin: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--gs-card);
+  border: 1px solid var(--gs-border);
+}
+
+#gs-drawer h3 {
+  font-size: 1.05em;
+  margin: 0 0 14px;
+  color: var(--gs-accent);
+}
+
+#gs-drawer label {
+  display: block;
+  margin: 14px 0 7px;
+  font-weight: 600;
+}
+
+#gs-drawer button,
+#gs-drawer select,
+#gs-drawer textarea {
+  color: var(--gs-text);
+  background: var(--gs-bg);
+  border: 1px solid var(--gs-border);
+  font: inherit;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+#gs-drawer select {
+  width: 100%;
+  min-height: 42px;
+}
+
+#gs-drawer .gs-action {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 7px 0;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+#gs-drawer .gs-colours {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 5px 0;
+}
+
+#gs-drawer .gs-swatch {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  padding: 0;
+  color: white;
+  border: 2px solid transparent;
+}
+
+#gs-drawer .gs-swatch.selected {
+  outline: 2px solid var(--gs-accent);
+  outline-offset: 3px;
+}
+
+#gs-drawer .gs-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#gs-drawer input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--gs-accent);
+}
+
+#gs-drawer .gs-note {
+  font-size: .8em;
+  color: var(--gs-muted);
+  line-height: 1.5;
+}
+
+#gs-drawer .gs-preview {
+  background: var(--gs-bg);
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 15px;
+  line-height: 1.6;
+}
+
+#gs-drawer .gs-footer {
+  padding: 20px;
+  text-align: center;
+  color: var(--gs-muted);
+  font-size: .85em;
+}
+
+#gs-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 88vw;
+  background: #202124;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 12px;
+  z-index: 2147483005;
+  text-align: center;
+}
+
+@media(prefers-reduced-motion:no-preference) {
+  #gs-drawer:not([hidden]) {
+    animation: gs-slide .22s ease-out;
+  }
+  @keyframes gs-slide {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+  }
+}
