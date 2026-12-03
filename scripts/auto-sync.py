@@ -1,6 +1,7 @@
 import os
 import json
 import re
+import html
 import urllib.request
 import urllib.parse
 from pathlib import Path
@@ -10,70 +11,172 @@ KEY = os.environ["YOUTUBE_API_KEY"]
 DATA = Path("data")
 DATA.mkdir(exist_ok=True)
 
+BASE = "https://www.googleapis.com/youtube/v3/"
+
+TOPIC = re.compile(
+    r"ravi\s*das+|ravi\s*dass|raidas|raidass|"
+    r"रविदास|रैदास|ਰਵਿਦਾਸ|ਰਵਿਦਾਸੁ|ਰਵਿਦਾਸ ਜੀ",
+    re.I
+)
+
 def fetch(url, params):
     request = urllib.request.Request(
         url + "?" + urllib.parse.urlencode(params),
         headers={
-            "User-Agent": "GuruRavidasBani/2.0 (GitHub: vijaybadhen-coder/Jagat-Pita)"
+            "User-Agent": "GuruRavidasBani/3.0 (GitHub: vijaybadhen-coder/Jagat-Pita)"
         }
     )
-    with urllib.request.urlopen(request, timeout=45) as response:
-        return json.load(response)
+    try:
+        with urllib.request.urlopen(request, timeout=45) as response:
+            return json.load(response)
+    except Exception as exc:
+        raise RuntimeError(
+            "Source request failed: " + type(exc).__name__
+        ) from None
 
-def save(name, items):
-    path = DATA / (name + ".json")
-    temp = path.with_suffix(".tmp")
-    temp.write_text(json.dumps({
-        "updated": datetime.now(timezone.utc).isoformat(),
-        "items": items
-    }, ensure_ascii=False, indent=2), encoding="utf-8")
-    temp.replace(path)
-    print(name, len(items), "items saved")
+def yt(endpoint, **params):
+    params["key"] = KEY
+    return fetch(BASE + endpoint, params)
 
-def youtube(queries):
-    items = {}
-
-    for query in queries:
-        result = fetch(
-            "https://www.googleapis.com/youtube/v3/search",
-            {
-                "part": "snippet",
-                "q": query,
-                "type": "video",
-                "maxResults": 50,
-                "order": "date",
-                "safeSearch": "strict",
-                "videoEmbeddable": "true",
-                "videoSyndicated": "true",
-                "key": KEY
-            }
-        )
-
-        for item in result.get("items", []):
-            vid = item["id"]["videoId"]
-            if not re.fullmatch(r"[A-Za-z0-9_-]{11}", vid):
-                continue
-            s = item["snippet"]
-
-            items[vid] = {
-                "id": vid,
-                "title": s["title"],
-                "channel": s["channelTitle"],
-                "thumbnail": s["thumbnails"]["medium"]["url"],
-                "url": "https://www.youtube.com/watch?v=" + vid,
-                "embed": "https://www.youtube-nocookie.com/embed/" + vid,
-                "published": s["publishedAt"],
-                "source": "YouTube"
-            }
-
-    return sorted(
-        items.values(),
-        key=lambda x: x["published"],
-        reverse=True
+def clean(value):
+    return html.unescape(
+        re.sub(r"<[^>]*>", "", str(value or ""))
     )
 
+def read_json(path, default):
+    if not path.exists():
+        return default
+    return json.loads(path.read_text(encoding="utf-8"))
+
+blocked = set(read_json(
+    DATA / "blocked.json", []
+))
+
+def search(queries, channel=None):
+    found = set()
+
+    for query in queries:
+        params = {
+            "part": "snippet",
+            "q": query,
+            "type": "video",
+            "maxResults": 50,
+            "order": "date",
+            "safeSearch": "strict",
+            "videoEmbeddable": "true",
+            "videoSyndicated": "true"
+        }
+
+        if channel:
+            params["channelId"] = channel
+
+        result = yt("search", **params)
+
+        for item in result.get("items", []):
+            vid = item.get("id", {}).get("videoId", "")
+            snippet = item.get("snippet", {})
+
+            text = (
+                snippet.get("title", "") + " " +
+                snippet.get("description", "")
+            )
+
+            if TOPIC.search(text) and re.fullmatch(
+                r"[A-Za-z0-9_-]{11}", vid
+            ):
+                found.add(vid)
+
+    return found
+
+def get_channel():
+    result = yt(
+        "channels",
+        part="id",
+        forHandle="@officialvijaybadhen"
+    )
+
+    items = result.get("items", [])
+    return items[0]["id"] if items else None
+
+def duration(value):
+    match = re.fullmatch(
+        r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?",
+        value or ""
+    )
+
+    if not match:
+        return ""
+
+    h, m, s = [int(x or 0) for x in match.groups()]
+
+    return (
+        f"{h}:{m:02}:{s:02}" if h
+        else f"{m}:{s:02}"
+    )
+
+def details(ids):
+    output = []
+    ids = sorted(ids)
+
+    for start in range(0, len(ids), 50):
+        result = yt(
+            "videos",
+            part="snippet,contentDetails,statistics,status",
+            id=",".join(ids[start:start+50])
+        )
+
+        for video in result.get("items", []):
+            vid = video["id"]
+            snippet = video["snippet"]
+            status = video.get("status", {})
+            stats = video.get("statistics", {})
+
+            if vid in blocked:
+                continue
+
+            if status.get("privacyStatus") != "public":
+                continue
+
+            if not status.get("embeddable"):
+                continue
+
+            if video.get("contentDetails", {}).get(
+                "contentRating", {}
+            ).get("ytRating") == "ytAgeRestricted":
+                continue
+
+            thumbs = snippet.get("thumbnails", {})
+
+            thumbnail = (
+                thumbs.get("high")
+                or thumbs.get("medium")
+                or thumbs.get("default")
+                or {}
+            ).get("url", "")
+
+            output.append({
+                "id": vid,
+                "title": clean(snippet["title"]),
+                "channel": clean(snippet["channelTitle"]),
+                "channelId": snippet["channelId"],
+                "thumbnail": thumbnail,
+                "published": snippet["publishedAt"],
+                "views": int(stats.get("viewCount", 0)),
+                "likes": int(stats.get("likeCount", 0)),
+                "duration": duration(
+                    video.get("contentDetails", {}).get(
+                        "duration", ""
+                    )
+                ),
+                "category": snippet.get("categoryId", ""),
+                "url": "https://www.youtube.com/watch?v=" + vid,
+                "source": "YouTube"
+            })
+
+    return output
+
 def photos():
-    items = {}
+    found = {}
 
     for query in [
         "Guru Ravidas",
@@ -87,10 +190,10 @@ def photos():
                 "generator": "search",
                 "gsrsearch": query,
                 "gsrnamespace": 6,
-                "gsrlimit": 30,
+                "gsrlimit": 50,
                 "prop": "imageinfo",
-                "iiprop": "url|extmetadata|mime",
-                "iiurlwidth": 640,
+                "iiprop": "url|extmetadata|mime|timestamp",
+                "iiurlwidth": 800,
                 "format": "json"
             }
         )
@@ -100,11 +203,17 @@ def photos():
         for page in pages.values():
             info = page.get("imageinfo", [{}])[0]
             meta = info.get("extmetadata", {})
-            license_name = meta.get("LicenseShortName", {}).get("value", "")
-            artist = meta.get("Artist", {}).get("value", "")
-            mime = info.get("mime", "")
 
-            if not mime.startswith("image/"):
+            license_name = clean(
+                meta.get("LicenseShortName", {}).get("value")
+            )
+
+            title = page["title"].replace("File:", "")
+
+            if not TOPIC.search(title):
+                continue
+
+            if not info.get("mime", "").startswith("image/"):
                 continue
 
             if not (
@@ -118,20 +227,49 @@ def photos():
 
             pid = str(page["pageid"])
 
-            items[pid] = {
+            if pid in blocked:
+                continue
+
+            found[pid] = {
                 "id": pid,
-                "title": page["title"].replace("File:", ""),
+                "title": clean(title),
                 "thumbnail": info["thumburl"],
                 "url": info["descriptionurl"],
+                "published": info.get("timestamp", ""),
+                "artist": clean(
+                    meta.get("Artist", {}).get("value")
+                ),
                 "license": license_name,
-                "licenseUrl": meta.get("LicenseUrl", {}).get("value", ""),
-                "artist": re.sub(r"<[^>]+>", "", artist),
+                "licenseUrl": meta.get(
+                    "LicenseUrl", {}
+                ).get("value", ""),
                 "source": "Wikimedia Commons"
             }
 
-    return list(items.values())
+    return list(found.values())
 
-music = youtube([
+def save(name, items):
+    items = sorted(
+        items,
+        key=lambda item: item.get("published", ""),
+        reverse=True
+    )
+
+    path = DATA / (name + ".json")
+    temp = path.with_suffix(".tmp")
+
+    temp.write_text(
+        json.dumps({
+            "updated": datetime.now(timezone.utc).isoformat(),
+            "items": items
+        }, ensure_ascii=False, indent=2),
+        encoding="utf-8"
+    )
+
+    temp.replace(path)
+    print(name, len(items), "items")
+
+music_ids = search([
     "Guru Ravidas Ji Shabad",
     "Guru Ravidass Bhajan",
     "Guru Ravidas Amritwani",
@@ -139,18 +277,54 @@ music = youtube([
     "ਗੁਰੂ ਰਵਿਦਾਸ ਜੀ ਸ਼ਬਦ"
 ])
 
-videos = youtube([
+video_ids = search([
     "Guru Ravidas Ji Katha",
-    "Guru Ravidass Ji Kirtan",
     "Guru Ravidas Jayanti",
+    "Guru Ravidass Ji Kirtan",
     "गुरु रविदास जी कथा"
 ])
 
-music_ids = {item["id"] for item in music}
-videos = [v for v in videos if v["id"] not in music_ids]
+channel = get_channel()
 
-save("music", music)
-save("videos", videos)
-save("photos", photos())
+if channel:
+    video_ids.update(search(["Ravidas"], channel))
+    video_ids.update(search(["ਰਵਿਦਾਸ"], channel))
 
-print("AUTO SYNC COMPLETE")
+# Revalidate previous YouTube results.
+# Removed/private videos will disappear.
+
+for name, target in [
+    ("music", music_ids),
+    ("videos", video_ids)
+]:
+    old = read_json(
+        DATA / (name + ".json"), {}
+    )
+
+    for item in old.get("items", [])[:500]:
+        vid = str(item.get("id", ""))
+
+        if re.fullmatch(r"[A-Za-z0-9_-]{11}", vid):
+            target.add(vid)
+
+all_videos = details(music_ids | video_ids)
+
+music = []
+videos = []
+
+for item in all_videos:
+    if (
+        item["category"] == "10"
+        or item["id"] in music_ids
+    ):
+        music.append(item)
+    else:
+        videos.append(item)
+
+gallery = photos()
+
+save("music", music[:500])
+save("videos", videos[:500])
+save("photos", gallery)
+
+print("GRB MULTIMEDIA SYNC SUCCESS")
