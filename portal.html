@@ -124,349 +124,7 @@ body{padding-bottom:90px!important}
 .jp-panel h2{color:#eac77c}
 #jagatOnlinePortal{display:none!important}
 </style>
-\n<!-- ROYAL GOLD START -->\n<style id="royalGoldTheme">\n
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap');
-
-:root{
---gold:#ffd77a;
---gold-light:#fff0bd;
---gold-dark:#b77919;
---bg:#100a06;
---card:#211408;
---text:#fff5df;
---muted:#c8b38e;
---accent:#ffd77a;
-color-scheme:dark;
-}
-
-html{
-scroll-behavior:smooth;
--webkit-tap-highlight-color:transparent;
-}
-
-body{
-margin:0;
-min-height:100vh;
-color:var(--text);
-font-family:'Poppins','Noto Sans Devanagari','Noto Sans Gurmukhi',sans-serif!important;
-font-size:15px;
-line-height:1.7;
-background:
-radial-gradient(ellipse at 50% 0%,#75400d 0%,transparent 42%),
-radial-gradient(ellipse at 100% 50%,#410c29 0%,transparent 38%),
-linear-gradient(160deg,#1b1006,#090604 65%,#201006)!important;
-background-attachment:fixed!important;
-}
-
-*{
-box-sizing:border-box;
-}
-
-h1,h2,h3{
-font-family:'Cinzel','Noto Sans Devanagari','Noto Sans Gurmukhi',serif!important;
-color:#ffdb85!important;
-line-height:1.35;
-overflow-wrap:anywhere;
-}
-
-h1{
-font-size:clamp(27px,6.5vw,56px)!important;
-font-weight:800!important;
-text-shadow:0 2px 15px #e9a52655;
-}
-
-h2{
-font-size:clamp(22px,5vw,34px)!important;
-font-weight:700!important;
-}
-
-h3{
-font-size:clamp(17px,4.4vw,23px)!important;
-}
-
-p{
-line-height:1.8;
-}
-
-header,.topbar,.navbar{
-background:linear-gradient(110deg,#120b05,#42240d,#120b05)!important;
-border-bottom:1px solid #dca94d88!important;
-box-shadow:0 5px 25px #0008!important;
-backdrop-filter:blur(18px);
-}
-
-.hero{
-position:relative;
-isolation:isolate;
-overflow:hidden;
-padding:36px 18px!important;
-background:
-radial-gradient(circle at 50% 20%,#ffcb5b55,transparent 40%),
-linear-gradient(160deg,#4e2809,#170d06 65%,#090604)!important;
-border-bottom:1px solid #d5a34388;
-}
-
-.hero:before{
-content:'';
-position:absolute;
-inset:0;
-z-index:-1;
-pointer-events:none;
-background-image:
-radial-gradient(circle,#ffe5a3 1px,transparent 1.5px),
-radial-gradient(circle,#f8b63d88 1px,transparent 2px);
-background-size:57px 61px,83px 79px;
-opacity:.25;
-animation:royalStars 20s linear infinite;
-}
-
-@keyframes royalStars{
-from{background-position:0 0,0 0}
-to{background-position:57px -61px,-83px 79px}
-}
-
-.hero img,.guru-photo,.guru-img{
-max-width:100%;
-object-fit:cover;
-filter:drop-shadow(0 0 22px #ffb82b88);
-}
-
-.royal-portrait{
-width:clamp(140px,46vw,220px);
-aspect-ratio:1;
-object-fit:cover;
-border-radius:50%;
-border:3px solid #ffe4a1;
-box-shadow:
-0 0 0 8px #ffc65b22,
-0 0 35px #ffb62b88,
-0 0 70px #e7a31944;
-margin:15px auto;
-display:block;
-}
-
-.hero-symbol{
-color:#ffe2a0!important;
-text-shadow:0 0 25px #ffbd36!important;
-font-size:clamp(45px,13vw,85px)!important;
-}
-
-.eyebrow{
-color:#ffe4a3!important;
-letter-spacing:2px;
-font-size:11px!important;
-font-weight:700;
-}
-
-.card,article,.panel,.glass,.premium-card,
-#admin,#library,#profile,#auth{
-background:
-linear-gradient(145deg,#3a230ecc,#170e08ee)!important;
-border:1px solid #b8843d88!important;
-border-radius:20px!important;
-box-shadow:
-0 10px 28px #0005,
-inset 0 1px 0 #ffe4a01a!important;
-}
-
-article,.card{
-padding:18px;
-overflow-wrap:anywhere;
-}
-
-button,.btn,.gold-btn,.primary-btn{
-font-family:inherit!important;
-font-size:14px!important;
-font-weight:600!important;
-min-height:46px;
-padding:12px 16px!important;
-border-radius:14px!important;
-border:1px solid #ffe6a5aa!important;
-background:
-linear-gradient(135deg,#fff0b4,#e8b64e,#a96915)!important;
-color:#251303!important;
-box-shadow:
-0 5px 16px #dca52c25,
-inset 0 1px 0 #fff9!important;
-cursor:pointer;
-transition:transform .2s,filter .2s,box-shadow .2s;
-}
-
-button:active,.btn:active{
-transform:scale(.97);
-}
-
-button:disabled{
-opacity:.55;
-cursor:wait;
-}
-
-button:focus-visible,a:focus-visible{
-outline:3px solid #ffe7a4;
-outline-offset:3px;
-}
-
-input,textarea,select{
-width:100%;
-max-width:100%;
-min-height:48px;
-font-family:inherit!important;
-font-size:16px!important;
-color:#fff5df!important;
-background:#100a06cc!important;
-border:1px solid #aa7a4188!important;
-border-radius:13px!important;
-padding:12px!important;
-outline:none;
-}
-
-input:focus,textarea:focus,select:focus{
-border-color:#ffdc80!important;
-box-shadow:0 0 0 3px #ffc44b22;
-}
-
-input::placeholder,textarea::placeholder{
-color:#b6a387!important;
-}
-
-select option{
-background:#211408;
-color:#fff5df;
-}
-
-.royal-ruby{
-background:linear-gradient(135deg,#4c082b,#a50c65,#42082d)!important;
-color:#fff2cd!important;
-border-color:#f56db8!important;
-box-shadow:0 0 18px #ff269b44!important;
-}
-
-.royal-blue{
-background:linear-gradient(135deg,#061f55,#075bc1,#041a40)!important;
-color:#fff1b5!important;
-border-color:#4eb9ff!important;
-box-shadow:0 0 18px #168bff44!important;
-}
-
-.royal-green{
-background:linear-gradient(135deg,#032d28,#008c70,#042a20)!important;
-color:#fff1c7!important;
-border-color:#5fffd1!important;
-box-shadow:0 0 18px #00bca344!important;
-}
-
-.royal-amber{
-background:linear-gradient(135deg,#582000,#c66a04,#552100)!important;
-color:#fff2c4!important;
-border-color:#ffb649!important;
-box-shadow:0 0 18px #ff8c2244!important;
-}
-
-.royal-ruby,.royal-blue,.royal-green,.royal-amber{
-border-radius:15px!important;
-transition:transform .2s,filter .2s;
-}
-
-.royal-ruby:active,.royal-blue:active,
-.royal-green:active,.royal-amber:active{
-transform:scale(.97);
-}
-
-.danger,.delete-btn{
-background:linear-gradient(135deg,#821b32,#c33145)!important;
-color:white!important;
-border-color:#e76a78!important;
-}
-
-nav,.bottom-nav,.bottomnav,.bottom-bar{
-background:linear-gradient(110deg,#120b05f5,#36200cf5,#120b05f5)!important;
-border-top:1px solid #d4a84e88!important;
-backdrop-filter:blur(20px);
-box-shadow:0 -5px 25px #0006;
-}
-
-nav a,.bottom-nav a,.bottomnav a{
-color:#ffdfa0!important;
-text-decoration:none;
-}
-
-nav button,.bottom-nav button,.bottomnav button{
-background:transparent!important;
-color:#ffdfa0!important;
-box-shadow:none!important;
-border-color:transparent!important;
-}
-
-nav .active,.bottom-nav .active,.bottomnav .active{
-color:#fff2bd!important;
-text-shadow:0 0 12px #ffb400;
-}
-
-img{
-max-width:100%;
-height:auto;
-}
-
-article img,video{
-max-width:100%;
-border-radius:15px;
-}
-
-audio,video{
-width:100%;
-}
-
-#collection{
-display:grid;
-gap:16px;
-}
-
-#jagatOnlinePortal{
-background:linear-gradient(135deg,#fff0ba,#d99a30)!important;
-color:#281603!important;
-border:1px solid #ffe2a2;
-box-shadow:0 0 22px #ffb52b55;
-font-size:13px;
-}
-
-::selection{
-background:#c18c36;
-color:#fff;
-}
-
-@media(min-width:700px){
-#collection{
-grid-template-columns:repeat(2,minmax(0,1fr));
-}
-}
-
-@media(max-width:600px){
-body{
-font-size:14px;
-}
-main{
-padding-left:14px;
-padding-right:14px;
-}
-.hero{
-padding:30px 15px!important;
-}
-article,.card{
-padding:15px;
-}
-button,.btn{
-font-size:14px!important;
-}
-}
-
-@media(prefers-reduced-motion:reduce){
-*,*:before,*:after{
-animation:none!important;
-transition:none!important;
-scroll-behavior:auto!important;
-}
-}
-\n</style>\n<!-- ROYAL GOLD END -->\n
+\n\n
 <style id="royalContrastFix">
 
 body{
@@ -581,6 +239,370 @@ border-color:#d7ac52!important;
 
 </style>
 
+
+<!-- GRB CINEMATIC CSS START -->
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&display=swap');
+
+:root {
+ --gold:#ffca70;
+ --pink:#ff86ad;
+ --orange:#ff994f;
+ --bg:#260e29;
+ --text:#fff5e9;
+ --muted:#f0cbd8;
+ --card:#48203e;
+ color-scheme:dark;
+}
+
+html {
+ scroll-behavior:smooth;
+}
+
+body {
+ margin:0;
+ min-height:100vh;
+ font-family:'Outfit','Noto Sans Devanagari',
+ 'Noto Sans Gurmukhi',sans-serif!important;
+ color:#fff5e9!important;
+ background:
+ radial-gradient(ellipse at 10% 0%,#a63461 0%,transparent 45%),
+ radial-gradient(ellipse at 100% 40%,#9b462c 0%,transparent 45%),
+ linear-gradient(160deg,#35112e,#170c25 75%)!important;
+ background-attachment:fixed!important;
+ font-size:16px!important;
+ line-height:1.65;
+ padding-bottom:100px!important;
+}
+
+h1,h2,h3,h4 {
+ font-family:'Outfit','Noto Sans Devanagari',
+ 'Noto Sans Gurmukhi',sans-serif!important;
+ color:#ffdc9c!important;
+ font-weight:700!important;
+ letter-spacing:.2px;
+ line-height:1.4!important;
+}
+
+h1 {
+ font-size:clamp(26px,7vw,48px)!important;
+}
+
+h2 {
+ font-size:clamp(22px,5.8vw,34px)!important;
+}
+
+h3 {
+ font-size:clamp(18px,4.8vw,25px)!important;
+}
+
+p,label,small,.muted,.subtitle,
+.stat,.stat-card,.stats,.stats-grid {
+ color:#f8dce7!important;
+}
+
+.stats *, .stats-grid *,
+.stat-card *, .stat *,
+#adminDashboard *, #dashboard * {
+ color:#fff0df!important;
+}
+
+header {
+ background:linear-gradient(110deg,#571b47,#8c3b47)!important;
+ border-bottom:1px solid #ffcc7770!important;
+ color:#fff5e9!important;
+ backdrop-filter:blur(20px);
+}
+
+.grb-header-photo {
+ width:44px!important;
+ height:44px!important;
+ object-fit:cover!important;
+ object-position:center 25%;
+ border:2px solid #ffd58a;
+ border-radius:50%!important;
+ box-shadow:0 0 18px #ffbb6660;
+ vertical-align:middle;
+ margin:8px;
+}
+
+.grb-cinematic {
+ position:relative;
+ isolation:isolate;
+ overflow:hidden;
+ min-height:460px;
+ display:flex;
+ flex-direction:column;
+ justify-content:flex-end;
+ align-items:center;
+ text-align:center;
+ padding:30px 18px;
+ box-sizing:border-box;
+ border-radius:0 0 32px 32px;
+ background:
+ radial-gradient(circle at 50% 24%,#ffe5a5,#dc8058 35%,#7a2852 68%,#29112e);
+ box-shadow:0 20px 55px #0005;
+}
+
+.grb-halo {
+ position:absolute;
+ top:10px;
+ left:50%;
+ transform:translateX(-50%);
+ width:min(85vw,360px);
+ aspect-ratio:1;
+ border-radius:50%;
+ background:radial-gradient(circle,#fff8c9,#ffbc5960 50%,transparent 72%);
+ z-index:-1;
+}
+
+.grb-main-photo {
+ display:block;
+ width:min(68vw,270px)!important;
+ height:min(78vw,310px)!important;
+ object-fit:contain!important;
+ border-radius:120px 120px 25px 25px!important;
+ filter:drop-shadow(0 8px 22px #ffbe6a70);
+ margin:0 auto 18px;
+}
+
+.grb-kicker {
+ color:#ffe4a7!important;
+ letter-spacing:3px;
+ font-size:11px;
+ font-weight:700;
+}
+
+.grb-cinematic h1 {
+ margin:8px 0!important;
+ color:#fff3d0!important;
+ text-shadow:0 3px 15px #4d1239;
+}
+
+.grb-bani {
+ font-family:'Noto Sans Devanagari',sans-serif;
+ font-size:clamp(17px,4.5vw,23px);
+ line-height:1.9;
+ color:#fff5db!important;
+}
+
+.grb-caption {
+ font-size:12px;
+ color:#ffd1a1!important;
+ margin-top:8px;
+}
+
+.grb-banner {
+ display:flex;
+ align-items:center;
+ gap:15px;
+ padding:16px;
+ margin:12px 0 20px;
+ min-height:105px;
+ border:1px solid #ffd08a66;
+ border-radius:22px;
+ background:
+ radial-gradient(circle at 10% 50%,#ffbd6850,transparent 50%),
+ linear-gradient(120deg,#793458,#45203f);
+ box-shadow:0 8px 24px #0003;
+}
+
+.grb-banner img {
+ width:86px!important;
+ height:100px!important;
+ object-fit:contain!important;
+ border-radius:16px!important;
+ flex-shrink:0;
+}
+
+.grb-banner strong {
+ display:block;
+ font-size:20px;
+ color:#ffe3a8!important;
+}
+
+.grb-banner span {
+ font-size:13px;
+ color:#ffe5ed!important;
+}
+
+.card,article,section:not(.page):not(.hero),
+.panel,.stat-card,.stat {
+ background:linear-gradient(145deg,#602746,#35172f)!important;
+ color:#fff0e8!important;
+ border:1px solid #ffbd7540!important;
+ border-radius:23px!important;
+ box-shadow:0 10px 30px #0003!important;
+}
+
+section[hidden],div[hidden],article[hidden] {
+ display:none!important;
+}
+
+button,.btn,.gold-btn,.primary-btn {
+ font-family:inherit!important;
+ font-size:15px!important;
+ font-weight:700!important;
+ min-height:48px;
+ border:1px solid #ffe4b180!important;
+ border-radius:15px!important;
+ background:linear-gradient(120deg,#ffe0a1,#ffad60,#ed799e)!important;
+ color:#39162e!important;
+ box-shadow:0 5px 18px #ffab5425!important;
+ transition:transform .2s,filter .2s;
+}
+
+button:active,.btn:active {
+ transform:scale(.97);
+}
+
+button.danger,.danger-btn {
+ background:linear-gradient(120deg,#a52c50,#751c3d)!important;
+ color:white!important;
+}
+
+input,textarea,select {
+ box-sizing:border-box!important;
+ max-width:100%!important;
+ background:#291426!important;
+ color:#fff2e7!important;
+ border:1px solid #d99aaf80!important;
+ border-radius:13px!important;
+ font-family:inherit!important;
+ font-size:16px!important;
+ padding:13px!important;
+}
+
+input::placeholder,textarea::placeholder {
+ color:#dcbacb!important;
+ opacity:1!important;
+}
+
+option {
+ background:#35172f;
+ color:#fff;
+}
+
+nav,.bottom-nav,.bottomNav {
+ background:linear-gradient(120deg,#421832,#6e2947)!important;
+ border-top:1px solid #ffca7770!important;
+ backdrop-filter:blur(20px);
+}
+
+nav a,nav button,.bottom-nav *,
+.bottomNav * {
+ color:#ffe4b4!important;
+}
+
+img,video {
+ max-width:100%;
+}
+
+article img,article video {
+ border-radius:16px!important;
+}
+
+audio {
+ max-width:100%;
+}
+
+.grb-quick-grid {
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+ padding:16px;
+}
+
+.grb-quick-card {
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ text-decoration:none;
+ padding:18px 8px;
+ border-radius:20px;
+ min-height:130px;
+ border:1px solid #ffd79b60;
+ color:#fff3db!important;
+ box-shadow:0 7px 20px #0003;
+}
+
+.grb-quick-card:nth-child(1) {
+ background:linear-gradient(145deg,#a74b72,#6b2852);
+}
+
+.grb-quick-card:nth-child(2) {
+ background:linear-gradient(145deg,#b96939,#79324c);
+}
+
+.grb-quick-card:nth-child(3) {
+ background:linear-gradient(145deg,#8051a2,#48234f);
+}
+
+.grb-quick-card:nth-child(4) {
+ background:linear-gradient(145deg,#a34453,#60233e);
+}
+
+.grb-quick-card img {
+ width:60px!important;
+ height:70px!important;
+ object-fit:contain!important;
+ border-radius:12px;
+ margin-bottom:8px;
+}
+
+.grb-quick-card strong {
+ font-size:16px;
+}
+
+.grb-quick-card small {
+ font-size:11px;
+}
+
+.grb-footer {
+ text-align:center;
+ padding:30px 15px 50px;
+ color:#ffe2b0!important;
+}
+
+.grb-footer img {
+ width:65px;
+ height:65px;
+ object-fit:cover;
+ border-radius:50%;
+ border:2px solid #ffcf82;
+}
+
+@media(max-width:480px) {
+ .grb-cinematic {
+  min-height:410px;
+  padding:24px 14px;
+ }
+ .grb-banner img {
+  width:70px!important;
+  height:85px!important;
+ }
+ .grb-banner strong {
+  font-size:18px;
+ }
+ .grb-quick-grid {
+  gap:10px;
+  padding:12px;
+ }
+}
+
+@media(prefers-reduced-motion:reduce) {
+ *,*::before,*::after {
+  animation:none!important;
+  transition:none!important;
+  scroll-behavior:auto!important;
+ }
+}
+
+</style>
+<!-- GRB CINEMATIC CSS END -->
 </head>
 <body>
 
@@ -1119,56 +1141,142 @@ if('serviceWorker' in navigator){
  navigator.serviceWorker.register('./sw.js').catch(console.error);
 }
 </script>
-\n<!-- ROYAL SCRIPT START -->\n<script>\n
+\n\n
+<!-- GRB CINEMATIC JS START -->
+<script>
+
 (function(){
-function royalTheme(){
-const hero=document.querySelector('.hero');
+ function start(){
+  if(document.querySelector('.grb-cinematic'))return;
 
-if(hero && !hero.querySelector('img')){
-const portrait=document.createElement('img');
-portrait.src='./guru.jpg';
-portrait.alt='Satguru Ravidas Ji';
-portrait.className='royal-portrait';
+  const photo='guru.jpg';
 
-const heading=hero.querySelector('h1');
-if(heading){
-heading.before(portrait);
-}else{
-hero.prepend(portrait);
-}
+  const hero=document.querySelector('.hero');
 
-portrait.addEventListener('error',()=>{
-portrait.remove();
-});
-}
+  if(hero){
+   const cinematic=document.createElement('div');
+   cinematic.className='grb-cinematic';
 
-document.querySelectorAll('button,a,.feature-card,.quick-card').forEach(el=>{
-if(el.closest('nav,.bottom-nav,.bottomnav,.bottom-bar'))return;
+   cinematic.innerHTML=`
+    <div class="grb-halo"></div>
+    <img class="grb-main-photo" src="guru.jpg"
+    alt="Satguru Ravidas Ji">
+    <div class="grb-kicker">SATGURU RAVIDAS JI</div>
+    <h1>Guru Ravidas Bani</h1>
+    <div class="grb-bani" lang="hi">
+    प्रभु जी तुम चंदन हम पानी।<br>
+    जाकी अंग अंग बास समानी॥
+    </div>
+    <div class="grb-caption">
+    धन धन सतगुरु रविदास महाराज जी
+    </div>
+   `;
 
-const text=el.textContent.trim().toLowerCase();
-const action=el.getAttribute('onclick')||'';
-const key=text+' '+action.toLowerCase();
+   hero.before(cinematic);
 
-if(text.length>100)return;
-if(/delete|remove|logout|sign out|publish|edit|save|refresh/.test(text))return;
+   const quick=document.createElement('div');
+   quick.className='grb-quick-grid';
 
-if(/music|संगीत|कीर्तन|audio/.test(key)){
-el.classList.add('royal-blue');
-}else if(/gallery|photo|darshan|दर्शन|image/.test(key)){
-el.classList.add('royal-green');
-}else if(/video|वीडियो|cinema/.test(key)){
-el.classList.add('royal-amber');
-}else if(/bani|gurbani|बाणी|वाणी|पाठ/.test(key)){
-el.classList.add('royal-ruby');
-}
-});
-}
+   const categories=[
+    ['gurbani','अमृत बाणी','Sacred Bani'],
+    ['music','गुरबाणी संगीत','Divine Music'],
+    ['photos','गुरुदेव दर्शन','Divine Gallery'],
+    ['videos','दिव्य वीडियो','Spiritual Videos']
+   ];
 
-if(document.readyState==='loading'){
-document.addEventListener('DOMContentLoaded',royalTheme);
-}else{
-royalTheme();
-}
+   categories.forEach(([id,title,sub])=>{
+    const a=document.createElement('a');
+    a.className='grb-quick-card';
+    a.href='portal.html';
+
+    const img=document.createElement('img');
+    img.src=photo;
+    img.alt='Guru Ravidas Ji';
+    img.loading='lazy';
+
+    const strong=document.createElement('strong');
+    strong.textContent=title;
+
+    const small=document.createElement('small');
+    small.textContent=sub;
+
+    a.append(img,strong,small);
+
+    a.addEventListener('click',e=>{
+     if(typeof window.showPage==='function'
+        && document.getElementById(id)){
+      e.preventDefault();
+      window.showPage(id);
+      window.scrollTo(0,0);
+     }
+    });
+
+    quick.append(a);
+   });
+
+   cinematic.after(quick);
+  }
+
+  const header=document.querySelector('header');
+
+  if(header&&!header.querySelector('.grb-header-photo')){
+   const img=document.createElement('img');
+   img.src=photo;
+   img.alt='Guru Ravidas Ji';
+   img.className='grb-header-photo';
+   header.prepend(img);
+  }
+
+  const headings=document.querySelectorAll('h2');
+
+  headings.forEach(h=>{
+   if(h.closest('.hero,.grb-cinematic,.grb-banner'))return;
+
+   const title=h.textContent.trim();
+
+   if(!/music|gurbani|gallery|video|photo|profile|account|login|register|admin|collection|membership|premium|saved|favourite|dashboard/i.test(title))return;
+
+   if(h.nextElementSibling?.classList.contains('grb-banner'))return;
+
+   const banner=document.createElement('div');
+   banner.className='grb-banner';
+
+   const img=document.createElement('img');
+   img.src=photo;
+   img.alt='Satguru Ravidas Ji';
+   img.loading='lazy';
+
+   const text=document.createElement('div');
+   const strong=document.createElement('strong');
+   strong.textContent=title;
+
+   const small=document.createElement('span');
+   small.textContent='धन धन सतगुरु रविदास जी';
+
+   text.append(strong,small);
+   banner.append(img,text);
+   h.after(banner);
+  });
+
+  const footer=document.createElement('div');
+  footer.className='grb-footer';
+  footer.innerHTML=`
+   <img src="guru.jpg" alt="Guru Ravidas Ji">
+   <h3>Guru Ravidas Bani</h3>
+   <p>जय गुरुदेव • धन गुरुदेव</p>
+  `;
+
+  document.body.append(footer);
+ }
+
+ if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',start);
+ }else{
+  start();
+ }
 })();
-\n</script>\n<!-- ROYAL SCRIPT END -->\n</body>
+
+</script>
+<!-- GRB CINEMATIC JS END -->
+</body>
 </html>
