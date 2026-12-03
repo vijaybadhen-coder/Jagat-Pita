@@ -389,3 +389,30 @@ body.grb-portal {
   color:#17191c!important;
   border:1px solid #ccd0d5!important;
 }
+
+/* Remove old bottom navigation */
+body.grb-social .bottom-nav,
+body.grb-social .bottomNav,
+body.grb-social nav:not(#grb-social-header nav):has([data-page]),
+body.grb-social #bottom-nav,
+body.grb-social #bottomNav {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    pointer-events: none !important;
+}
+
+body.grb-social {
+    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+    margin-bottom: 0 !important;
+}
+
+body.grb-social #grb-social-header {
+    display: block !important;
+    visibility: visible !important;
+}
+
+body.grb-social .grb-tabs {
+    display: grid !important;
+    visibility: visible !important;
+}
