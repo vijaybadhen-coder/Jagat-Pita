@@ -1,17 +1,6 @@
 {
-  "updated": "2026-12-03T17:39:21.462039+00:00",
+  "updated": "2026-12-03T17:49:58.041781+00:00",
   "items": [
-    {
-      "id": "202124495",
-      "title": "Saint Kabir with Saint Ravidas, circa 1625 CE, Mughal Style, National Museum,New Delhi.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Saint_Kabir_with_Saint_Ravidas%2C_circa_1625_CE%2C_Mughal_Style%2C_National_Museum%2CNew_Delhi.jpg/960px-Saint_Kabir_with_Saint_Ravidas%2C_circa_1625_CE%2C_Mughal_Style%2C_National_Museum%2CNew_Delhi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Saint_Kabir_with_Saint_Ravidas,_circa_1625_CE,_Mughal_Style,_National_Museum,New_Delhi.jpg",
-      "published": "2026-10-22T14:51:51Z",
-      "artist": "SpeakingArch",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "Wikimedia Commons"
-    },
     {
       "id": "192824172",
       "title": "Ravidas, detail of a painting of Kabir with Ravidas, Mughal, 1625 (cropped).jpg",
@@ -24,67 +13,12 @@
       "source": "Wikimedia Commons"
     },
     {
-      "id": "192824133",
-      "title": "Painting of Kabir with Ravidas, Mughal, 1625.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Painting_of_Kabir_with_Ravidas%2C_Mughal%2C_1625.jpg/960px-Painting_of_Kabir_with_Ravidas%2C_Mughal%2C_1625.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Painting_of_Kabir_with_Ravidas,_Mughal,_1625.jpg",
-      "published": "2026-05-26T14:17:22Z",
-      "artist": "Unknown authorUnknown author",
-      "license": "Public domain",
-      "licenseUrl": "",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "187468210",
-      "title": "Ravidas jayanti jhanki.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Ravidas_jayanti_jhanki.jpg/960px-Ravidas_jayanti_jhanki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Ravidas_jayanti_jhanki.jpg",
-      "published": "2026-03-30T09:47:50Z",
-      "artist": "Devrishee Kumar",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "Wikimedia Commons"
-    },
-    {
       "id": "185388364",
       "title": "The incomplete painting of Guru Ravidas by Sobha Singh.png",
       "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/1/19/The_incomplete_painting_of_Guru_Ravidas_by_Sobha_Singh.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
       "url": "https://commons.wikimedia.org/wiki/File:The_incomplete_painting_of_Guru_Ravidas_by_Sobha_Singh.png",
       "published": "2026-03-02T22:17:12Z",
       "artist": "BhairavB",
-      "license": "CC0",
-      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "184891878",
-      "title": "Shri Guru Ravidas Mandir 3.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Shri_Guru_Ravidas_Mandir_3.jpg/960px-Shri_Guru_Ravidas_Mandir_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Shri_Guru_Ravidas_Mandir_3.jpg",
-      "published": "2026-02-24T05:04:35Z",
-      "artist": "Aman Arora PTL",
-      "license": "CC0",
-      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "184891877",
-      "title": "Shri Guru Ravidas Mandir 1.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Shri_Guru_Ravidas_Mandir_1.jpg/960px-Shri_Guru_Ravidas_Mandir_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Shri_Guru_Ravidas_Mandir_1.jpg",
-      "published": "2026-02-24T05:04:34Z",
-      "artist": "Aman Arora PTL",
-      "license": "CC0",
-      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "184891876",
-      "title": "Shri Guru Ravidas Mandir 2.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Shri_Guru_Ravidas_Mandir_2.jpg/960px-Shri_Guru_Ravidas_Mandir_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Shri_Guru_Ravidas_Mandir_2.jpg",
-      "published": "2026-02-24T05:04:34Z",
-      "artist": "Aman Arora PTL",
       "license": "CC0",
       "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
       "source": "Wikimedia Commons"
@@ -101,122 +35,12 @@
       "source": "Wikimedia Commons"
     },
     {
-      "id": "180226301",
-      "title": "Dera Swami Jagat Giri Ashram (Satguru Ravidas Maharaj Ji World Peace Temple) Pathankot.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Dera_Swami_Jagat_Giri_Ashram_%28Satguru_Ravidas_Maharaj_Ji_World_Peace_Temple%29_Pathankot.jpg/960px-Dera_Swami_Jagat_Giri_Ashram_%28Satguru_Ravidas_Maharaj_Ji_World_Peace_Temple%29_Pathankot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Dera_Swami_Jagat_Giri_Ashram_(Satguru_Ravidas_Maharaj_Ji_World_Peace_Temple)_Pathankot.jpg",
-      "published": "2025-12-18T12:47:53Z",
-      "artist": "Shersgh",
-      "license": "CC0",
-      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "178642631",
-      "title": "View of the 'Gurdwara Guru Ravidass Sabha' building from Frindsbury Road in Strood, Kent, England.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/View_of_the_%27Gurdwara_Guru_Ravidass_Sabha%27_building_from_Frindsbury_Road_in_Strood%2C_Kent%2C_England.jpg/960px-View_of_the_%27Gurdwara_Guru_Ravidass_Sabha%27_building_from_Frindsbury_Road_in_Strood%2C_Kent%2C_England.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:View_of_the_%27Gurdwara_Guru_Ravidass_Sabha%27_building_from_Frindsbury_Road_in_Strood,_Kent,_England.jpg",
-      "published": "2025-11-17T22:09:30Z",
-      "artist": "OathOn",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "84908515",
-      "title": "Gurdwara Guru Ravidass Temple, Pittsburgh.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Gurdwara_Guru_Ravidass_Temple%2C_Pittsburgh.jpg/960px-Gurdwara_Guru_Ravidass_Temple%2C_Pittsburgh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Gurdwara_Guru_Ravidass_Temple,_Pittsburgh.jpg",
-      "published": "2025-10-21T19:04:12Z",
-      "artist": "Dev Mahey",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "175891192",
-      "title": "Guru Ravidas Birth Celebration, England (Year-1965).jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Guru_Ravidas_Birth_Celebration%2C_England_%28Year-1965%29.jpg/960px-Guru_Ravidas_Birth_Celebration%2C_England_%28Year-1965%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Guru_Ravidas_Birth_Celebration,_England_(Year-1965).jpg",
-      "published": "2025-10-01T06:23:17Z",
-      "artist": "Unknown authorUnknown author",
-      "license": "CC0",
-      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "source": "Wikimedia Commons"
-    },
-    {
       "id": "175281818",
       "title": "Khalsa Day Celebrtion ar Guru Ravidass Gurdwara, Burlington.jpg",
       "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Khalsa_Day_Celebrtion_ar_Guru_Ravidass_Gurdwara%2C_Burlington.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
       "url": "https://commons.wikimedia.org/wiki/File:Khalsa_Day_Celebrtion_ar_Guru_Ravidass_Gurdwara,_Burlington.jpg",
       "published": "2025-09-20T02:20:22Z",
       "artist": "Peter McCusker",
-      "license": "CC0",
-      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "175281304",
-      "title": "Guru Ravidas Temple, Raj Ghat, Varanasi.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Guru_Ravidas_Temple%2C_Raj_Ghat%2C_Varanasi.jpg/960px-Guru_Ravidas_Temple%2C_Raj_Ghat%2C_Varanasi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Guru_Ravidas_Temple,_Raj_Ghat,_Varanasi.jpg",
-      "published": "2025-09-20T01:25:50Z",
-      "artist": "Sandpacks",
-      "license": "CC0",
-      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "175281273",
-      "title": "The Guru Ravidas Temple, located in Seer Goverdhanpur, features a gold plated dome on its exterior.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/The_Guru_Ravidas_Temple%2C_located_in_Seer_Goverdhanpur%2C_features_a_gold_plated_dome_on_its_exterior.jpg/960px-The_Guru_Ravidas_Temple%2C_located_in_Seer_Goverdhanpur%2C_features_a_gold_plated_dome_on_its_exterior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:The_Guru_Ravidas_Temple,_located_in_Seer_Goverdhanpur,_features_a_gold_plated_dome_on_its_exterior.jpg",
-      "published": "2025-09-20T01:23:26Z",
-      "artist": "Sandpacks",
-      "license": "CC0",
-      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "175281245",
-      "title": "Entrance through a gold plated door to the Guru Ravidas Temple sanctum, Seer Goverdhanpur, Varanasi.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Entrance_through_a_gold_plated_door_to_the_Guru_Ravidas_Temple_sanctum%2C_Seer_Goverdhanpur%2C_Varanasi.jpg/960px-Entrance_through_a_gold_plated_door_to_the_Guru_Ravidas_Temple_sanctum%2C_Seer_Goverdhanpur%2C_Varanasi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Entrance_through_a_gold_plated_door_to_the_Guru_Ravidas_Temple_sanctum,_Seer_Goverdhanpur,_Varanasi.jpg",
-      "published": "2025-09-20T01:21:10Z",
-      "artist": "Sandpacks",
-      "license": "CC0",
-      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "175281225",
-      "title": "Sanctum of Guru Ravidas Temple, Raj Ghat, Varanasi.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Sanctum_of_Guru_Ravidas_Temple%2C_Raj_Ghat%2C_Varanasi.jpg/960px-Sanctum_of_Guru_Ravidas_Temple%2C_Raj_Ghat%2C_Varanasi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Sanctum_of_Guru_Ravidas_Temple,_Raj_Ghat,_Varanasi.jpg",
-      "published": "2025-09-20T01:19:40Z",
-      "artist": "Sandpacks",
-      "license": "CC0",
-      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "175281027",
-      "title": "Guru Ravidas Temple, Seer Goverdhanpur, Varanasi.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Guru_Ravidas_Temple%2C_Seer_Goverdhanpur%2C_Varanasi.jpg/960px-Guru_Ravidas_Temple%2C_Seer_Goverdhanpur%2C_Varanasi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Guru_Ravidas_Temple,_Seer_Goverdhanpur,_Varanasi.jpg",
-      "published": "2025-09-20T01:07:38Z",
-      "artist": "Sandpacks",
-      "license": "CC0",
-      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "175280978",
-      "title": "Sanctum of Guru Ravidas Temple, Seer Goverdhanpur, Varanasi.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Sanctum_of_Guru_Ravidas_Temple%2C_Seer_Goverdhanpur%2C_Varanasi.jpg/960px-Sanctum_of_Guru_Ravidas_Temple%2C_Seer_Goverdhanpur%2C_Varanasi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Sanctum_of_Guru_Ravidas_Temple,_Seer_Goverdhanpur,_Varanasi.jpg",
-      "published": "2025-09-20T01:04:01Z",
-      "artist": "Sandpacks",
       "license": "CC0",
       "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
       "source": "Wikimedia Commons"
@@ -233,94 +57,6 @@
       "source": "Wikimedia Commons"
     },
     {
-      "id": "171519991",
-      "title": "Guru Ravidass Bhawan temple, Grove Lane, Handsworth - geograph.org.uk - 8007243.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Guru_Ravidass_Bhawan_temple%2C_Grove_Lane%2C_Handsworth_-_geograph.org.uk_-_8007243.jpg/960px-Guru_Ravidass_Bhawan_temple%2C_Grove_Lane%2C_Handsworth_-_geograph.org.uk_-_8007243.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Guru_Ravidass_Bhawan_temple,_Grove_Lane,_Handsworth_-_geograph.org.uk_-_8007243.jpg",
-      "published": "2025-08-04T03:54:55Z",
-      "artist": "A J Paxton ",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "168431115",
-      "title": "GURU RAVIDASS JI MAHARAJ.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/GURU_RAVIDASS_JI_MAHARAJ.jpg/960px-GURU_RAVIDASS_JI_MAHARAJ.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:GURU_RAVIDASS_JI_MAHARAJ.jpg",
-      "published": "2025-06-24T12:03:10Z",
-      "artist": "Dera Mahant Rakha Dass Ji",
-      "license": "CC0",
-      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "168431112",
-      "title": "GURU RAVIDAS JI.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/GURU_RAVIDAS_JI.jpg/960px-GURU_RAVIDAS_JI.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:GURU_RAVIDAS_JI.jpg",
-      "published": "2025-06-24T12:03:09Z",
-      "artist": "Dera Mahant Rakha Dass Ji",
-      "license": "CC0",
-      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "165889671",
-      "title": "Shri Guru Ravidass Temple Hastings, New Zealand, May 2025.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Shri_Guru_Ravidass_Temple_Hastings%2C_New_Zealand%2C_May_2025.jpg/960px-Shri_Guru_Ravidass_Temple_Hastings%2C_New_Zealand%2C_May_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Shri_Guru_Ravidass_Temple_Hastings,_New_Zealand,_May_2025.jpg",
-      "published": "2025-05-24T05:27:10Z",
-      "artist": "Jakob (TheLoyalOrder)",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "156917013",
-      "title": "Canadian Prime Minister Justin Trudeau at Guru Ravidass Temple, Vancouver.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Canadian_Prime_Minister_Justin_Trudeau_at_Guru_Ravidass_Temple%2C_Vancouver.jpg/960px-Canadian_Prime_Minister_Justin_Trudeau_at_Guru_Ravidass_Temple%2C_Vancouver.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Canadian_Prime_Minister_Justin_Trudeau_at_Guru_Ravidass_Temple,_Vancouver.jpg",
-      "published": "2024-12-20T04:53:29Z",
-      "artist": "Wikiravidas",
-      "license": "CC0",
-      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "155203605",
-      "title": "Shri Guru Ravidass Temple, Coventry, seen from the Foleshill Road - geograph.org.uk - 6959573.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Shri_Guru_Ravidass_Temple%2C_Coventry%2C_seen_from_the_Foleshill_Road_-_geograph.org.uk_-_6959573.jpg/960px-Shri_Guru_Ravidass_Temple%2C_Coventry%2C_seen_from_the_Foleshill_Road_-_geograph.org.uk_-_6959573.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Shri_Guru_Ravidass_Temple,_Coventry,_seen_from_the_Foleshill_Road_-_geograph.org.uk_-_6959573.jpg",
-      "published": "2024-11-15T13:14:37Z",
-      "artist": "A J Paxton ",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "155173848",
-      "title": "Shri Guru Ravidass Temple, Foleshill, Coventry - geograph.org.uk - 6952749.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Shri_Guru_Ravidass_Temple%2C_Foleshill%2C_Coventry_-_geograph.org.uk_-_6952749.jpg/960px-Shri_Guru_Ravidass_Temple%2C_Foleshill%2C_Coventry_-_geograph.org.uk_-_6952749.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Shri_Guru_Ravidass_Temple,_Foleshill,_Coventry_-_geograph.org.uk_-_6952749.jpg",
-      "published": "2024-11-14T13:41:24Z",
-      "artist": "A J Paxton ",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "154160068",
-      "title": "Shri Guru Ravidass Temple - geograph.org.uk - 6872511.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Shri_Guru_Ravidass_Temple_-_geograph.org.uk_-_6872511.jpg/960px-Shri_Guru_Ravidass_Temple_-_geograph.org.uk_-_6872511.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Shri_Guru_Ravidass_Temple_-_geograph.org.uk_-_6872511.jpg",
-      "published": "2024-10-22T01:34:08Z",
-      "artist": "Mark Percy ",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "Wikimedia Commons"
-    },
-    {
       "id": "154141663",
       "title": "Detail of Ravidas from a painting of Bhagat Ravidas the shoemaker meeting a Brahmin, with his wife in the doorway, ca.1780.jpg",
       "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/0/01/Detail_of_Ravidas_from_a_painting_of_Bhagat_Ravidas_the_shoemaker_meeting_a_Brahmin%2C_with_his_wife_in_the_doorway%2C_ca.1780.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
@@ -332,89 +68,12 @@
       "source": "Wikimedia Commons"
     },
     {
-      "id": "154141664",
-      "title": "Painting of Bhagat Ravidas the shoemaker meeting a Brahmin, with his wife in the doorway, ca.1780.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Painting_of_Bhagat_Ravidas_the_shoemaker_meeting_a_Brahmin%2C_with_his_wife_in_the_doorway%2C_ca.1780.jpg/960px-Painting_of_Bhagat_Ravidas_the_shoemaker_meeting_a_Brahmin%2C_with_his_wife_in_the_doorway%2C_ca.1780.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Painting_of_Bhagat_Ravidas_the_shoemaker_meeting_a_Brahmin,_with_his_wife_in_the_doorway,_ca.1780.jpg",
-      "published": "2024-10-21T15:28:05Z",
-      "artist": "Unknown authorUnknown author",
-      "license": "Public domain",
-      "licenseUrl": "",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "134608572",
-      "title": "Ravidas ghat.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Ravidas_ghat.jpg/960px-Ravidas_ghat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Ravidas_ghat.jpg",
-      "published": "2023-07-19T05:34:32Z",
-      "artist": "Nitesh akodiya",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "132532369",
-      "title": "Manuscript folio painting of Bhagats Ravidas (left) and Kabir (right) seated under a tree.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Manuscript_folio_painting_of_Bhagats_Ravidas_%28left%29_and_Kabir_%28right%29_seated_under_a_tree.jpg/960px-Manuscript_folio_painting_of_Bhagats_Ravidas_%28left%29_and_Kabir_%28right%29_seated_under_a_tree.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Manuscript_folio_painting_of_Bhagats_Ravidas_(left)_and_Kabir_(right)_seated_under_a_tree.jpg",
-      "published": "2023-05-31T22:57:04Z",
-      "artist": "Unknown authorUnknown author",
-      "license": "Public domain",
-      "licenseUrl": "",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "24187090",
-      "title": "India Uttar Pradesh districts 2012 Sant Ravidas Nagar.svg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/India_Uttar_Pradesh_districts_2012_Sant_Ravidas_Nagar.svg/960px-India_Uttar_Pradesh_districts_2012_Sant_Ravidas_Nagar.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:India_Uttar_Pradesh_districts_2012_Sant_Ravidas_Nagar.svg",
-      "published": "2023-05-03T07:20:42Z",
-      "artist": "en:User:Faizhader; derivative work: User:BishkekRocks, User:Pitichinaccio, User:NordNordWest",
-      "license": "Public domain",
-      "licenseUrl": "",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "128451576",
-      "title": "Bhagat Ravidas at work as a shoemaker. Folio from a series featuring Bhakti saints. Master of the first generation after Manaku and Nainsukh of Guler, Pahari region, ca.1800–1810.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Bhagat_Ravidas_at_work_as_a_shoemaker._Folio_from_a_series_featuring_Bhakti_saints._Master_of_the_first_generation_after_Manaku_and_Nainsukh_of_Guler%2C_Pahari_region%2C_ca.1800%E2%80%931810.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Bhagat_Ravidas_at_work_as_a_shoemaker._Folio_from_a_series_featuring_Bhakti_saints._Master_of_the_first_generation_after_Manaku_and_Nainsukh_of_Guler,_Pahari_region,_ca.1800%E2%80%931810.jpg",
-      "published": "2023-02-06T08:32:01Z",
-      "artist": "\nMaster of the first generation after Manaku and Nainsukh of Guler",
-      "license": "Public domain",
-      "licenseUrl": "",
-      "source": "Wikimedia Commons"
-    },
-    {
       "id": "127510323",
       "title": "Guru Ravidas.jpg",
       "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Guru_Ravidas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
       "url": "https://commons.wikimedia.org/wiki/File:Guru_Ravidas.jpg",
       "published": "2023-01-07T19:00:47Z",
       "artist": "Mayank.teenu",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "126991481",
-      "title": "Fresco artwork depicting a lifestory of Bhagat Ravidas from Pothi-Mala, Guru Harsahai, Punjab.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Fresco_artwork_depicting_a_lifestory_of_Bhagat_Ravidas_from_Pothi-Mala%2C_Guru_Harsahai%2C_Punjab.jpg/960px-Fresco_artwork_depicting_a_lifestory_of_Bhagat_Ravidas_from_Pothi-Mala%2C_Guru_Harsahai%2C_Punjab.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Fresco_artwork_depicting_a_lifestory_of_Bhagat_Ravidas_from_Pothi-Mala,_Guru_Harsahai,_Punjab.jpg",
-      "published": "2022-12-25T08:22:39Z",
-      "artist": "Unknown authorUnknown author",
-      "license": "Public domain",
-      "licenseUrl": "",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "123190214",
-      "title": "गुरु रविदास (रैदास).jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/%E0%A4%97%E0%A5%81%E0%A4%B0%E0%A5%81_%E0%A4%B0%E0%A4%B5%E0%A4%BF%E0%A4%A6%E0%A4%BE%E0%A4%B8_%28%E0%A4%B0%E0%A5%88%E0%A4%A6%E0%A4%BE%E0%A4%B8%29.jpg/960px-%E0%A4%97%E0%A5%81%E0%A4%B0%E0%A5%81_%E0%A4%B0%E0%A4%B5%E0%A4%BF%E0%A4%A6%E0%A4%BE%E0%A4%B8_%28%E0%A4%B0%E0%A5%88%E0%A4%A6%E0%A4%BE%E0%A4%B8%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:%E0%A4%97%E0%A5%81%E0%A4%B0%E0%A5%81_%E0%A4%B0%E0%A4%B5%E0%A4%BF%E0%A4%A6%E0%A4%BE%E0%A4%B8_(%E0%A4%B0%E0%A5%88%E0%A4%A6%E0%A4%BE%E0%A4%B8).jpg",
-      "published": "2022-09-20T14:34:41Z",
-      "artist": "Unknown authorUnknown author",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "source": "Wikimedia Commons"
@@ -442,17 +101,6 @@
       "source": "Wikimedia Commons"
     },
     {
-      "id": "113889350",
-      "title": "Sant Shiromani Ravidas.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Sant_Shiromani_Ravidas.jpg/960px-Sant_Shiromani_Ravidas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Sant_Shiromani_Ravidas.jpg",
-      "published": "2022-01-01T16:07:41Z",
-      "artist": "JaysunHaru",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "Wikimedia Commons"
-    },
-    {
       "id": "105552812",
       "title": "Guru Ravidass Bhawan Gurdwara - Grove Lane - geograph.org.uk - 2027973.jpg",
       "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Guru_Ravidass_Bhawan_Gurdwara_-_Grove_Lane_-_geograph.org.uk_-_2027973.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
@@ -461,61 +109,6 @@
       "artist": "Row17 ",
       "license": "CC BY-SA 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "88939299",
-      "title": "Gurdwara Guru Ravidass, Nasinu, Fiji.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Gurdwara_Guru_Ravidass%2C_Nasinu%2C_Fiji.jpg/960px-Gurdwara_Guru_Ravidass%2C_Nasinu%2C_Fiji.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Gurdwara_Guru_Ravidass,_Nasinu,_Fiji.jpg",
-      "published": "2020-04-06T07:01:59Z",
-      "artist": "Dev Mahey",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "84909282",
-      "title": "Gurdwara Guru Ravidass Sabha, Oostende.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Gurdwara_Guru_Ravidass_Sabha%2C_Oostende.jpg/960px-Gurdwara_Guru_Ravidass_Sabha%2C_Oostende.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Gurdwara_Guru_Ravidass_Sabha,_Oostende.jpg",
-      "published": "2019-12-15T06:15:18Z",
-      "artist": "Dev Mahey",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "84908885",
-      "title": "Gurdwara Guru Ravidass Temple, Leicester.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Gurdwara_Guru_Ravidass_Temple%2C_Leicester.jpg/960px-Gurdwara_Guru_Ravidass_Temple%2C_Leicester.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Gurdwara_Guru_Ravidass_Temple,_Leicester.jpg",
-      "published": "2019-12-15T06:09:35Z",
-      "artist": "Dev Mahey",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "84908827",
-      "title": "Gurdwara Guru Ravidass Bhavan, Birmingham.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Gurdwara_Guru_Ravidass_Bhavan%2C_Birmingham.jpg/960px-Gurdwara_Guru_Ravidass_Bhavan%2C_Birmingham.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Gurdwara_Guru_Ravidass_Bhavan,_Birmingham.jpg",
-      "published": "2019-12-15T06:06:33Z",
-      "artist": "Dev Mahey",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "84908784",
-      "title": "Gurdwara Guru Ravidass Temple, Foleshill.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Gurdwara_Guru_Ravidass_Temple%2C_Foleshill.jpg/960px-Gurdwara_Guru_Ravidass_Temple%2C_Foleshill.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Gurdwara_Guru_Ravidass_Temple,_Foleshill.jpg",
-      "published": "2019-12-15T06:00:52Z",
-      "artist": "Dev Mahey",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "source": "Wikimedia Commons"
     },
     {
@@ -530,94 +123,6 @@
       "source": "Wikimedia Commons"
     },
     {
-      "id": "84908457",
-      "title": "Gurdwara Guru Ravidass Temple, Auckland.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Gurdwara_Guru_Ravidass_Temple%2C_Auckland.jpg/960px-Gurdwara_Guru_Ravidass_Temple%2C_Auckland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Gurdwara_Guru_Ravidass_Temple,_Auckland.jpg",
-      "published": "2019-12-15T05:23:27Z",
-      "artist": "Dev Mahey",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "84908225",
-      "title": "Gurdwara Guru Ravidass Sabha, Auckland.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Gurdwara_Guru_Ravidass_Sabha%2C_Auckland.jpg/960px-Gurdwara_Guru_Ravidass_Sabha%2C_Auckland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Gurdwara_Guru_Ravidass_Sabha,_Auckland.jpg",
-      "published": "2019-12-15T04:57:24Z",
-      "artist": "Dev Mahey",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "84905266",
-      "title": "Gurdwara Guru Ravidass Sabha,Southall .jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Gurdwara_Guru_Ravidass_Sabha%2CSouthall_.jpg/960px-Gurdwara_Guru_Ravidass_Sabha%2CSouthall_.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Gurdwara_Guru_Ravidass_Sabha,Southall_.jpg",
-      "published": "2019-12-15T02:25:02Z",
-      "artist": "Dev Mahey",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "71916401",
-      "title": "Ravidas Chalisa.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Ravidas_Chalisa.jpg/960px-Ravidas_Chalisa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Ravidas_Chalisa.jpg",
-      "published": "2018-08-23T09:53:14Z",
-      "artist": "Amardas30278",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "42324782",
-      "title": "A Shri Guru Ravidass temple in Newham, UK.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/A_Shri_Guru_Ravidass_temple_in_Newham%2C_UK.jpg/960px-A_Shri_Guru_Ravidass_temple_in_Newham%2C_UK.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:A_Shri_Guru_Ravidass_temple_in_Newham,_UK.jpg",
-      "published": "2015-08-13T22:56:00Z",
-      "artist": "Sludge G",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "42324744",
-      "title": "Shri Guru Ravidass Temple in the UK.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Shri_Guru_Ravidass_Temple_in_the_UK.jpg/960px-Shri_Guru_Ravidass_Temple_in_the_UK.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Shri_Guru_Ravidass_Temple_in_the_UK.jpg",
-      "published": "2015-08-13T22:53:59Z",
-      "artist": "Amanda Slater from Coventry, West Midlands, UK",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "26245268",
-      "title": "Sant Ravidas Nagar district.svg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Sant_Ravidas_Nagar_district.svg/960px-Sant_Ravidas_Nagar_district.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Sant_Ravidas_Nagar_district.svg",
-      "published": "2013-05-22T19:16:22Z",
-      "artist": "Faizhaider at English Wikipedia",
-      "license": "Public domain",
-      "licenseUrl": "",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "18461146",
-      "title": "Devotees at 635th Anniversary of Sri Guru Ravidass ji.jpg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Devotees_at_635th_Anniversary_of_Sri_Guru_Ravidass_ji.jpg/960px-Devotees_at_635th_Anniversary_of_Sri_Guru_Ravidass_ji.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Devotees_at_635th_Anniversary_of_Sri_Guru_Ravidass_ji.jpg",
-      "published": "2012-02-22T12:53:13Z",
-      "artist": "Amoster",
-      "license": "CC BY 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-      "source": "Wikimedia Commons"
-    },
-    {
       "id": "18461107",
       "title": "Devotees of Guru Ravidass taking a procession at Rajasthan.jpg",
       "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Devotees_of_Guru_Ravidass_taking_a_procession_at_Rajasthan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
@@ -626,17 +131,6 @@
       "artist": "Amoster",
       "license": "CC BY 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "18461061",
-      "title": "Sant Samaj at 635th Birth Anniversary of Guru Ravidass ji at Varanasi.JPG",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Sant_Samaj_at_635th_Birth_Anniversary_of_Guru_Ravidass_ji_at_Varanasi.JPG/960px-Sant_Samaj_at_635th_Birth_Anniversary_of_Guru_Ravidass_ji_at_Varanasi.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Sant_Samaj_at_635th_Birth_Anniversary_of_Guru_Ravidass_ji_at_Varanasi.JPG",
-      "published": "2012-02-22T12:44:15Z",
-      "artist": "Amoster",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "source": "Wikimedia Commons"
     },
     {
@@ -681,28 +175,6 @@
       "artist": "Richard Law",
       "license": "CC BY-SA 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "12054285",
-      "title": "India Uttar Pradesh districts Sant Ravidas Nagar.svg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/India_Uttar_Pradesh_districts_Sant_Ravidas_Nagar.svg/960px-India_Uttar_Pradesh_districts_Sant_Ravidas_Nagar.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:India_Uttar_Pradesh_districts_Sant_Ravidas_Nagar.svg",
-      "published": "2010-11-14T21:15:30Z",
-      "artist": "BishkekRocks (talk)",
-      "license": "Public domain",
-      "licenseUrl": "",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "id": "5012891",
-      "title": "Uttar Pradesh district location map Sant Ravidas Nagar.svg",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Uttar_Pradesh_district_location_map_Sant_Ravidas_Nagar.svg/960px-Uttar_Pradesh_district_location_map_Sant_Ravidas_Nagar.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "url": "https://commons.wikimedia.org/wiki/File:Uttar_Pradesh_district_location_map_Sant_Ravidas_Nagar.svg",
-      "published": "2008-10-17T21:25:30Z",
-      "artist": "User:Haros based on map created by w:user:Nichalp & w:user:Planemad",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "source": "Wikimedia Commons"
     }
   ]
