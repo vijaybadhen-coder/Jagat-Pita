@@ -1,2078 +1,749 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b13">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#381022">
+<meta name="description" content="Guru Ravidas Ji Shabad, Gurbani, Music, Videos and Divine Photo Gallery">
 <title>Guru Ravidas Bani</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
 
 <style>
 *{
- margin:0;
- padding:0;
- box-sizing:border-box;
+  box-sizing:border-box;
 }
 :root{
- --gold:#eac477;
- --bg:#080b13;
- --panel:#121824;
- --muted:#a1a7b5;
+  --gold:#ffdb91;
+  --dark:#260c1b;
+  --maroon:#591c38;
+  --cream:#fff0cd;
 }
 body{
- background:var(--bg);
- color:white;
- font-family:Arial,sans-serif;
- padding-bottom:95px;
+  margin:0;
+  font-family:system-ui,Arial,sans-serif;
+  color:var(--cream);
+  background:#260c1b;
+  min-height:100dvh;
+  padding-bottom:calc(86px + env(safe-area-inset-bottom));
 }
-button,input,textarea,select{
- font:inherit;
+button,input,a{
+  font:inherit;
+}
+button,a{
+  -webkit-tap-highlight-color:transparent;
 }
 button{
- cursor:pointer;
+  cursor:pointer;
+}
+a{
+  color:inherit;
+  text-decoration:none;
 }
 header{
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:20px;
- position:sticky;
- top:0;
- z-index:20;
- background:#080b13ed;
- backdrop-filter:blur(20px);
- border-bottom:1px solid #ffffff10;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:15px;
+  background:linear-gradient(120deg,#290d1c,#581c34);
+  border-bottom:1px solid #d8a85b44;
+}
+.avatar{
+  width:64px;
+  height:64px;
+  object-fit:cover;
+  border:2px solid var(--gold);
+  border-radius:50%;
 }
 .brand{
- color:var(--gold);
- font-size:22px;
- font-weight:bold;
- letter-spacing:2px;
-}
-.logo{
- font-size:35px;
- color:var(--gold);
+  flex:1;
+  font-size:clamp(17px,4.8vw,25px);
+  font-weight:800;
+  color:var(--gold);
+  line-height:1.25;
+  letter-spacing:1px;
 }
 .gold-btn{
- background:linear-gradient(135deg,#ffe4a1,#b98330);
- color:#15100a;
- border:none;
- padding:13px 22px;
- border-radius:12px;
- font-weight:bold;
-}
-.hero{
- min-height:420px;
- padding:45px 22px;
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- text-align:center;
- background:
- radial-gradient(ellipse at top,#78501d70,transparent 65%),
- linear-gradient(160deg,#171c2a,#080b13);
- position:relative;
- overflow:hidden;
-}
-.hero-symbol{
- font-size:100px;
- color:var(--gold);
- text-shadow:0 0 50px #eac47780;
- animation:glow 4s infinite alternate;
-}
-@keyframes glow{
- from{transform:scale(1);opacity:.8}
- to{transform:scale(1.07);opacity:1}
-}
-.hero h1{
- font-size:clamp(35px,8vw,65px);
- letter-spacing:5px;
- margin:20px 0 10px;
- color:var(--gold);
-}
-.hero p{
- color:#c4c7d0;
- line-height:1.7;
- margin-bottom:25px;
-}
-.eyebrow{
- color:var(--gold);
- letter-spacing:4px;
- font-size:11px;
-}
-section{
- padding:22px;
- animation:appear .5s ease;
-}
-@keyframes appear{
- from{opacity:0;transform:translateY(10px)}
- to{opacity:1;transform:translateY(0)}
-}
-h2{
- margin-bottom:18px;
- font-size:23px;
-}
-h3{
- margin-bottom:10px;
-}
-.muted{
- color:var(--muted);
- font-size:13px;
- line-height:1.6;
-}
-.grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:14px;
-}
-.tile{
- min-height:145px;
- border:1px solid #eac47725;
- background:linear-gradient(145deg,#222737,#10141e);
- border-radius:18px;
- padding:20px 14px;
- color:white;
- text-align:left;
- transition:.3s;
-}
-.tile:hover{
- transform:translateY(-4px);
- border-color:var(--gold);
-}
-.tile span{
- display:block;
- font-size:32px;
- margin-bottom:16px;
-}
-.panel{
- background:var(--panel);
- border:1px solid #ffffff12;
- padding:20px;
- border-radius:18px;
- margin-bottom:15px;
-}
-.panel p{
- line-height:1.8;
-}
-input,textarea,select{
- width:100%;
- background:#080b13;
- border:1px solid #ffffff25;
- border-radius:10px;
- padding:14px;
- color:white;
- margin:8px 0;
-}
-textarea{
- min-height:140px;
- resize:vertical;
-}
-audio,video{
- width:100%;
- margin-top:15px;
-}
-.media-image{
- width:100%;
- border-radius:14px;
- max-height:400px;
- object-fit:contain;
- background:#080b13;
-}
-nav{
- position:fixed;
- bottom:0;
- left:0;
- right:0;
- z-index:30;
- background:#101521f5;
- backdrop-filter:blur(20px);
- display:flex;
- justify-content:space-around;
- padding:12px 4px 18px;
- border-top:1px solid #eac47730;
-}
-nav button{
- background:none;
- border:none;
- color:#a1a7b5;
- font-size:11px;
- flex:1;
-}
-nav span{
- display:block;
- font-size:23px;
- margin-bottom:5px;
-}
-nav button.active{
- color:var(--gold);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px 18px;
+  border:1px solid #ffddaa;
+  border-radius:16px;
+  background:linear-gradient(120deg,#ffdc91,#ffad65,#ed7898);
+  color:#381022;
+  font-weight:800;
 }
 .page{
- display:none;
+  display:none;
 }
 .page.active{
- display:block;
-}
-.price{
- font-size:35px;
- color:var(--gold);
- margin:15px 0;
-}
-.tag{
- display:inline-block;
- color:var(--gold);
- background:#eac47715;
- padding:7px 12px;
- border-radius:20px;
- font-size:11px;
- margin-bottom:12px;
-}
-.outline-btn{
- background:transparent;
- color:var(--gold);
- border:1px solid #eac47760;
- padding:10px 15px;
- border-radius:10px;
- margin-top:12px;
-}
-.full{
- width:100%;
- margin-top:12px;
-}
-.notice{
- padding:12px;
- background:#eac47710;
- border-left:3px solid var(--gold);
- color:#d6c8ad;
- font-size:12px;
- line-height:1.6;
- margin-bottom:18px;
-}
-#toast{
- position:fixed;
- bottom:100px;
- left:50%;
- transform:translateX(-50%);
- background:#eac477;
- color:#111;
- padding:12px 20px;
- border-radius:12px;
- z-index:100;
- display:none;
- max-width:90%;
-}
-footer{
- text-align:center;
- color:var(--muted);
- font-size:12px;
- padding:25px;
-}
-@media(min-width:800px){
- main{max-width:1100px;margin:auto}
- .grid{grid-template-columns:repeat(4,1fr)}
-}
-</style>
-
-<link rel="icon" href="logo.jpg">
-<style>
-:root {
- --bg:#061713;
- --panel:#102822;
- --gold:#eac477;
-}
-#jagatWelcome {
- position:fixed;
- inset:0;
- z-index:999999;
- background:radial-gradient(#194238,#020a08);
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- text-align:center;
- padding:20px;
-}
-#jagatWelcome img {
- width:85%;
- max-width:380px;
- max-height:70vh;
- object-fit:contain;
- border-radius:14px;
- box-shadow:0 0 35px #d4af3755;
- animation:jagatIntro 2s ease;
-}
-#jagatWelcome h1 {
- color:#eac477;
- font-size:25px;
- margin-top:22px;
- letter-spacing:3px;
- animation:jagatIntro 2s ease;
-}
-#jagatWelcome p {
- color:#eac477;
- margin-top:12px;
-}
-@keyframes jagatIntro {
- from {opacity:0;transform:scale(.94)}
- to {opacity:1;transform:scale(1)}
-}
-.jagatLogo {
- width:44px;
- height:44px;
- border-radius:50%;
- object-fit:cover;
- vertical-align:middle;
- margin-right:8px;
-}
-</style>
-
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#061713">
-
-<style>
-.jp-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:12px;
-}
-.jp-card{
- display:block;
- background:#102820;
- border:1px solid #b99550;
- border-radius:18px;
- padding:22px 10px;
- text-align:center;
- color:#eac77c;
- text-decoration:none;
- font-weight:bold;
-}
-.jp-card span{
- display:block;
- font-size:32px;
- margin-bottom:10px;
-}
-.jp-nav{
- position:fixed;
- bottom:0;
- left:0;
- right:0;
- display:flex;
- justify-content:space-around;
- background:#102820;
- border-top:1px solid #eac77c;
- padding:12px 4px;
- padding-bottom:calc(12px + env(safe-area-inset-bottom));
- z-index:9999;
-}
-.jp-nav a{
- color:#eac77c;
- text-decoration:none;
- text-align:center;
- font-size:12px;
-}
-.jp-nav span{
- display:block;
- font-size:23px;
-}
-body{padding-bottom:90px!important}
-.jp-panel{
- background:#102820;
- color:#fff;
- border:1px solid #b99550;
- border-radius:20px;
- padding:20px;
- margin:20px auto;
- max-width:900px;
-}
-.jp-panel h2{color:#eac77c}
-#jagatOnlinePortal{display:none!important}
-</style>
-
-<style id="royalContrastFix">
-
-body{
-color:#fff5df!important;
-}
-
-section,article,.card,.panel{
-color:#fff5df!important;
-background:linear-gradient(
-145deg,#34200e,#160d07
-)!important;
-border-color:#c79a5055!important;
-}
-
-p,label,small,.muted,.subtitle,
-.description,.stat-label{
-color:#fff0d2!important;
-}
-
-section span,article span,
-section p,section label,
-section small,section strong{
-color:#fff0d2!important;
-}
-
-h1,h2,h3,h4{
-color:#ffda85!important;
-}
-
-.stats > div,
-.stats-grid > div,
-.stat-grid > div,
-.dashboard-grid > div,
-.stat,.stat-card{
-color:#fff5df!important;
-border:1px solid #d7ac5266!important;
-border-radius:18px!important;
-background:linear-gradient(
-145deg,#48142e,#250b19
-)!important;
-}
-
-.stats > div:nth-child(2),
-.stats-grid > div:nth-child(2),
-.stat-grid > div:nth-child(2),
-.dashboard-grid > div:nth-child(2),
-.stat:nth-child(2),
-.stat-card:nth-child(2){
-background:linear-gradient(
-145deg,#123b69,#08182f
-)!important;
-}
-
-.stats > div:nth-child(3),
-.stats-grid > div:nth-child(3),
-.stat-grid > div:nth-child(3),
-.dashboard-grid > div:nth-child(3),
-.stat:nth-child(3),
-.stat-card:nth-child(3){
-background:linear-gradient(
-145deg,#125346,#082b23
-)!important;
-}
-
-.stats > div:nth-child(4),
-.stats-grid > div:nth-child(4),
-.stat-grid > div:nth-child(4),
-.dashboard-grid > div:nth-child(4),
-.stat:nth-child(4),
-.stat-card:nth-child(4){
-background:linear-gradient(
-145deg,#74420d,#382006
-)!important;
-}
-
-.stats *, .stats-grid *,
-.stat-grid *, .dashboard-grid *,
-.stat *, .stat-card *{
-color:#fff5df!important;
-}
-
-.stats strong,.stats b,
-.stats-grid strong,.stats-grid b,
-.stat strong,.stat b,
-.stat-card strong,.stat-card b{
-color:#ffda85!important;
-}
-
-button,button span{
-color:#241405!important;
-}
-
-nav button,nav button span,
-.bottom-nav button,
-.bottom-nav button span{
-color:#ffdfa0!important;
-}
-
-.royal-ruby,.royal-blue,
-.royal-green,.royal-amber,
-.royal-ruby span,.royal-blue span,
-.royal-green span,.royal-amber span,
-.danger,.danger span{
-color:#fff5df!important;
-}
-
-#status,.toast,.notice{
-background:#39230d!important;
-color:#ffe5a8!important;
-border-color:#d7ac52!important;
-}
-
-</style>
-
-
-<!-- GRB CINEMATIC CSS START -->
-<style>
-
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&display=swap');
-
-:root {
- --gold:#ffca70;
- --pink:#ff86ad;
- --orange:#ff994f;
- --bg:#260e29;
- --text:#fff5e9;
- --muted:#f0cbd8;
- --card:#48203e;
- color-scheme:dark;
-}
-
-html {
- scroll-behavior:smooth;
-}
-
-body {
- margin:0;
- min-height:100vh;
- font-family:'Outfit','Noto Sans Devanagari',
- 'Noto Sans Gurmukhi',sans-serif!important;
- color:#fff5e9!important;
- background:
- radial-gradient(ellipse at 10% 0%,#a63461 0%,transparent 45%),
- radial-gradient(ellipse at 100% 40%,#9b462c 0%,transparent 45%),
- linear-gradient(160deg,#35112e,#170c25 75%)!important;
- background-attachment:fixed!important;
- font-size:16px!important;
- line-height:1.65;
- padding-bottom:100px!important;
-}
-
-h1,h2,h3,h4 {
- font-family:'Outfit','Noto Sans Devanagari',
- 'Noto Sans Gurmukhi',sans-serif!important;
- color:#ffdc9c!important;
- font-weight:700!important;
- letter-spacing:.2px;
- line-height:1.4!important;
-}
-
-h1 {
- font-size:clamp(26px,7vw,48px)!important;
-}
-
-h2 {
- font-size:clamp(22px,5.8vw,34px)!important;
-}
-
-h3 {
- font-size:clamp(18px,4.8vw,25px)!important;
-}
-
-p,label,small,.muted,.subtitle,
-.stat,.stat-card,.stats,.stats-grid {
- color:#f8dce7!important;
-}
-
-.stats *, .stats-grid *,
-.stat-card *, .stat *,
-#adminDashboard *, #dashboard * {
- color:#fff0df!important;
-}
-
-header {
- background:linear-gradient(110deg,#571b47,#8c3b47)!important;
- border-bottom:1px solid #ffcc7770!important;
- color:#fff5e9!important;
- backdrop-filter:blur(20px);
-}
-
-.grb-header-photo {
- width:44px!important;
- height:44px!important;
- object-fit:cover!important;
- object-position:center 25%;
- border:2px solid #ffd58a;
- border-radius:50%!important;
- box-shadow:0 0 18px #ffbb6660;
- vertical-align:middle;
- margin:8px;
-}
-
-.grb-cinematic {
- position:relative;
- isolation:isolate;
- overflow:hidden;
- min-height:460px;
- display:flex;
- flex-direction:column;
- justify-content:flex-end;
- align-items:center;
- text-align:center;
- padding:30px 18px;
- box-sizing:border-box;
- border-radius:0 0 32px 32px;
- background:
- radial-gradient(circle at 50% 24%,#ffe5a5,#dc8058 35%,#7a2852 68%,#29112e);
- box-shadow:0 20px 55px #0005;
-}
-
-.grb-halo {
- position:absolute;
- top:10px;
- left:50%;
- transform:translateX(-50%);
- width:min(85vw,360px);
- aspect-ratio:1;
- border-radius:50%;
- background:radial-gradient(circle,#fff8c9,#ffbc5960 50%,transparent 72%);
- z-index:-1;
-}
-
-.grb-main-photo {
- display:block;
- width:min(68vw,270px)!important;
- height:min(78vw,310px)!important;
- object-fit:contain!important;
- border-radius:120px 120px 25px 25px!important;
- filter:drop-shadow(0 8px 22px #ffbe6a70);
- margin:0 auto 18px;
-}
-
-.grb-kicker {
- color:#ffe4a7!important;
- letter-spacing:3px;
- font-size:11px;
- font-weight:700;
-}
-
-.grb-cinematic h1 {
- margin:8px 0!important;
- color:#fff3d0!important;
- text-shadow:0 3px 15px #4d1239;
-}
-
-.grb-bani {
- font-family:'Noto Sans Devanagari',sans-serif;
- font-size:clamp(17px,4.5vw,23px);
- line-height:1.9;
- color:#fff5db!important;
-}
-
-.grb-caption {
- font-size:12px;
- color:#ffd1a1!important;
- margin-top:8px;
-}
-
-.grb-banner {
- display:flex;
- align-items:center;
- gap:15px;
- padding:16px;
- margin:12px 0 20px;
- min-height:105px;
- border:1px solid #ffd08a66;
- border-radius:22px;
- background:
- radial-gradient(circle at 10% 50%,#ffbd6850,transparent 50%),
- linear-gradient(120deg,#793458,#45203f);
- box-shadow:0 8px 24px #0003;
-}
-
-.grb-banner img {
- width:86px!important;
- height:100px!important;
- object-fit:contain!important;
- border-radius:16px!important;
- flex-shrink:0;
-}
-
-.grb-banner strong {
- display:block;
- font-size:20px;
- color:#ffe3a8!important;
-}
-
-.grb-banner span {
- font-size:13px;
- color:#ffe5ed!important;
-}
-
-.card,article,section:not(.page):not(.hero),
-.panel,.stat-card,.stat {
- background:linear-gradient(145deg,#602746,#35172f)!important;
- color:#fff0e8!important;
- border:1px solid #ffbd7540!important;
- border-radius:23px!important;
- box-shadow:0 10px 30px #0003!important;
-}
-
-section[hidden],div[hidden],article[hidden] {
- display:none!important;
-}
-
-button,.btn,.gold-btn,.primary-btn {
- font-family:inherit!important;
- font-size:15px!important;
- font-weight:700!important;
- min-height:48px;
- border:1px solid #ffe4b180!important;
- border-radius:15px!important;
- background:linear-gradient(120deg,#ffe0a1,#ffad60,#ed799e)!important;
- color:#39162e!important;
- box-shadow:0 5px 18px #ffab5425!important;
- transition:transform .2s,filter .2s;
-}
-
-button:active,.btn:active {
- transform:scale(.97);
-}
-
-button.danger,.danger-btn {
- background:linear-gradient(120deg,#a52c50,#751c3d)!important;
- color:white!important;
-}
-
-input,textarea,select {
- box-sizing:border-box!important;
- max-width:100%!important;
- background:#291426!important;
- color:#fff2e7!important;
- border:1px solid #d99aaf80!important;
- border-radius:13px!important;
- font-family:inherit!important;
- font-size:16px!important;
- padding:13px!important;
-}
-
-input::placeholder,textarea::placeholder {
- color:#dcbacb!important;
- opacity:1!important;
-}
-
-option {
- background:#35172f;
- color:#fff;
-}
-
-nav,.bottom-nav,.bottomNav {
- background:linear-gradient(120deg,#421832,#6e2947)!important;
- border-top:1px solid #ffca7770!important;
- backdrop-filter:blur(20px);
-}
-
-nav a,nav button,.bottom-nav *,
-.bottomNav * {
- color:#ffe4b4!important;
-}
-
-img,video {
- max-width:100%;
-}
-
-article img,article video {
- border-radius:16px!important;
-}
-
-audio {
- max-width:100%;
-}
-
-.grb-quick-grid {
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:12px;
- padding:16px;
-}
-
-.grb-quick-card {
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- text-align:center;
- text-decoration:none;
- padding:18px 8px;
- border-radius:20px;
- min-height:130px;
- border:1px solid #ffd79b60;
- color:#fff3db!important;
- box-shadow:0 7px 20px #0003;
-}
-
-.grb-quick-card:nth-child(1) {
- background:linear-gradient(145deg,#a74b72,#6b2852);
-}
-
-.grb-quick-card:nth-child(2) {
- background:linear-gradient(145deg,#b96939,#79324c);
-}
-
-.grb-quick-card:nth-child(3) {
- background:linear-gradient(145deg,#8051a2,#48234f);
-}
-
-.grb-quick-card:nth-child(4) {
- background:linear-gradient(145deg,#a34453,#60233e);
-}
-
-.grb-quick-card img {
- width:60px!important;
- height:70px!important;
- object-fit:contain!important;
- border-radius:12px;
- margin-bottom:8px;
-}
-
-.grb-quick-card strong {
- font-size:16px;
-}
-
-.grb-quick-card small {
- font-size:11px;
-}
-
-.grb-footer {
- text-align:center;
- padding:30px 15px 50px;
- color:#ffe2b0!important;
-}
-
-.grb-footer img {
- width:65px;
- height:65px;
- object-fit:cover;
- border-radius:50%;
- border:2px solid #ffcf82;
-}
-
-@media(max-width:480px) {
- .grb-cinematic {
-  min-height:410px;
-  padding:24px 14px;
- }
- .grb-banner img {
-  width:70px!important;
-  height:85px!important;
- }
- .grb-banner strong {
-  font-size:18px;
- }
- .grb-quick-grid {
+  display:block;
+}
+.hero{
+  position:relative;
+  min-height:calc(100dvh - 190px);
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  overflow:hidden;
+  background:radial-gradient(ellipse at center,#a75c35,#581c38 65%,#260c1b);
+}
+.hero-image{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:75%;
+  object-fit:cover;
+  object-position:center;
+}
+.hero-shade{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    to bottom,
+    transparent 25%,
+    #40112722 45%,
+    #591c38 77%,
+    #381022 100%
+  );
+}
+.hero-content{
+  position:relative;
+  text-align:center;
+  padding:clamp(240px,48vh,500px) 18px 34px;
+}
+.eyebrow{
+  font-size:12px;
+  letter-spacing:4px;
+  color:var(--gold);
+  font-weight:800;
+}
+h1{
+  font-size:clamp(28px,7vw,44px);
+  margin:14px 0;
+}
+.quote{
+  font-size:20px;
+  line-height:1.6;
+  margin:12px 0 22px;
+}
+.section-head{
+  padding:24px 16px 8px;
+}
+.section-head h2{
+  color:var(--gold);
+  font-size:26px;
+  margin:8px 0;
+}
+.section-head p{
+  color:#dfbdba;
+  font-size:13px;
+}
+.search{
+  display:block;
+  width:100%;
+  padding:14px 16px;
+  margin:16px 0;
+  background:#ffffff0d;
+  border:1px solid #e4b96a55;
+  color:var(--cream);
+  border-radius:14px;
+  outline:none;
+}
+.search:focus{
+  border-color:var(--gold);
+}
+.search::placeholder{
+  color:#d1b7bd;
+}
+.media-list{
+  display:grid;
+  gap:12px;
+  padding:8px 14px 24px;
+  max-width:1000px;
+  margin:auto;
+}
+.media-card{
+  display:flex;
+  gap:12px;
+  padding:10px;
+  background:#ffffff08;
+  border:1px solid #d5a95c33;
+  border-radius:14px;
+  align-items:center;
+}
+.thumb{
+  width:43%;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  border-radius:10px;
+  background:#160910;
+}
+.media-info{
+  flex:1;
+  min-width:0;
+}
+.media-title{
+  font-size:14px;
+  font-weight:700;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+}
+.channel{
+  font-size:11px;
+  color:#d6b5bd;
+  margin-top:7px;
+}
+.play-btn{
+  display:inline-block;
+  padding:7px 13px;
+  margin-top:9px;
+  border:1px solid #d6ae68;
+  border-radius:8px;
+  color:var(--gold);
+  background:transparent;
+  font-size:12px;
+}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:10px;
+  padding:14px;
+}
+.photo-card{
+  border:1px solid #d6ae6855;
+  border-radius:14px;
+  overflow:hidden;
+  background:#ffffff08;
+}
+.photo-card img{
+  display:block;
+  width:100%;
+  aspect-ratio:1;
+  object-fit:cover;
+}
+.photo-title{
+  padding:10px;
+  font-size:12px;
+  overflow-wrap:anywhere;
+}
+.status{
+  padding:20px;
+  color:#d6b5bd;
+  text-align:center;
+  font-size:14px;
+}
+nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  z-index:100;
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  padding:10px 4px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(120deg,#351020,#591c38);
+  border-top:1px solid #cda25d88;
+}
+nav button{
+  border:0;
+  color:var(--gold);
+  background:transparent;
+  padding:8px 0;
+  font-size:12px;
+  border-radius:14px;
+}
+nav button.active{
+  background:#ffd58a22;
+  font-weight:800;
+}
+nav svg{
+  display:block;
+  width:25px;
+  height:25px;
+  margin:0 auto 6px;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  fill:none;
+}
+dialog{
+  width:min(94%,800px);
   padding:12px;
- }
+  border:1px solid var(--gold);
+  border-radius:16px;
+  color:var(--cream);
+  background:#260c1b;
 }
-
-@media(prefers-reduced-motion:reduce) {
- *,*::before,*::after {
-  animation:none!important;
-  transition:none!important;
-  scroll-behavior:auto!important;
- }
+dialog::backdrop{
+  background:#000c;
 }
-
-</style>
-<!-- GRB CINEMATIC CSS END -->
-
-<!-- GRB MULTI PHOTO CSS START -->
-<style>
-
-:root {
-    --grb-gold: #ffdc91;
-    --grb-white: #fff8ed;
+dialog iframe,dialog video{
+  width:100%;
+  aspect-ratio:16/9;
+  border:0;
 }
-
-.grb-photo-banner {
-    position: relative;
-    width: 100%;
-    margin: 18px auto;
-    overflow: hidden;
-    border-radius: 22px;
-    border: 1px solid #e9ba65;
-    background: #151b20;
-    box-shadow: 0 8px 30px #0006;
-    box-sizing: border-box;
+dialog audio{
+  width:100%;
 }
-
-.grb-photo-banner img {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-height: 520px;
-    object-fit: contain;
-    object-position: center;
-    margin: 0;
+dialog img{
+  width:100%;
+  max-height:75vh;
+  object-fit:contain;
 }
-
-.grb-photo-caption {
-    position: relative;
-    padding: 16px 12px;
-    background: linear-gradient(135deg,#102d35,#302015);
-    color: #ffe4a6 !important;
-    text-align: center;
-    font-family: Georgia, serif;
-    font-size: clamp(19px,5vw,27px);
-    font-weight: 700;
-    line-height: 1.5;
+.close-btn{
+  display:block;
+  margin:0 0 12px auto;
+  background:transparent;
+  color:var(--gold);
+  border:1px solid var(--gold);
+  padding:8px 14px;
+  border-radius:10px;
 }
-
-.grb-main-photo {
-    max-width: 100% !important;
-    object-fit: contain !important;
-    object-position: center !important;
+.profile-box{
+  text-align:center;
+  padding:40px 20px;
 }
-
-.grb-darshan-grid {
-    display: grid;
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 12px;
-    margin: 20px 0;
-}
-
-.grb-darshan-grid .grb-photo-banner {
-    margin: 0;
-}
-
-.grb-darshan-grid img {
-    aspect-ratio: 3/4;
-    object-fit: contain;
-}
-
-.grb-darshan-grid .grb-photo-caption {
-    font-size: 15px;
-}
-
-#admin .card,
-#admin .card p,
-#admin .card span,
-#admin .card small,
-#admin .card label,
-.stat,
-.stat p,
-.stat span,
-.stat small,
-.stat-card,
-.stat-card p,
-.stat-card span,
-.stat-card small,
-.stat-label,
-.dashboard-label {
-    color: #fff0ce !important;
-}
-
-.grb-photo-banner {
-    animation: grbPhotoEnter .65s ease both;
-}
-
-@keyframes grbPhotoEnter {
-    from {
-        opacity: 0;
-        transform: translateY(8px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@media(max-width:600px) {
-    .grb-photo-banner {
-        border-radius: 18px;
-        margin: 12px auto 20px;
-    }
-
-    .grb-photo-banner img {
-        max-height: 440px;
-    }
-}
-
-@media(prefers-reduced-motion:reduce) {
-    .grb-photo-banner {
-        animation: none;
-    }
-}
-
-</style>
-<!-- GRB MULTI PHOTO CSS END -->
-
-<style id="grb-auth-lock">
-html:not(.grb-auth-ready) body {
-  visibility: hidden !important;
+@media(min-width:700px){
+  .media-list{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .gallery-grid{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
 }
 </style>
 <script async
 src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5801207396042096"
 crossorigin="anonymous"></script>
-<link rel="stylesheet" href="auto-library.css">
-<link rel="stylesheet" href="grb-final.css">
 </head>
-
 <body>
-<div id="jagatWelcome">
- <img src="guru.jpg" alt="Guru Ravidas Ji Maharaj">
- <h1>WELCOME TO<br>Guru Ravidas Bani APP</h1>
- <p>जय गुरुदेव • धन गुरुदेव</p>
-</div>
-<script>
-setTimeout(function(){
- const screen = document.getElementById('jagatWelcome');
- if(screen) screen.remove();
-},4000);
-
-document.addEventListener('DOMContentLoaded',function(){
- const brand = document.querySelector('.brand');
- if(brand){
- brand.textContent = 'Guru Ravidas Bani';
- const logo = document.createElement('img');
- logo.src = 'logo.jpg';
- logo.alt = 'Hari Logo';
- logo.className = 'jagatLogo';
- brand.prepend(logo);
- }
-});
-</script>
-
 
 <header>
- <div class="brand">ੴ Guru Ravidas Bani</div>
- <button class="gold-btn" onclick="showPage('account')">
- Account
- </button>
+  <img class="avatar" src="guru.jpg" alt="Guru Ravidas Ji">
+  <div class="brand">Guru<br>Ravidas Bani</div>
+  <a class="gold-btn" href="portal.html">Account</a>
 </header>
 
 <main>
-
-<!-- HOME -->
-
-<div id="home" class="page active">
-
- <div class="hero">
-  <div class="eyebrow">THE DIVINE EXPERIENCE</div>
-  <div class="hero-symbol">ੴ</div>
-  <h1>Guru Ravidas Bani</h1>
-  <p>Gurbani • Kirtan • Simran<br>
-  A journey towards spiritual peace.</p>
-  <button class="gold-btn" onclick="showPage('music')">
-   ▶ Explore Gurbani
-  </button>
- </div>
-
- <section>
-  <div class="panel" style="text-align:center">
-   <div class="eyebrow">WAHEGURU</div>
-   <h2 style="margin-top:15px;color:#eac477">
-    प्रभु जी तुम चंदन हम पानी।<br>
-    जाकी अंग अंग बास समानी॥
-   </h2>
-   <p class="muted">Welcome to Guru Ravidas Bani</p>
+<section id="home" class="page active">
+  <div class="hero">
+    <img class="hero-image" src="guru.jpg" alt="Satguru Ravidas Ji">
+    <div class="hero-shade"></div>
+    <div class="hero-content">
+      <div class="eyebrow">SATGURU RAVIDAS JI</div>
+      <h1>Guru Ravidas Bani</h1>
+      <div class="quote">प्रभु जी तुम चंदन हम पानी</div>
+      <button class="gold-btn" id="shareApp">↗ Share App</button>
+    </div>
   </div>
-
-  <h2>Explore Collection</h2>
-
-  <div class="grid">
-
-   <button class="tile" onclick="showPage('music')">
-    <span>🎧</span>
-    <h3>Gurbani Music</h3>
-    <small class="muted">Shabad & Kirtan</small>
-   </button>
-
-   <button class="tile" onclick="showPage('gurbani')">
-    <span>📖</span>
-    <h3>Gurbani Path</h3>
-    <small class="muted">Read & Reflect</small>
-   </button>
-
-   <button class="tile" onclick="showPage('photos')">
-    <span>🖼️</span>
-    <h3>Divine Gallery</h3>
-    <small class="muted">Sacred Moments</small>
-   </button>
-
-   <button class="tile" onclick="showPage('videos')">
-    <span>🎬</span>
-    <h3>Gurbani Videos</h3>
-    <small class="muted">Kirtan & Katha</small>
-   </button>
-
-   <button class="tile" onclick="showPage('premium')">
-    <span>👑</span>
-    <h3>Premium</h3>
-    <small class="muted">Membership</small>
-   </button>
-
-   <button class="tile" onclick="showPage('refer')">
-    <span>🎁</span>
-    <h3>Refer & Earn</h3>
-    <small class="muted">Referral Dashboard</small>
-   </button>
-
-   <button class="tile" onclick="showPage('favorites')">
-    <span>♡</span>
-    <h3>Favourites</h3>
-    <small class="muted">Saved Collection</small>
-   </button>
-
-   <button class="tile" onclick="showPage('admin')">
-    <span>⚙️</span>
-    <h3>Admin Studio</h3>
-    <small class="muted">Content Management</small>
-   </button>
-
-  </div>
- </section>
-</div>
-
-<!-- MUSIC -->
+</section>
 
 <section id="music" class="page">
- <div class="eyebrow">DIVINE AUDIO</div>
- <h2>🎧 Gurbani Music</h2>
- <input placeholder="Search Shabad or Kirtan..."
- oninput="render('music',this.value)">
- <div id="musicList"></div>
+  <div class="section-head">
+    <div class="eyebrow">DIVINE AUDIO</div>
+    <h2>Gurbani Music</h2>
+    <p>Shabad • Bhajan • Kirtan</p>
+    <input class="search" id="musicSearch" placeholder="Search Shabad or Music...">
+  </div>
+  <div id="musicList" class="media-list"></div>
 </section>
-
-<!-- GURBANI -->
-
-<section id="gurbani" class="page">
- <div class="eyebrow">SACRED WORDS</div>
- <h2>📖 Gurbani Path</h2>
- <input placeholder="Search Gurbani..."
- oninput="render('gurbani',this.value)">
- <div id="gurbaniList"></div>
-</section>
-
-<!-- PHOTOS -->
-
-<section id="photos" class="page">
- <div class="eyebrow">SACRED MOMENTS</div>
- <h2>🖼️ Photo Gallery</h2>
- <div id="photosList"></div>
-</section>
-
-<!-- VIDEOS -->
 
 <section id="videos" class="page">
- <div class="eyebrow">DIVINE CINEMA</div>
- <h2>🎬 Gurbani Videos</h2>
- <div id="videosList"></div>
+  <div class="section-head">
+    <div class="eyebrow">DIVINE CINEMA</div>
+    <h2>Spiritual Videos</h2>
+    <p>Katha • Pravachan • Religious Videos</p>
+    <input class="search" id="videosSearch" placeholder="Search Videos...">
+  </div>
+  <div id="videosList" class="media-list"></div>
 </section>
 
-<!-- ACCOUNT -->
-
-<section id="account" class="page">
- <h2>My Account</h2>
-
- <div class="notice">
-  Demo registration only. Real authentication
-  will require a secure backend.
- </div>
-
- <div class="panel">
-  <h3>Create Account</h3>
-  <input id="username" placeholder="Your name">
-  <input id="email" type="email" placeholder="Email address">
-
-  <button class="gold-btn full" onclick="register()">
-   Create Demo Profile
-  </button>
-
-  <button class="outline-btn full" onclick="logout()">
-   Logout
-  </button>
- </div>
-
- <div class="panel" id="profile"></div>
-
- <button class="gold-btn full" onclick="showPage('premium')">
-  View Membership
- </button>
+<section id="photos" class="page">
+  <div class="section-head">
+    <div class="eyebrow">SACRED MOMENTS</div>
+    <h2>Divine Gallery</h2>
+    <p>Guru Ravidas Ji Photos</p>
+    <input class="search" id="photosSearch" placeholder="Search Photos...">
+  </div>
+  <div id="photosList" class="gallery-grid"></div>
 </section>
 
-<!-- SUBSCRIPTION -->
-
-<section id="premium" class="page">
- <div class="eyebrow">EXCLUSIVE MEMBERSHIP</div>
- <h2>👑 Guru Ravidas Bani Premium</h2>
-
- <div class="notice">
-  Sample subscription prices.
-  No real payment will be collected.
- </div>
-
- <div class="panel">
-  <span class="tag">MONTHLY PLAN</span>
-  <h3>Premium Monthly</h3>
-  <div class="price">₹49 <small class="muted">/month</small></div>
-  <p>✓ Gurbani Music</p>
-  <p>✓ Video Collection</p>
-  <p>✓ Photo Gallery</p>
-  <p>✓ Gurbani Reading</p>
-  <button class="gold-btn full" onclick="subscribe('Monthly')">
-   Preview Monthly Plan
-  </button>
- </div>
-
- <div class="panel">
-  <span class="tag">ANNUAL PLAN</span>
-  <h3>Premium Yearly</h3>
-  <div class="price">₹499 <small class="muted">/year</small></div>
-  <p>✓ All Premium Features</p>
-  <p>✓ Complete Media Library</p>
-  <p>✓ Future Content Updates</p>
-  <button class="gold-btn full" onclick="subscribe('Yearly')">
-   Preview Yearly Plan
-  </button>
- </div>
+<section id="profile" class="page">
+  <div class="profile-box">
+    <img class="avatar" src="logo.jpg" alt="App Logo">
+    <h2>My Account</h2>
+    <p>Manage your account and membership.</p>
+    <a class="gold-btn" href="portal.html">Open Account</a>
+  </div>
 </section>
-
-<!-- REFERRAL -->
-
-<section id="refer" class="page">
- <h2>🎁 Refer & Earn</h2>
-
- <div class="notice">
-  Referral dashboard preview. Real rewards,
-  verification and payouts are not connected.
- </div>
-
- <div class="panel">
-  <p class="muted">Total Demo Rewards</p>
-  <div class="price">₹0.00</div>
-  <p>Successful referrals: 0</p>
- </div>
-
- <div class="panel">
-  <h3>Your Referral Code</h3>
-  <input id="refcode" readonly value="Register first">
-  <button class="gold-btn full" onclick="copyReferral()">
-   Copy Referral Code
-  </button>
- </div>
-</section>
-
-<!-- FAVORITES -->
-
-<section id="favorites" class="page">
- <h2>♡ My Favourites</h2>
- <div id="favoritesList"></div>
-</section>
-
-<!-- ADMIN -->
-
-<section id="admin" class="page">
- <div class="eyebrow">CREATOR STUDIO</div>
- <h2>⚙️ Admin Dashboard</h2>
-
- <div class="notice">
-  Local demo studio. This is not a secured
-  public admin panel. Content is saved only
-  in this browser.
- </div>
-
- <div class="panel">
-  <h3>Add New Content</h3>
-
-  <select id="category" onchange="updateFields()">
-   <option value="gurbani">Gurbani Text</option>
-   <option value="music">Gurbani Music</option>
-   <option value="photos">Photo</option>
-   <option value="videos">Video</option>
-  </select>
-
-  <input id="contentTitle" placeholder="Content title">
-
-  <textarea id="contentText"
-   placeholder="Write Gurbani here..."></textarea>
-
-  <input id="mediaUrl" type="url"
-   placeholder="Direct HTTPS media URL"
-   style="display:none">
-
-  <button class="gold-btn full" onclick="addContent()">
-   Publish Locally
-  </button>
- </div>
-
- <h2>Manage Content</h2>
- <div id="adminList"></div>
-</section>
-
-<footer>
- ੴ Guru Ravidas Bani<br><br>
- Gurbani • Peace • Devotion<br><br>
- © Guru Ravidas Bani
-</footer>
-
 </main>
 
 <nav>
- <button data-page="home" class="active" onclick="showPage('home')">
-  <span>⌂</span>Home
- </button>
- <button data-page="music" onclick="showPage('music')">
-  <span>♫</span>Music
- </button>
- <button data-page="gurbani" onclick="showPage('gurbani')">
-  <span>📖</span>Gurbani
- </button>
- <button data-page="videos" onclick="showPage('videos')">
-  <span>▷</span>Videos
- </button>
- <button data-page="account" onclick="showPage('account')">
-  <span>♙</span>Profile
- </button>
+  <button class="active" data-page="home">
+    <svg viewBox="0 0 24 24"><path d="M3 10L12 3l9 7v11h-7v-7h-4v7H3z"/></svg>
+    Home
+  </button>
+  <button data-page="music">
+    <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 8l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/></svg>
+    Music
+  </button>
+  <button data-page="videos">
+    <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 8l6 4-6 4z"/></svg>
+    Video
+  </button>
+  <button data-page="photos">
+    <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="8" r="2"/><path d="M3 18l6-6 4 4 4-6 5 6"/></svg>
+    Gallery
+  </button>
+  <button data-page="profile">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M3 22v-3a9 9 0 0118 0v3z"/></svg>
+    Profile
+  </button>
 </nav>
 
-<div id="toast"></div>
+<dialog id="player">
+  <button class="close-btn" id="closePlayer">Close ×</button>
+  <div id="playerBody"></div>
+</dialog>
 
 <script>
+"use strict";
 
-function readStorage(key,fallback){
- try{
-  return JSON.parse(localStorage.getItem(key)) ?? fallback;
- }catch{
-  return fallback;
- }
+const library = {
+  music: [],
+  videos: [],
+  photos: []
+};
+
+const loaded = new Set();
+const dialog = document.getElementById("player");
+const playerBody = document.getElementById("playerBody");
+
+function el(tag, cls, text){
+  const node = document.createElement(tag);
+  if(cls) node.className = cls;
+  if(text !== undefined) node.textContent = text;
+  return node;
 }
 
-let content = readStorage("jp_content",[]);
-let favorites = readStorage("jp_favorites",[]);
-let user = readStorage("jp_user",null);
-
-function save(){
- localStorage.setItem("jp_content",JSON.stringify(content));
- localStorage.setItem("jp_favorites",JSON.stringify(favorites));
- localStorage.setItem("jp_user",JSON.stringify(user));
+function safeUrl(value){
+  if(typeof value !== "string" || !value.trim()) return "";
+  try{
+    const u = new URL(value,location.href);
+    return u.protocol === "https:" ||
+      (u.protocol === "http:" && u.origin === location.origin)
+      ? u.href : "";
+  }catch{
+    return "";
+  }
 }
 
-function toast(message){
- const el=document.getElementById("toast");
- el.textContent=message;
- el.style.display="block";
- setTimeout(()=>el.style.display="none",2500);
+function youtubeId(item){
+  const values = [
+    item.videoId,
+    item.youtubeId,
+    item.id?.videoId,
+    item.id,
+    item.url,
+    item.source,
+    item.sourceUrl,
+    item.link,
+    item.embedUrl
+  ];
+  for(const value of values){
+    if(typeof value !== "string") continue;
+    if(/^[A-Za-z0-9_-]{11}$/.test(value)) return value;
+    try{
+      const u = new URL(value);
+      let id = "";
+      if(u.hostname === "youtu.be"){
+        id = u.pathname.split("/")[1];
+      }else if(
+        ["youtube.com","www.youtube.com",
+        "m.youtube.com","www.youtube-nocookie.com"]
+        .includes(u.hostname)
+      ){
+        id = u.searchParams.get("v") ||
+          u.pathname.match(/\/(?:embed|shorts|live)\/([^/]+)/)?.[1];
+      }
+      if(id && /^[A-Za-z0-9_-]{11}$/.test(id)) return id;
+    }catch{}
+  }
+  return "";
+}
+
+function normalize(item){
+  if(!item || typeof item !== "object") return null;
+  const snippet = item.snippet || {};
+  const title = String(item.title || snippet.title || item.name || "");
+  const channel = String(
+    item.channelTitle || item.channel ||
+    item.author || snippet.channelTitle || ""
+  );
+  const url = safeUrl(
+    item.url || item.mediaUrl || item.imageUrl ||
+    item.audioUrl || item.videoUrl || item.src ||
+    item.image || item.link || item.sourceUrl ||
+    item.source || ""
+  );
+  const yt = youtubeId(item);
+  const thumb = safeUrl(
+    item.thumbnail?.url ||
+    (typeof item.thumbnail === "string" ? item.thumbnail : "") ||
+    snippet.thumbnails?.high?.url ||
+    item.thumbnailUrl ||
+    (yt ? "https://i.ytimg.com/vi/"+yt+"/hqdefault.jpg" : url)
+  );
+  return {
+    title,channel,url,yt,thumb,
+    description:String(item.description || snippet.description || ""),
+    category:String(item.category || item.type || "")
+  };
+}
+
+const devotional = /ravidas|ravidass|raidas|ravi dass|रविदास|रैदास|ਰਵਿਦਾਸ|ਰਵੀਦਾਸ/i;
+const musicWords = /shabad|shabd|shabda|bhajan|kirtan|keertan|music|song|gurbani|शबद|शब्द|भजन|कीर्तन|गीत|ਸ਼ਬਦ|ਸ਼ਬਦ|ਕੀਰਤਨ|ਗੁਰਬਾਣੀ|ਗੀਤ/i;
+const videoWords = /katha|pravachan|speech|documentary|history|discourse|कथा|प्रवचन|इतिहास|ਕਥਾ|ਇਤਿਹਾਸ/i;
+const irrelevant = /reaction|prank|gaming|comedy|remix meme|roast|vlog|breaking news/i;
+
+function isAudio(url){
+  return /\.(mp3|m4a|ogg|wav|aac|flac)(?:[?#]|$)/i.test(url);
+}
+
+function isVideo(url){
+  return /\.(mp4|webm|mov)(?:[?#]|$)/i.test(url);
+}
+
+function isPhoto(url){
+  return /\.(jpg|jpeg|png|webp|gif|avif)(?:[?#]|$)/i.test(url);
+}
+
+function allowed(item,type){
+  if(!item || !item.title) return false;
+
+  const text = item.title+" "+item.category;
+  const related = devotional.test(
+    text+" "+item.description+" "+item.channel
+  );
+
+  if(irrelevant.test(item.title)) return false;
+
+  if(type === "photos"){
+    return !item.yt && isPhoto(item.url) && related;
+  }
+
+  if(!related) return false;
+
+  if(type === "music"){
+    return isAudio(item.url) ||
+      (Boolean(item.yt) &&
+       musicWords.test(text) &&
+       !videoWords.test(item.title));
+  }
+
+  if(type === "videos"){
+    return (Boolean(item.yt) || isVideo(item.url)) &&
+      videoWords.test(text) &&
+      !musicWords.test(item.title);
+  }
+
+  return false;
+}
+
+function status(container,message){
+  container.replaceChildren(el("div","status",message));
+}
+
+function closePlayer(){
+  playerBody.replaceChildren();
+  if(dialog.open) dialog.close();
+}
+
+document.getElementById("closePlayer")
+  .addEventListener("click",closePlayer);
+
+dialog.addEventListener("close",()=>{
+  playerBody.replaceChildren();
+});
+
+function openMedia(item,type){
+  playerBody.replaceChildren();
+
+  if(type === "photos"){
+    const image = el("img");
+    image.src = item.url;
+    image.alt = item.title;
+    playerBody.append(image);
+  }else if(item.yt){
+    const frame = el("iframe");
+    frame.src = "https://www.youtube-nocookie.com/embed/"+item.yt;
+    frame.title = item.title;
+    frame.allow = "encrypted-media; fullscreen; picture-in-picture";
+    frame.allowFullscreen = true;
+    playerBody.append(frame);
+
+    const link = el("a","play-btn","Open on YouTube");
+    link.href = "https://www.youtube.com/watch?v="+item.yt;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    playerBody.append(link);
+  }else{
+    const media = el(type === "music" ? "audio" : "video");
+    media.src = item.url;
+    media.controls = true;
+    playerBody.append(media);
+  }
+
+  playerBody.append(el("p","media-title",item.title));
+  dialog.showModal();
+}
+
+function render(type){
+  const container = document.getElementById(type+"List");
+  const query = document.getElementById(type+"Search")
+    .value.trim().toLowerCase();
+
+  const items = library[type].filter(item=>
+    (item.title+" "+item.channel).toLowerCase().includes(query)
+  );
+
+  container.replaceChildren();
+
+  if(!items.length){
+    status(container,"No matching content available yet.");
+    return;
+  }
+
+  for(const item of items){
+    const card = el("article",
+      type === "photos" ? "photo-card" : "media-card"
+    );
+
+    const image = el("img",type === "photos" ? "" : "thumb");
+    image.src = type === "photos" ? item.url : item.thumb || "guru.jpg";
+    image.alt = item.title;
+    image.loading = "lazy";
+
+    image.addEventListener("error",()=>{
+      if(type === "photos"){
+        card.remove();
+      }else if(!image.src.endsWith("/guru.jpg")){
+        image.src = "guru.jpg";
+      }
+    });
+
+    if(type === "photos"){
+      const button = el("button");
+      button.style.cssText = "display:block;width:100%;padding:0;border:0;background:none";
+      button.append(image);
+      button.addEventListener("click",()=>openMedia(item,type));
+      card.append(button,el("div","photo-title",item.title));
+    }else{
+      const info = el("div","media-info");
+      info.append(el("div","media-title",item.title));
+      info.append(el("div","channel",item.channel || "Guru Ravidas Bani"));
+
+      const play = el("button","play-btn",
+        type === "music" ? "▶ Listen" : "▶ Watch"
+      );
+      play.addEventListener("click",()=>openMedia(item,type));
+
+      info.append(play);
+      card.append(image,info);
+    }
+
+    container.append(card);
+  }
+}
+
+async function load(type){
+  if(loaded.has(type)){
+    render(type);
+    return;
+  }
+
+  const container = document.getElementById(type+"List");
+  status(container,"Loading latest content...");
+
+  try{
+    const response = await fetch(
+      "data/"+type+".json?v="+Date.now(),
+      {cache:"no-store"}
+    );
+
+    if(!response.ok) throw new Error("Data unavailable");
+
+    const data = await response.json();
+    const rows = Array.isArray(data)
+      ? data
+      : data.items || data.results || data[type] || data.data || [];
+
+    if(!Array.isArray(rows)) throw new Error("Invalid data");
+
+    const seen = new Set();
+
+    library[type] = rows.map(normalize).filter(item=>{
+      if(!allowed(item,type)) return false;
+      const key = item.yt || item.url;
+      if(!key || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+
+    loaded.add(type);
+    render(type);
+  }catch(error){
+    status(container,"Library unavailable. Open this section again to retry.");
+  }
 }
 
 function showPage(id){
- document.querySelectorAll(".page").forEach(p=>{
-  p.classList.remove("active");
- });
-
- document.querySelectorAll("audio,video").forEach(m=>m.pause());
-
- document.getElementById(id).classList.add("active");
-
- document.querySelectorAll("nav button").forEach(b=>{
-  b.classList.toggle("active",b.dataset.page===id);
- });
-
- renderAll();
- window.scrollTo(0,0);
-}
-
-function updateFields(){
- const type=document.getElementById("category").value;
- document.getElementById("contentText").style.display=
- type==="gurbani"?"block":"none";
- document.getElementById("mediaUrl").style.display=
- type==="gurbani"?"none":"block";
-}
-
-function addContent(){
- const type=document.getElementById("category").value;
- const title=document.getElementById("contentTitle").value.trim();
- const text=document.getElementById("contentText").value.trim();
- const url=document.getElementById("mediaUrl").value.trim();
-
- if(!title){
-  toast("Please enter a title");
-  return;
- }
-
- if(type==="gurbani"&&!text){
-  toast("Please write Gurbani");
-  return;
- }
-
- if(type!=="gurbani"){
-  try{
-   if(new URL(url).protocol!=="https:")throw Error();
-  }catch{
-   toast("Enter a valid HTTPS media URL");
-   return;
-  }
- }
-
- content.unshift({
-  id:Date.now().toString(),
-  type,
-  title,
-  text,
-  url
- });
-
- save();
- renderAll();
-
- document.getElementById("contentTitle").value="";
- document.getElementById("contentText").value="";
- document.getElementById("mediaUrl").value="";
-
- toast("Content saved locally");
-}
-
-function createCard(item){
- const card=document.createElement("div");
- card.className="panel";
-
- const heading=document.createElement("h3");
- heading.textContent=item.title;
- card.appendChild(heading);
-
- if(item.type==="gurbani"){
-  const p=document.createElement("p");
-  p.textContent=item.text;
-  p.style.whiteSpace="pre-wrap";
-  p.style.fontSize="21px";
-  card.appendChild(p);
- }
-
- if(item.type==="music"||item.type==="videos"){
-  const media=document.createElement(
-   item.type==="music"?"audio":"video"
-  );
-  media.controls=true;
-  media.preload="none";
-  media.src=item.url;
-  card.appendChild(media);
- }
-
- if(item.type==="photos"){
-  const img=document.createElement("img");
-  img.src=item.url;
-  img.alt=item.title;
-  img.loading="lazy";
-  img.className="media-image";
-  card.appendChild(img);
- }
-
- const btn=document.createElement("button");
- btn.className="outline-btn";
- btn.textContent=favorites.includes(item.id)
-  ?"♥ Saved":"♡ Add to Favourites";
-
- btn.onclick=()=>{
-  if(favorites.includes(item.id)){
-   favorites=favorites.filter(id=>id!==item.id);
-  }else{
-   favorites.push(item.id);
-  }
-  save();
-  renderAll();
- };
-
- card.appendChild(btn);
- return card;
-}
-
-function render(type,search=""){
- const list=document.getElementById(type+"List");
- if(!list)return;
-
- list.replaceChildren();
-
- const items=content.filter(item=>
-  item.type===type &&
-  item.title.toLowerCase().includes(search.toLowerCase())
- );
-
- if(!items.length){
-  const p=document.createElement("p");
-  p.className="muted";
-  p.textContent="No content available yet.";
-  list.appendChild(p);
- }
-
- items.forEach(item=>list.appendChild(createCard(item)));
-}
-
-function renderFavorites(){
- const list=document.getElementById("favoritesList");
- list.replaceChildren();
-
- const items=content.filter(item=>favorites.includes(item.id));
-
- if(!items.length){
-  list.textContent="Your saved collection will appear here.";
- }
-
- items.forEach(item=>list.appendChild(createCard(item)));
-}
-
-function renderAdmin(){
- const list=document.getElementById("adminList");
- list.replaceChildren();
-
- content.forEach(item=>{
-  const card=document.createElement("div");
-  card.className="panel";
-
-  const title=document.createElement("h3");
-  title.textContent=item.title;
-
-  const btn=document.createElement("button");
-  btn.className="outline-btn";
-  btn.textContent="Delete";
-
-  btn.onclick=()=>{
-   if(!confirm("Delete this content?"))return;
-   content=content.filter(c=>c.id!==item.id);
-   favorites=favorites.filter(id=>id!==item.id);
-   save();
-   renderAll();
-  };
-
-  card.append(title,btn);
-  list.appendChild(card);
- });
-}
-
-function register(){
- const name=document.getElementById("username").value.trim();
- const email=document.getElementById("email").value.trim();
-
- if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-  toast("Enter name and valid email");
-  return;
- }
-
- user={
-  name,
-  email,
-  plan:"Not subscribed",
-  referral:"JP"+Math.random().toString(36)
-   .slice(2,8).toUpperCase()
- };
-
- save();
- renderProfile();
- toast("Demo profile created");
-}
-
-function renderProfile(){
- const profile=document.getElementById("profile");
-
- profile.textContent=user
-  ?"Welcome, "+user.name+" | "+user.plan
-  :"No profile registered.";
-
- document.getElementById("refcode").value=
-  user?user.referral:"Register first";
-}
-
-function logout(){
- user=null;
- save();
- renderProfile();
- toast("Logged out");
-}
-
-function subscribe(plan){
- if(!user){
-  showPage("account");
-  toast("Create a demo profile first");
-  return;
- }
-
- user.plan=plan+" — Demo";
- save();
- renderProfile();
- toast("Demo plan selected. No payment taken.");
-}
-
-async function copyReferral(){
- if(!user){
-  toast("Register first");
-  return;
- }
-
- try{
-  await navigator.clipboard.writeText(user.referral);
-  toast("Referral code copied");
- }catch{
-  toast("Select and copy the referral code manually");
- }
-}
-
-function renderAll(){
- ["music","gurbani","photos","videos"].forEach(t=>render(t));
- renderFavorites();
- renderAdmin();
- renderProfile();
-}
-
-renderAll();
-
-</script>
-
-<a id="jagatOnlinePortal" href="portal.html"
-style="position:fixed;right:16px;bottom:100px;
-z-index:100;background:#eac477;color:#061713;
-padding:14px;border-radius:30px;
-font-weight:bold;text-decoration:none">
-Online Membership
-</a>
-<script>
-if('serviceWorker' in navigator){
- navigator.serviceWorker.register('./sw.js')
- .catch(console.error);
-}
-</script>
-
-<section id="phase2Home" class="jp-panel">
-<h2 style="text-align:center">Divine Services</h2>
-<div class="jp-grid">
-<a class="jp-card" href="portal.html?view=gurbani">
-<span>📖</span>Gurbani Path</a>
-<a class="jp-card" href="portal.html?view=audio">
-<span>🎵</span>Divine Music</a>
-<a class="jp-card" href="portal.html?view=image">
-<span>🖼️</span>Divine Gallery</a>
-<a class="jp-card" href="portal.html?view=video">
-<span>▶️</span>Divine Videos</a>
-<a class="jp-card" href="portal.html?view=hukamnama">
-<span>🙏</span>Daily Hukamnama</a>
-<a class="jp-card" href="portal.html?view=announcement">
-<span>📢</span>Announcements</a>
-<a class="jp-card" href="portal.html?view=saved">
-<span>⭐</span>Favourites</a>
-<a class="jp-card" href="portal.html?view=profile">
-<span>👤</span>Membership</a>
-</div>
-</section>
-
-<nav id="phase2Nav" class="jp-nav">
-<a href="index.html"><span>⌂</span>Home</a>
-<a href="portal.html?view=audio"><span>♫</span>Music</a>
-<a href="portal.html?view=image"><span>▧</span>Gallery</a>
-<a href="portal.html?view=saved"><span>☆</span>Saved</a>
-<a href="portal.html?view=profile"><span>♙</span>Profile</a>
-</nav>
-
-<!-- GRB CINEMATIC JS START -->
-<script>
-
-(function(){
- function start(){
-  if(document.querySelector('.grb-cinematic'))return;
-
-  const photo='guru.jpg';
-
-  const hero=document.querySelector('.hero');
-
-  if(hero){
-   const cinematic=document.createElement('div');
-   cinematic.className='grb-cinematic';
-
-   cinematic.innerHTML=`
-    <div class="grb-halo"></div>
-    <img class="grb-main-photo" src="guru.jpg"
-    alt="Satguru Ravidas Ji">
-    <div class="grb-kicker">SATGURU RAVIDAS JI</div>
-    <h1>Guru Ravidas Bani</h1>
-    <div class="grb-bani" lang="hi">
-    प्रभु जी तुम चंदन हम पानी।<br>
-    जाकी अंग अंग बास समानी॥
-    </div>
-    <div class="grb-caption">
-    धन धन सतगुरु रविदास महाराज जी
-    </div>
-   `;
-
-   hero.before(cinematic);
-
-   const quick=document.createElement('div');
-   quick.className='grb-quick-grid';
-
-   const categories=[
-    ['gurbani','अमृत बाणी','Sacred Bani'],
-    ['music','गुरबाणी संगीत','Divine Music'],
-    ['photos','गुरुदेव दर्शन','Divine Gallery'],
-    ['videos','दिव्य वीडियो','Spiritual Videos']
-   ];
-
-   categories.forEach(([id,title,sub])=>{
-    const a=document.createElement('a');
-    a.className='grb-quick-card';
-    a.href='portal.html';
-
-    const img=document.createElement('img');
-    img.src=photo;
-    img.alt='Guru Ravidas Ji';
-    img.loading='lazy';
-
-    const strong=document.createElement('strong');
-    strong.textContent=title;
-
-    const small=document.createElement('small');
-    small.textContent=sub;
-
-    a.append(img,strong,small);
-
-    a.addEventListener('click',e=>{
-     if(typeof window.showPage==='function'
-        && document.getElementById(id)){
-      e.preventDefault();
-      window.showPage(id);
-      window.scrollTo(0,0);
-     }
-    });
-
-    quick.append(a);
-   });
-
-   cinematic.after(quick);
+  if(!["home","music","videos","photos","profile"].includes(id)){
+    id = "home";
   }
 
-  const header=document.querySelector('header');
+  closePlayer();
 
-  if(header&&!header.querySelector('.grb-header-photo')){
-   const img=document.createElement('img');
-   img.src=photo;
-   img.alt='Guru Ravidas Ji';
-   img.className='grb-header-photo';
-   header.prepend(img);
-  }
-
-  const headings=document.querySelectorAll('h2');
-
-  headings.forEach(h=>{
-   if(h.closest('.hero,.grb-cinematic,.grb-banner'))return;
-
-   const title=h.textContent.trim();
-
-   if(!/music|gurbani|gallery|video|photo|profile|account|login|register|admin|collection|membership|premium|saved|favourite|dashboard/i.test(title))return;
-
-   if(h.nextElementSibling?.classList.contains('grb-banner'))return;
-
-   const banner=document.createElement('div');
-   banner.className='grb-banner';
-
-   const img=document.createElement('img');
-   img.src=photo;
-   img.alt='Satguru Ravidas Ji';
-   img.loading='lazy';
-
-   const text=document.createElement('div');
-   const strong=document.createElement('strong');
-   strong.textContent=title;
-
-   const small=document.createElement('span');
-   small.textContent='धन धन सतगुरु रविदास जी';
-
-   text.append(strong,small);
-   banner.append(img,text);
-   h.after(banner);
+  document.querySelectorAll(".page").forEach(page=>{
+    page.classList.toggle("active",page.id === id);
   });
 
-  const footer=document.createElement('div');
-  footer.className='grb-footer';
-  footer.innerHTML=`
-   <img src="guru.jpg" alt="Guru Ravidas Ji">
-   <h3>Guru Ravidas Bani</h3>
-   <p>जय गुरुदेव • धन गुरुदेव</p>
-  `;
+  document.querySelectorAll("nav button").forEach(button=>{
+    button.classList.toggle("active",button.dataset.page === id);
+  });
 
-  document.body.append(footer);
- }
+  window.scrollTo(0,0);
 
- if(document.readyState==='loading'){
-  document.addEventListener('DOMContentLoaded',start);
- }else{
-  start();
- }
-})();
-
-</script>
-<!-- GRB CINEMATIC JS END -->
-
-<!-- GRB MULTI PHOTO JS START -->
-<script>
-
-(function(){
-
-const photos = ["1764596798247.jpg", "1764864259464.jpg", "1766396308093.jpg", "1767729791944.jpg", "1768347184706_edit_242648416288373.jpg", "1769618756919.png", "1773680201128.png", "1775821424098.png", "1775920522831.png", "1777133075718.png", "IMG_20251223_145614.jpg", "file_0000000076c471fa8499aa96af78d4ed.png", "file_00000000ebe071fa857ef7a5e81315e7.png", "file_00000000fa8072089078602cc58feea3.png"];
-
-const sections = {
-    music: [1,"Divine Shabad & Music"],
-    gurbani: [2,"Satguru Ravidas Ji Bani"],
-    photos: [3,"Divine Gallery"],
-    videos: [4,"Divine Cinema"],
-    account: [5,"My Spiritual Profile"],
-    premium: [6,"Spiritual Membership"],
-    refer: [7,"Seva & Sangat"],
-    favorites: [8,"Saved Divine Moments"],
-    admin: [9,"Seva Administration"]
-};
-
-function makeBanner(index,title){
-
-    const box = document.createElement("div");
-    box.className = "grb-photo-banner";
-    box.dataset.grbPhoto = String(index);
-
-    const img = document.createElement("img");
-    img.src = photos[index];
-    img.alt = "Satguru Ravidas Ji devotional artwork";
-    img.loading = "lazy";
-    img.decoding = "async";
-
-    const caption = document.createElement("div");
-    caption.className = "grb-photo-caption";
-    caption.textContent = title;
-
-    box.append(img,caption);
-    return box;
+  if(id in library) load(id);
 }
 
-function isOldPhoto(img){
-
-    const src = img.getAttribute("src") || "";
-
-    return /(^|\/)guru\.jpg(?:[?#].*)?$/i.test(src);
-}
-
-function updatePhotos(){
-
-    const portal = location.pathname.endsWith("portal.html");
-
-    const heroIndex = portal ? 10 : 0;
-
-    document.querySelectorAll(".grb-main-photo").forEach(img => {
-        if(isOldPhoto(img)){
-            img.src = photos[heroIndex];
-        }
-    });
-
-    Object.entries(sections).forEach(([id,data]) => {
-
-        const section = document.getElementById(id);
-
-        if(!section) return;
-
-        const [index,title] = data;
-
-        const oldImages = Array.from(
-            section.querySelectorAll("img")
-        ).filter(isOldPhoto);
-
-        oldImages.forEach(img => {
-            img.src = photos[index];
-        });
-
-        const exists = section.querySelector(
-            ".grb-photo-banner"
-        );
-
-        const hasPhoto = Array.from(
-            section.querySelectorAll("img")
-        ).some(img =>
-            img.getAttribute("src") === photos[index]
-        );
-
-        if(!exists && !hasPhoto){
-            section.prepend(makeBanner(index,title));
-        }
-
-    });
-
-    document.querySelectorAll("img").forEach(img => {
-
-        if(!isOldPhoto(img)) return;
-
-        const section = img.closest("section[id]");
-        const data = section && sections[section.id];
-
-        img.src = photos[data ? data[0] : heroIndex];
-
-    });
-
-    if(portal){
-
-        if(!document.getElementById("grbSpecialDarshan")){
-
-            const gallery = document.createElement("div");
-
-            gallery.id = "grbSpecialDarshan";
-            gallery.className = "grb-darshan-grid";
-
-            gallery.append(
-                makeBanner(11,"Divine Blessings"),
-                makeBanner(12,"Peace & Devotion"),
-                makeBanner(13,"Special Darshan")
-            );
-
-            const main = document.querySelector("main");
-
-            (main || document.body).append(gallery);
-
-        }
-
-    }
-
-}
-
-let queued = false;
-
-function scheduleUpdate(){
-
-    if(queued) return;
-
-    queued = true;
-
-    requestAnimationFrame(() => {
-        queued = false;
-        updatePhotos();
-    });
-
-}
-
-function start(){
-
-    updatePhotos();
-
-    const observer = new MutationObserver(scheduleUpdate);
-
-    observer.observe(document.body,{
-        childList:true,
-        subtree:true
-    });
-
-}
-
-if(document.readyState === "loading"){
-    document.addEventListener("DOMContentLoaded",start);
-}else{
-    start();
-}
-
-})();
-
-</script>
-<!-- GRB MULTI PHOTO JS END -->
-
-<script type="module">
-import {firebaseConfig} from './firebase-config.js?v=3';
-import {initializeApp,getApps,getApp}
-from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
-import {getAuth,onAuthStateChanged,signOut}
-from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
-
-const app = getApps().length
-  ? getApp() : initializeApp(firebaseConfig);
-
-const auth = getAuth(app);
-
-window.logout = async function(){
-  document.documentElement.classList.remove('grb-auth-ready');
-  try {
-    await signOut(auth);
-    localStorage.removeItem('jp_user');
-    location.replace('./portal.html');
-  } catch(e) {
-    document.documentElement.classList.add('grb-auth-ready');
-    alert('Logout failed: '+e.message);
-  }
-};
-
-onAuthStateChanged(auth, user => {
-  if(!user){
-    document.documentElement.classList.remove('grb-auth-ready');
-    location.replace('./portal.html'+location.search);
-    return;
-  }
-  document.documentElement.classList.add('grb-auth-ready');
+document.querySelectorAll("nav button").forEach(button=>{
+  button.addEventListener("click",()=>showPage(button.dataset.page));
 });
-</script>
 
-<!-- GRB PWA START -->
-<style>
-#grb-app-actions {
- position: fixed;
- bottom: 85px;
- right: 15px;
- z-index: 9999;
- display: flex;
- flex-direction: column;
- gap: 8px;
+Object.keys(library).forEach(type=>{
+  document.getElementById(type+"Search")
+    .addEventListener("input",()=>render(type));
+});
+
+document.getElementById("shareApp").addEventListener("click",async()=>{
+  const url = new URL("./",location.href).href;
+  try{
+    if(navigator.share){
+      await navigator.share({title:"Guru Ravidas Bani",url});
+    }else{
+      await navigator.clipboard.writeText(url);
+      document.getElementById("shareApp").textContent = "Link Copied";
+    }
+  }catch{}
+});
+
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("./sw.js").catch(console.warn);
 }
-#grb-app-actions button {
- background: linear-gradient(135deg,#e8bd58,#a87820);
- color: #111;
- border: none;
- border-radius: 25px;
- padding: 12px 18px;
- font-weight: bold;
- box-shadow: 0 4px 15px #0004;
- cursor: pointer;
-}
-</style>
-
-<div id="grb-app-actions">
- <button id="grb-install">⬇ Install App</button>
- <button id="grb-share">↗ Share App</button>
-</div>
-
-<script>
-(() => {
- let installPrompt = null;
- const install = document.getElementById('grb-install');
- const share = document.getElementById('grb-share');
- const url = 'https://vijaybadhen-coder.github.io/Jagat-Pita/';
-
- if (window.matchMedia('(display-mode: standalone)').matches
-     || navigator.standalone) {
-   install.hidden = true;
- }
-
- window.addEventListener('beforeinstallprompt', e => {
-   e.preventDefault();
-   installPrompt = e;
- });
-
- install.addEventListener('click', async () => {
-   if (installPrompt) {
-     await installPrompt.prompt();
-     const result = await installPrompt.userChoice;
-     if (result.outcome === 'accepted') {
-       install.hidden = true;
-     }
-     installPrompt = null;
-   } else {
-     alert('Open in Chrome and tap menu ⋮ then Install app or Add to Home screen. On iPhone use Safari Share menu.');
-   }
- });
-
- window.addEventListener('appinstalled', () => {
-   install.hidden = true;
- });
-
- share.addEventListener('click', async () => {
-   try {
-     if (navigator.share) {
-       await navigator.share({
-         title: 'Guru Ravidas Bani',
-         text: 'Jai Guru Ravidas Ji. Install Guru Ravidas Bani App for free.',
-         url: url
-       });
-     } else {
-       await navigator.clipboard.writeText(url);
-       alert('App link copied!');
-     }
-   } catch (e) {
-     if (e.name !== 'AbortError') {
-       alert(url);
-     }
-   }
- });
-})();
 </script>
-<!-- GRB PWA END -->
-<script src="auto-library.js" defer></script>
-<script src="grb-final.js" defer></script>
 </body>
 </html>
