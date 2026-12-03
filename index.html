@@ -1983,5 +1983,89 @@ onAuthStateChanged(auth, user => {
   document.documentElement.classList.add('grb-auth-ready');
 });
 </script>
+
+<!-- GRB PWA START -->
+<style>
+#grb-app-actions {
+ position: fixed;
+ bottom: 85px;
+ right: 15px;
+ z-index: 9999;
+ display: flex;
+ flex-direction: column;
+ gap: 8px;
+}
+#grb-app-actions button {
+ background: linear-gradient(135deg,#e8bd58,#a87820);
+ color: #111;
+ border: none;
+ border-radius: 25px;
+ padding: 12px 18px;
+ font-weight: bold;
+ box-shadow: 0 4px 15px #0004;
+ cursor: pointer;
+}
+</style>
+
+<div id="grb-app-actions">
+ <button id="grb-install">⬇ Install App</button>
+ <button id="grb-share">↗ Share App</button>
+</div>
+
+<script>
+(() => {
+ let installPrompt = null;
+ const install = document.getElementById('grb-install');
+ const share = document.getElementById('grb-share');
+ const url = 'https://vijaybadhen-coder.github.io/Jagat-Pita/';
+
+ if (window.matchMedia('(display-mode: standalone)').matches
+     || navigator.standalone) {
+   install.hidden = true;
+ }
+
+ window.addEventListener('beforeinstallprompt', e => {
+   e.preventDefault();
+   installPrompt = e;
+ });
+
+ install.addEventListener('click', async () => {
+   if (installPrompt) {
+     await installPrompt.prompt();
+     const result = await installPrompt.userChoice;
+     if (result.outcome === 'accepted') {
+       install.hidden = true;
+     }
+     installPrompt = null;
+   } else {
+     alert('Open in Chrome and tap menu ⋮ then Install app or Add to Home screen. On iPhone use Safari Share menu.');
+   }
+ });
+
+ window.addEventListener('appinstalled', () => {
+   install.hidden = true;
+ });
+
+ share.addEventListener('click', async () => {
+   try {
+     if (navigator.share) {
+       await navigator.share({
+         title: 'Guru Ravidas Bani',
+         text: 'Jai Guru Ravidas Ji. Install Guru Ravidas Bani App for free.',
+         url: url
+       });
+     } else {
+       await navigator.clipboard.writeText(url);
+       alert('App link copied!');
+     }
+   } catch (e) {
+     if (e.name !== 'AbortError') {
+       alert(url);
+     }
+   }
+ });
+})();
+</script>
+<!-- GRB PWA END -->
 </body>
 </html>

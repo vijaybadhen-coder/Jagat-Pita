@@ -1,7 +1,7 @@
 {
   "name": "Guru Ravidas Bani",
-  "short_name": "Guru Ravidas Bani",
-  "start_url": "./index.html",
+  "short_name": "GR Bani",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#061713",
@@ -17,5 +17,6 @@
       "sizes": "512x512",
       "type": "image/png"
     }
-  ]
+  ],
+  "id": "./"
 }
