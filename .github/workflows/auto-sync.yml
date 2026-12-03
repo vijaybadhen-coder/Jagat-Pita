@@ -1,0 +1,68 @@
+name: Guru Ravidas Bani Auto Sync
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: grb-auto-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Sync Multimedia
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python scripts/auto-sync.py
+
+      - name: Save Updates
+        run: |
+          git config user.name "GRB Auto Sync"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/music.json data/videos.json data/photos.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Automatic multimedia update"
+            git push
+          fi
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare Website
+        run: |
+          mkdir -p /tmp/grb-site
+          git archive HEAD | tar -x -C /tmp/grb-site
+          rm -rf /tmp/grb-site/.github
+          rm -rf /tmp/grb-site/scripts
+          find /tmp/grb-site -name '*.zip' -delete
+
+      - name: Upload Website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: /tmp/grb-site
+
+  deploy:
+    needs: sync
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy Website
+        id: deployment
+        uses: actions/deploy-pages@v4
