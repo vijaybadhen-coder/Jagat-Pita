@@ -1,4 +1,4 @@
-const CACHE = "grb-launch-v600";
+const CACHE = "grb-launch-v700";
 
 self.addEventListener("install",event=>{
   event.waitUntil(
@@ -6,7 +6,14 @@ self.addEventListener("install",event=>{
       .then(cache=>cache.addAll([
         "./index.html",
         "./guru.jpg",
-        "./manifest.json"
+        "./manifest.json",
+        "./grb-social.css?v=501",
+        "./grb-social.js?v=500",
+        "./grb-settings.css?v=600",
+        "./grb-settings.js?v=600",
+        "./gallery-final.js?v=300",
+        "./grb-ultimate.css?v=700",
+        "./grb-ultimate.js?v=700"
       ]))
       .then(()=>self.skipWaiting())
   );
@@ -35,7 +42,7 @@ self.addEventListener("fetch",event=>{
 
   const path = url.pathname.slice(scope.pathname.length);
 
-  if(!["","index.html","guru.jpg","manifest.json"].includes(path)){
+  if(!["","index.html","guru.jpg","manifest.json","grb-social.css","grb-social.js","grb-settings.css","grb-settings.js","gallery-final.js","grb-ultimate.css","grb-ultimate.js"].includes(path)){
     return;
   }
 

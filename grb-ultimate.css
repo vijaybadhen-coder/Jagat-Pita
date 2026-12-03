@@ -1,0 +1,105 @@
+#gu-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  overflow: auto;
+  background: #f0f2f5;
+  color: #18202a;
+  font-family: var(--gs-font, Arial, sans-serif);
+  font-size: var(--gs-size, 16px);
+  padding-bottom: 30px;
+}
+#gu-panel[hidden] {display:none!important}
+html[data-gs-theme="dark"] #gu-panel {
+  background:#101114;
+  color:#eee;
+}
+#gu-panel * {box-sizing:border-box}
+.gu-head {
+  position:sticky;
+  top:0;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:16px;
+  background:var(--gs-accent,#0866ff);
+  color:white;
+}
+.gu-head button {
+  background:transparent;
+  color:white;
+  font-size:24px;
+  border:0;
+}
+.gu-body {padding:12px}
+.gu-card {
+  background:white;
+  color:inherit;
+  border-radius:16px;
+  padding:16px;
+  margin-bottom:12px;
+  overflow:hidden;
+}
+html[data-gs-theme="dark"] .gu-card {
+  background:#202124;
+}
+.gu-card img {
+  width:100%;
+  height:auto;
+  border-radius:12px;
+}
+.gu-card h3 {margin:8px 0}
+.gu-card p {line-height:1.6}
+.gu-btn {
+  border:0;
+  border-radius:10px;
+  background:var(--gs-accent,#0866ff);
+  color:white;
+  padding:12px;
+  margin:5px 4px;
+  font:inherit;
+  cursor:pointer;
+}
+.gu-input {
+  width:100%;
+  padding:14px;
+  border:1px solid #999;
+  border-radius:12px;
+  font:inherit;
+  background:transparent;
+  color:inherit;
+  margin-bottom:12px;
+}
+.gu-shortcuts {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  padding:12px;
+  margin:10px 0;
+  border-radius:14px;
+  background:white;
+}
+.gu-shortcuts button {
+  border:0;
+  border-radius:10px;
+  padding:12px 4px;
+  background:transparent;
+  color:var(--gs-accent,#0866ff);
+  font:inherit;
+}
+.gu-shortcuts span {
+  display:block;
+  font-size:25px;
+  margin-bottom:6px;
+}
+html[data-gs-theme="dark"] .gu-shortcuts {
+  background:#202124;
+}
+html[data-gu-black="true"] body,
+html[data-gu-black="true"] #gu-panel,
+html[data-gu-black="true"] .gu-card,
+html[data-gu-black="true"] .gu-shortcuts {
+  background:#000!important;
+  color:#fff!important;
+}
