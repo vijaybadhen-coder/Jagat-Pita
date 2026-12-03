@@ -307,24 +307,48 @@ for name, target in [
         if re.fullmatch(r"[A-Za-z0-9_-]{11}", vid):
             target.add(vid)
 
+
+from content_filter import classify, valid_photo
+
 all_videos = details(music_ids | video_ids)
 
 music = []
 videos = []
+seen = set()
 
 for item in all_videos:
-    if (
-        item["category"] == "10"
-        or item["id"] in music_ids
-    ):
-        music.append(item)
-    else:
-        videos.append(item)
+    vid = item.get("id")
 
-gallery = photos()
+    if not vid or vid in seen:
+        continue
+
+    kind = classify(item)
+
+    if kind == "music":
+        music.append(item)
+        seen.add(vid)
+
+    elif kind == "videos":
+        videos.append(item)
+        seen.add(vid)
+
+gallery = [
+    item for item in photos()
+    if valid_photo(item)
+]
+
+music.sort(
+    key=lambda x: x.get("published", ""),
+    reverse=True
+)
+
+videos.sort(
+    key=lambda x: x.get("published", ""),
+    reverse=True
+)
 
 save("music", music[:500])
 save("videos", videos[:500])
 save("photos", gallery)
 
-print("GRB MULTIMEDIA SYNC SUCCESS")
+print("STRICT MULTIMEDIA SYNC COMPLETE")
