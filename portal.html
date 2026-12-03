@@ -603,6 +603,127 @@ audio {
 
 </style>
 <!-- GRB CINEMATIC CSS END -->
+
+<!-- GRB MULTI PHOTO CSS START -->
+<style>
+
+:root {
+    --grb-gold: #ffdc91;
+    --grb-white: #fff8ed;
+}
+
+.grb-photo-banner {
+    position: relative;
+    width: 100%;
+    margin: 18px auto;
+    overflow: hidden;
+    border-radius: 22px;
+    border: 1px solid #e9ba65;
+    background: #151b20;
+    box-shadow: 0 8px 30px #0006;
+    box-sizing: border-box;
+}
+
+.grb-photo-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+    object-fit: contain;
+    object-position: center;
+    margin: 0;
+}
+
+.grb-photo-caption {
+    position: relative;
+    padding: 16px 12px;
+    background: linear-gradient(135deg,#102d35,#302015);
+    color: #ffe4a6 !important;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: clamp(19px,5vw,27px);
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.grb-main-photo {
+    max-width: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+}
+
+.grb-darshan-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.grb-darshan-grid .grb-photo-banner {
+    margin: 0;
+}
+
+.grb-darshan-grid img {
+    aspect-ratio: 3/4;
+    object-fit: contain;
+}
+
+.grb-darshan-grid .grb-photo-caption {
+    font-size: 15px;
+}
+
+#admin .card,
+#admin .card p,
+#admin .card span,
+#admin .card small,
+#admin .card label,
+.stat,
+.stat p,
+.stat span,
+.stat small,
+.stat-card,
+.stat-card p,
+.stat-card span,
+.stat-card small,
+.stat-label,
+.dashboard-label {
+    color: #fff0ce !important;
+}
+
+.grb-photo-banner {
+    animation: grbPhotoEnter .65s ease both;
+}
+
+@keyframes grbPhotoEnter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width:600px) {
+    .grb-photo-banner {
+        border-radius: 18px;
+        margin: 12px auto 20px;
+    }
+
+    .grb-photo-banner img {
+        max-height: 440px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .grb-photo-banner {
+        animation: none;
+    }
+}
+
+</style>
+<!-- GRB MULTI PHOTO CSS END -->
 </head>
 <body>
 
@@ -1278,5 +1399,170 @@ if('serviceWorker' in navigator){
 
 </script>
 <!-- GRB CINEMATIC JS END -->
+
+<!-- GRB MULTI PHOTO JS START -->
+<script>
+
+(function(){
+
+const photos = ["1764596798247.jpg", "1764864259464.jpg", "1766396308093.jpg", "1767729791944.jpg", "1768347184706_edit_242648416288373.jpg", "1769618756919.png", "1773680201128.png", "1775821424098.png", "1775920522831.png", "1777133075718.png", "IMG_20251223_145614.jpg", "file_0000000076c471fa8499aa96af78d4ed.png", "file_00000000ebe071fa857ef7a5e81315e7.png", "file_00000000fa8072089078602cc58feea3.png"];
+
+const sections = {
+    music: [1,"Divine Shabad & Music"],
+    gurbani: [2,"Satguru Ravidas Ji Bani"],
+    photos: [3,"Divine Gallery"],
+    videos: [4,"Divine Cinema"],
+    account: [5,"My Spiritual Profile"],
+    premium: [6,"Spiritual Membership"],
+    refer: [7,"Seva & Sangat"],
+    favorites: [8,"Saved Divine Moments"],
+    admin: [9,"Seva Administration"]
+};
+
+function makeBanner(index,title){
+
+    const box = document.createElement("div");
+    box.className = "grb-photo-banner";
+    box.dataset.grbPhoto = String(index);
+
+    const img = document.createElement("img");
+    img.src = photos[index];
+    img.alt = "Satguru Ravidas Ji devotional artwork";
+    img.loading = "lazy";
+    img.decoding = "async";
+
+    const caption = document.createElement("div");
+    caption.className = "grb-photo-caption";
+    caption.textContent = title;
+
+    box.append(img,caption);
+    return box;
+}
+
+function isOldPhoto(img){
+
+    const src = img.getAttribute("src") || "";
+
+    return /(^|\/)guru\.jpg(?:[?#].*)?$/i.test(src);
+}
+
+function updatePhotos(){
+
+    const portal = location.pathname.endsWith("portal.html");
+
+    const heroIndex = portal ? 10 : 0;
+
+    document.querySelectorAll(".grb-main-photo").forEach(img => {
+        if(isOldPhoto(img)){
+            img.src = photos[heroIndex];
+        }
+    });
+
+    Object.entries(sections).forEach(([id,data]) => {
+
+        const section = document.getElementById(id);
+
+        if(!section) return;
+
+        const [index,title] = data;
+
+        const oldImages = Array.from(
+            section.querySelectorAll("img")
+        ).filter(isOldPhoto);
+
+        oldImages.forEach(img => {
+            img.src = photos[index];
+        });
+
+        const exists = section.querySelector(
+            ".grb-photo-banner"
+        );
+
+        const hasPhoto = Array.from(
+            section.querySelectorAll("img")
+        ).some(img =>
+            img.getAttribute("src") === photos[index]
+        );
+
+        if(!exists && !hasPhoto){
+            section.prepend(makeBanner(index,title));
+        }
+
+    });
+
+    document.querySelectorAll("img").forEach(img => {
+
+        if(!isOldPhoto(img)) return;
+
+        const section = img.closest("section[id]");
+        const data = section && sections[section.id];
+
+        img.src = photos[data ? data[0] : heroIndex];
+
+    });
+
+    if(portal){
+
+        if(!document.getElementById("grbSpecialDarshan")){
+
+            const gallery = document.createElement("div");
+
+            gallery.id = "grbSpecialDarshan";
+            gallery.className = "grb-darshan-grid";
+
+            gallery.append(
+                makeBanner(11,"Divine Blessings"),
+                makeBanner(12,"Peace & Devotion"),
+                makeBanner(13,"Special Darshan")
+            );
+
+            const main = document.querySelector("main");
+
+            (main || document.body).append(gallery);
+
+        }
+
+    }
+
+}
+
+let queued = false;
+
+function scheduleUpdate(){
+
+    if(queued) return;
+
+    queued = true;
+
+    requestAnimationFrame(() => {
+        queued = false;
+        updatePhotos();
+    });
+
+}
+
+function start(){
+
+    updatePhotos();
+
+    const observer = new MutationObserver(scheduleUpdate);
+
+    observer.observe(document.body,{
+        childList:true,
+        subtree:true
+    });
+
+}
+
+if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded",start);
+}else{
+    start();
+}
+
+})();
+
+</script>
+<!-- GRB MULTI PHOTO JS END -->
 </body>
 </html>
