@@ -724,6 +724,23 @@ audio {
 
 </style>
 <!-- GRB MULTI PHOTO CSS END -->
+
+<style id="grb-portal-lock">
+html:not(.grb-signed-in) body > :not(main):not(script):not(style) {
+  display:none !important;
+}
+html:not(.grb-signed-in) main > :not(#account):not(#status) {
+  display:none !important;
+}
+html:not(.grb-signed-in) #account {
+  display:block !important;
+  visibility:visible !important;
+  opacity:1 !important;
+}
+html:not(.grb-signed-in) nav {
+  display:none !important;
+}
+</style>
 </head>
 <body>
 
@@ -934,6 +951,10 @@ action('share',async()=>{
 });
 
 onAuthStateChanged(auth,async user=>{
+document.documentElement.classList.toggle(
+  'grb-signed-in', Boolean(user)
+);
+
  const current=++session;
  isAdmin=false;
  isMember=false;

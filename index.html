@@ -987,6 +987,12 @@ audio {
 
 </style>
 <!-- GRB MULTI PHOTO CSS END -->
+
+<style id="grb-auth-lock">
+html:not(.grb-auth-ready) body {
+  visibility: hidden !important;
+}
+</style>
 </head>
 
 <body>
@@ -1943,5 +1949,39 @@ if(document.readyState === "loading"){
 
 </script>
 <!-- GRB MULTI PHOTO JS END -->
+
+<script type="module">
+import {firebaseConfig} from './firebase-config.js?v=3';
+import {initializeApp,getApps,getApp}
+from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+import {getAuth,onAuthStateChanged,signOut}
+from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+
+const app = getApps().length
+  ? getApp() : initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+
+window.logout = async function(){
+  document.documentElement.classList.remove('grb-auth-ready');
+  try {
+    await signOut(auth);
+    localStorage.removeItem('jp_user');
+    location.replace('./portal.html');
+  } catch(e) {
+    document.documentElement.classList.add('grb-auth-ready');
+    alert('Logout failed: '+e.message);
+  }
+};
+
+onAuthStateChanged(auth, user => {
+  if(!user){
+    document.documentElement.classList.remove('grb-auth-ready');
+    location.replace('./portal.html'+location.search);
+    return;
+  }
+  document.documentElement.classList.add('grb-auth-ready');
+});
+</script>
 </body>
 </html>
