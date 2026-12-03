@@ -28,7 +28,11 @@ jobs:
       - name: Sync Multimedia
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-        run: python scripts/auto-sync.py
+        run: |
+          if ! python scripts/auto-sync.py; then
+            echo "::warning::Multimedia sync failed. Keeping previous data."
+            git restore -- data/music.json data/videos.json data/photos.json
+          fi
 
       - name: Save Updates
         run: |
