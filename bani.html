@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0866ff">
+<title>श्री गुरु रविदास जी की अमृत बाणी</title>
+<link rel="stylesheet" href="./grb-bani-master.css">
+</head>
+<body>
+
+<header>
+<a href="./index.html" aria-label="Home">←</a>
+<strong>अमृत बाणी</strong>
+<button id="theme" aria-label="Reading theme">☾</button>
+</header>
+
+<main>
+
+<section class="book-cover">
+<img src="./guru.jpg" alt="श्री गुरु रविदास महाराज जी">
+<h1>श्री गुरु रविदास जी</h1>
+<h2>अमृत बाणी</h2>
+<h3>आदि प्रकाश ग्रंथ</h3>
+<p>जय गुरुदेव • धन गुरुदेव</p>
+</section>
+
+<section class="tools">
+<input id="search" type="search"
+placeholder="बाणी, शब्द या श्लोक खोजें...">
+
+<div class="grid">
+<button id="readBook">📖 संपूर्ण ग्रंथ</button>
+<button id="contents">📚 अनुक्रमणिका</button>
+<button id="bookmarks">🔖 Saved Bani</button>
+<button id="resume">🕒 Continue Reading</button>
+<button id="audio">🎧 Audio Bani</button>
+<button id="offline">⬇ Offline Reading</button>
+</div>
+</section>
+
+<section class="reader-tools">
+<button id="hindi">हिंदी</button>
+<button id="punjabi">ਪੰਜਾਬੀ</button>
+<button id="smaller">A−</button>
+<button id="larger">A+</button>
+</section>
+
+<p id="status" role="status"></p>
+
+<section id="list"></section>
+
+<article id="reader" hidden>
+<div class="reader-head">
+<span id="pageNumber"></span>
+<button id="bookmark">☆ Save</button>
+</div>
+
+<h2 id="baniTitle"></h2>
+<div id="baniText"></div>
+
+<div class="page-controls">
+<button id="prev">← पिछला</button>
+<button id="next">अगला →</button>
+</div>
+</article>
+
+<section class="source">
+<h3>ग्रंथ का स्रोत</h3>
+<p id="sourceText">
+प्रामाणिक ग्रंथ उपलब्ध होने पर यहां स्रोत दिखेगा।
+</p>
+<a id="pdf" hidden target="_blank"
+rel="noopener noreferrer">
+संपूर्ण ग्रंथ PDF पढ़ें
+</a>
+</section>
+
+</main>
+
+<script src="./grb-bani-master.js" defer></script>
+</body>
+</html>

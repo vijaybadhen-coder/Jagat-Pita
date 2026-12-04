@@ -11,6 +11,13 @@ const categories=[
 
 let tracks=[];
 let selected='All Music';
+const requestedCategory=new URLSearchParams(
+ location.search
+).get('category');
+
+if(categories.includes(requestedCategory)){
+ selected=requestedCategory;
+}
 let current=null;
 let shuffle=false;
 let repeat=false;
