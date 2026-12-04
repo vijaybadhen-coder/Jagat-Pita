@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0866ff">
+<title>My Profile | Guru Ravidas Bani</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef0f4;color:#182230;font-family:Arial,sans-serif}
+button,input,textarea{font:inherit}
+button,a{touch-action:manipulation}
+button{cursor:pointer;border:0;border-radius:10px;padding:12px;font-weight:600}
+header{position:sticky;top:0;background:white;padding:15px;display:flex;align-items:center;justify-content:space-between;z-index:10;border-bottom:1px solid #ddd}
+header a{color:#0866ff;text-decoration:none;font-size:22px}
+header strong{color:#0866ff}
+main{max-width:680px;margin:auto}
+.card{background:white;padding:16px;margin-bottom:9px}
+.cover{height:210px;position:relative;background:linear-gradient(135deg,#0866ff,#b6d6ff);overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover}
+.camera{position:absolute;right:12px;bottom:12px;background:#e4e6eb;border-radius:50%;width:44px;height:44px;padding:0}
+.avatar-wrap{position:relative;width:150px;margin:-75px auto 0}
+.avatar{width:150px;height:150px;border:5px solid white;border-radius:50%;object-fit:cover;background:#eee}
+.avatar-wrap .camera{right:0;bottom:4px}
+.identity{text-align:center}
+h1{font-size:27px;margin:12px 0 5px}
+.muted{color:#65676b;font-size:14px}
+.bio{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}
+.blue{background:#0866ff;color:white}
+.gray{background:#e4e6eb;color:#182230}
+.tabs{display:flex;gap:8px;overflow:auto;background:white;padding:10px}
+.tabs button{background:white;white-space:nowrap;color:#65676b}
+.tabs button.active{background:#e7f0ff;color:#0866ff}
+input,textarea{width:100%;border:1px solid #ccd0d5;border-radius:10px;padding:12px;margin:8px 0;background:#f5f6f7;color:#182230}
+textarea{min-height:100px;resize:vertical}
+dialog{width:92%;max-width:450px;border:0;border-radius:18px;padding:20px}
+dialog::backdrop{background:#0008}
+.post{padding:14px 0;border-bottom:1px solid #ddd;white-space:pre-wrap;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+#message{padding:12px;color:#555;text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+<a href="./index.html" aria-label="Home">←</a>
+<strong>Guru Ravidas Bani</strong>
+<button class="gray" id="settings">☰</button>
+</header>
+
+<main>
+<div id="message" role="status">Profile loading...</div>
+
+<section id="guest" class="card" hidden>
+<h2>Welcome</h2>
+<p>अपनी प्रोफाइल देखने के लिए Login करें।</p>
+<button class="blue" id="login">Login / Register</button>
+</section>
+
+<div id="profile" hidden>
+<section class="card" style="padding:0">
+<div class="cover">
+<img id="cover" src="./guru.jpg" alt="Cover photo">
+<button class="camera" id="coverBtn" aria-label="Change cover">📷</button>
+</div>
+
+<div class="avatar-wrap">
+<img id="avatar" class="avatar" src="./guru.jpg" alt="Profile photo">
+<button class="camera" id="photoBtn" aria-label="Change photo">📷</button>
+</div>
+
+<div class="identity" style="padding:16px">
+<h1 id="name">My Profile</h1>
+<p class="muted">Guru Ravidas Bani Member</p>
+<p id="bio" class="bio"></p>
+<div class="actions">
+<button class="blue" id="edit">✎ Edit Profile</button>
+<button class="gray" id="dashboard">▥ Dashboard</button>
+</div>
+</div>
+</section>
+
+<nav class="tabs" id="tabs">
+<button class="active" data-tab="posts">All Posts</button>
+<button data-tab="photos">Photos</button>
+<button data-tab="about">About</button>
+</nav>
+
+<section class="card" id="content"></section>
+</div>
+</main>
+
+<input type="file" id="photoFile" accept="image/*" hidden>
+<input type="file" id="coverFile" accept="image/*" hidden>
+
+<dialog id="editor">
+<h2>Edit Profile</h2>
+<label>Display Name</label>
+<input id="editName" maxlength="60">
+<label>Bio</label>
+<textarea id="editBio" maxlength="300"></textarea>
+<div class="actions">
+<button class="blue" id="save">Save</button>
+<button class="gray" id="cancel">Cancel</button>
+</div>
+</dialog>
+
+<dialog id="menu">
+<h2>Profile Settings</h2>
+<div class="actions">
+<button class="gray" id="account">Account Portal</button>
+<button class="gray" id="removePhotos">Reset Photos</button>
+<button class="gray" id="logout">Logout</button>
+<button class="blue" id="closeMenu">Close</button>
+</div>
+<p class="muted">Profile photos और Bio इस डिवाइस पर निजी रूप से सुरक्षित हैं।</p>
+</dialog>
+
+<script type="module" src="./grb-profile.js"></script>
+</body>
+</html>
