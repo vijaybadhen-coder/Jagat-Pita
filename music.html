@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0866ff">
+<title>Guru Ravidas Music</title>
+<link rel="stylesheet" href="./grb-music-master.css">
+</head>
+<body>
+
+<header>
+<a href="./index.html" aria-label="Home">←</a>
+<img src="./guru.jpg" alt="">
+<div>
+<strong>Guru Ravidas Music</strong>
+<small>जय गुरुदेव • धन गुरुदेव</small>
+</div>
+</header>
+
+<main>
+<section class="banner">
+<img src="./guru.jpg" alt="Guru Ravidas Ji">
+<div>
+<h2>अमृतवाणी</h2>
+<p>श्री गुरु रविदास महाराज जी</p>
+<span>Devotional Audio Library</span>
+</div>
+</section>
+
+<input id="search" type="search"
+placeholder="Search Bani, Shabad, Kirtan...">
+
+<nav id="categories"></nav>
+
+<div class="heading">
+<h3 id="categoryTitle">All Music</h3>
+<span id="count">0 Audio</span>
+</div>
+
+<div id="tracks"></div>
+<p id="status" role="status"></p>
+
+<section class="sources">
+<h3>Audio Sources</h3>
+<p>अनुमति प्राप्त धार्मिक ऑडियो यहाँ जोड़े जाएंगे।</p>
+<a href="https://sachkhojacademy.org/"
+target="_blank" rel="noopener noreferrer">
+Sach Khoj Academy
+</a>
+<a href="https://rssb.org/"
+target="_blank" rel="noopener noreferrer">
+RSSB Audio Library
+</a>
+</section>
+</main>
+
+<section id="player">
+<div class="playing">
+<img src="./guru.jpg" alt="">
+<div class="track-info">
+<strong id="nowTitle">Select Audio</strong>
+<small id="nowCategory">Guru Ravidas Music</small>
+</div>
+<button id="saveCurrent" aria-label="Save audio">♡</button>
+</div>
+
+<input id="seek" type="range" min="0" max="100"
+value="0" aria-label="Playback position">
+
+<div class="times">
+<span id="elapsed">0:00</span>
+<span id="duration">0:00</span>
+</div>
+
+<div class="controls">
+<button id="shuffle" aria-label="Shuffle">⇄</button>
+<button id="prev" aria-label="Previous">⏮</button>
+<button id="play" aria-label="Play or pause">▶</button>
+<button id="next" aria-label="Next">⏭</button>
+<button id="repeat" aria-label="Repeat">↻</button>
+</div>
+
+<audio id="audio" preload="metadata"></audio>
+</section>
+
+<script src="./grb-music-master.js" defer></script>
+</body>
+</html>
