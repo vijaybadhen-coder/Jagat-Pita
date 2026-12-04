@@ -1,0 +1,47 @@
+#cloud-social {
+  background: var(--card-bg, #fff);
+  color: var(--text-color, #202124);
+  padding: 16px;
+  margin: 12px;
+  border-radius: 16px;
+}
+
+#cloud-social textarea {
+  width: 100%;
+  min-height: 90px;
+  box-sizing: border-box;
+  border: 1px solid #ccd0d5;
+  border-radius: 12px;
+  padding: 12px;
+  font: inherit;
+  background: transparent;
+  color: inherit;
+}
+
+#cloud-social button {
+  background: #0866ff;
+  color: white;
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+#cloud-social button:disabled {
+  opacity: .5;
+}
+
+#cloud-social #cloud-publish {
+  width: 100%;
+}
+
+.cloud-post {
+  padding: 16px 0;
+  border-top: 1px solid #ccd0d5;
+  overflow-wrap: anywhere;
+}
+
+.cloud-post p {
+  white-space: pre-wrap;
+}
