@@ -25,11 +25,13 @@ function init() {
   const home = document.querySelector("#grb-home");
   if (!home || document.querySelector("#cloud-social")) return;
 
-  const box = document.createElement("section");
+  const box = document.createElement("dialog");
   box.id = "cloud-social";
 
   box.innerHTML = `
+    <button id="grbCommunityClose">Close ×</button>
     <h3>🙏 संगत की पोस्ट</h3>
+    <p>Online text posts • Admin approval required</p>
     <textarea id="cloud-text"
       maxlength="2000"
       placeholder="जय गुरु रविदास जी 🙏">
@@ -39,13 +41,11 @@ function init() {
     <div id="cloud-feed"></div>
   `;
 
-  const welcome = home.querySelector(".grb-welcome");
-
-  if (welcome) {
-    welcome.after(box);
-  } else {
-    home.prepend(box);
-  }
+  const trigger=document.createElement("button");
+  trigger.id="grbCommunityOpen"; trigger.hidden=true;
+  trigger.onclick=()=>{if(!box.open)box.showModal();};
+  document.body.append(trigger,box);
+  box.querySelector("#grbCommunityClose").onclick=()=>box.close();
 
   const text = box.querySelector("#cloud-text");
   const message = box.querySelector("#cloud-message");
@@ -57,11 +57,14 @@ function init() {
 
   let user = null;
   let unsubscribe = null;
+  let unsubscribeOwn = null;
 
   onAuthStateChanged(auth, current => {
     user = current;
 
     if (unsubscribe) unsubscribe();
+    if (unsubscribeOwn) unsubscribeOwn();
+    box.querySelector("#grb-own-posts")?.remove();
     feed.replaceChildren();
 
     publish.disabled = !user;
@@ -78,6 +81,14 @@ function init() {
 
     message.textContent = "";
 
+    const own=document.createElement("div"); own.id="grb-own-posts"; feed.before(own);
+    unsubscribeOwn=onSnapshot(query(collection(db,"socialPosts"),where("uid","==",current.uid),limit(50)), snap=>{
+      own.replaceChildren();
+      for(const d of snap.docs.filter(d=>d.data().approved===false)){
+        const p=document.createElement("p");p.textContent="Pending approval: "+d.data().text;
+        const b=document.createElement("button");b.textContent="Delete"; b.onclick=async()=>{if(confirm("Delete pending post?")){try{await deleteDoc(doc(db,"socialPosts",d.id));}catch{message.textContent="Delete failed";}}}; own.append(p,b);
+      }
+    },()=>{own.textContent="Pending status unavailable.";});
     const q = query(
       collection(db, "socialPosts"),
       where("approved", "==", true),

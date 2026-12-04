@@ -1,4 +1,4 @@
-const CACHE = "grb-launch-v1796357786";
+const CACHE = "grb-launch-v1796359310";
 
 self.addEventListener("install",event=>{
   event.waitUntil(
@@ -8,12 +8,17 @@ self.addEventListener("install",event=>{
         "./guru.jpg",
         "./manifest.json",
         "./grb-social.css?v=501",
-        "./grb-social.js?v=500",
+        "./grb-social.js?v=1796359310",
         "./grb-settings.css?v=600",
         "./grb-settings.js?v=600",
         "./gallery-final.js?v=300",
         "./grb-ultimate.css?v=700",
-        "./grb-ultimate.js?v=700"
+        "./grb-ultimate.js?v=1796359310",
+        "./grb-master.css?v=1796359310",
+        "./grb-posts.css?v=1796359310",
+        "./grb-posts.js?v=1796359310",
+        "./grb-shorts.js?v=1796359310",
+        "./grb-shorts.css?v=1796324925"
       ]))
       .then(()=>self.skipWaiting())
   );
@@ -42,7 +47,7 @@ self.addEventListener("fetch",event=>{
 
   const path = url.pathname.slice(scope.pathname.length);
 
-  if(!["","index.html","guru.jpg","manifest.json","grb-social.css","grb-social.js","grb-settings.css","grb-settings.js","gallery-final.js","grb-ultimate.css","grb-ultimate.js"].includes(path)){
+  if(!["","index.html","guru.jpg","manifest.json","grb-social.css","grb-social.js","grb-settings.css","grb-settings.js","gallery-final.js","grb-ultimate.css","grb-ultimate.js","grb-master.css","grb-posts.css","grb-posts.js","grb-shorts.js","grb-shorts.css"].includes(path)){
     return;
   }
 

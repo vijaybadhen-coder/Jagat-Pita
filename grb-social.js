@@ -7,6 +7,7 @@
     videos:'<rect x="2" y="4" width="20" height="16" rx="4"/><path d="M10 8l6 4-6 4z"/>',
     photos:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="2"/><path d="M3 18l6-6 4 4 3-3 5 5"/>',
     account:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0116 0v2"/>',
+    community:'<circle cx="9" cy="7" r="3"/><path d="M2 20v-3a7 7 0 0114 0v3M16 5a3 3 0 010 6M18 14a5 5 0 014 5"/>',
     search:'<circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/>',
     menu:'<path d="M3 5h18M3 12h18M3 19h18"/>',
     share:'<path d="M12 3v13M7 8l5-5 5 5M4 14v7h16v-7"/>'
@@ -21,7 +22,8 @@
     ["music","Music"],
     ["videos","Video"],
     ["photos","Gallery"],
-    ["account","Profile"]
+    ["account","Profile"],
+    ["community","Community"]
   ];
 
   function el(tag,cls,text) {
@@ -87,10 +89,7 @@
 
     header.innerHTML = `
       <div class="grb-top">
-        <button class="grb-icon-btn"
-          id="grb-menu" aria-label="Menu">
-          ${svg("menu")}
-        </button>
+        <img class="grb-brand-logo" src="guru.jpg" alt="App logo">
         <div class="grb-brand">Guru Ravidas Bani</div>
         <button class="grb-icon-btn"
           id="grb-search-btn" aria-label="Search">
@@ -100,6 +99,7 @@
           id="grb-share-btn" aria-label="Share">
           ${svg("share")}
         </button>
+        <button class="grb-icon-btn" id="grb-menu" aria-label="Menu">${svg("menu")}</button>
       </div>
       <div class="grb-tabs"></div>
     `;
@@ -109,12 +109,14 @@
     const tabs = header.querySelector(".grb-tabs");
 
     function navigate(id) {
+      if(id === "community") { const b=document.getElementById("grbCommunityOpen"); if(b)b.click(); else alert("Online community unavailable. Try again when connected."); return; }
+      const page = id === "account" ? "profile" : id;
       const old = oldButtons.find(
         b => b.dataset.page === id
       );
 
       if(typeof window.showPage === "function") {
-        window.showPage(id);
+        window.showPage(page);
       } else if(old) {
         old.click();
       } else {
@@ -203,7 +205,9 @@
 
     let items = [];
     let cursor = 0;
-    const liked = new Set();
+    let previousLikes = [];
+    try { previousLikes = JSON.parse(localStorage.getItem("grb-feed-likes") || "[]"); } catch {}
+    const liked = new Set(Array.isArray(previousLikes) ? previousLikes : []);
 
     const welcome = {
       id:"welcome",
@@ -228,7 +232,17 @@
         item.title || "Guru Ravidas Ji"
       ));
 
-      b.onclick = () => navigate("photos");
+      b.onclick = () => {
+        const d = document.createElement("dialog");
+        d.className = "grb-story-view";
+        const close = el("button", "", "Close ×");
+        close.onclick = () => d.close();
+        const photo = el("img"); photo.src = image; photo.alt = img.alt;
+        d.append(close,photo,el("p","",item.title || "Guru Ravidas Ji"));
+        const link = el("a","","Original source"); link.href = safeURL(item.url) || image;
+        link.target="_blank"; link.rel="noopener noreferrer"; d.append(link);
+        document.body.append(d); d.addEventListener("close",()=>d.remove(),{once:true}); d.showModal();
+      };
       stories.append(b);
     }
 
@@ -278,10 +292,12 @@
 
       const key = String(item.id || image);
 
+      if(liked.has(key)){ like.classList.add("liked"); like.textContent="♥ Liked"; }
       like.onclick = () => {
         if(liked.has(key)) liked.delete(key);
         else liked.add(key);
 
+        try { localStorage.setItem("grb-feed-likes",JSON.stringify([...liked])); } catch {}
         like.classList.toggle("liked",liked.has(key));
         like.textContent = liked.has(key)
           ? "♥ Liked" : "♡ Like";
@@ -298,7 +314,13 @@
       shareButton.onclick = () =>
         share(source || image,caption.textContent);
 
-      actions.append(like,link,shareButton);
+      const note = el("button","","Private note");
+      note.onclick=()=>{
+        const k="grb-note:"+key;
+        try { const value=prompt("Private note (only this device)",localStorage.getItem(k)||"");
+          if(value!==null)localStorage.setItem(k,value.slice(0,1000)); } catch { alert("Storage unavailable"); }
+      };
+      actions.append(like,note,link,shareButton);
 
       const licenseURL = safeURL(item.licenseUrl);
       if(licenseURL) {

@@ -163,9 +163,8 @@
     player = null;
 
     if (active) {
-      active.querySelector(
-        ".grb-reel-player"
-      )?.remove();
+      active.querySelector(".grb-reel-player,iframe")?.remove();
+      active.classList.remove("grb-playing");
     }
 
     active = null;
@@ -177,6 +176,7 @@
     }
 
     if (active === card) return;
+    if (!manual && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     stop();
 
@@ -193,6 +193,7 @@
         document.hidden
       ) return;
 
+      card.classList.add("grb-playing");
       const holder = el("div", "grb-reel-player");
       card.insertBefore(
         holder,
@@ -257,7 +258,7 @@
 
     const h = Math.max(0,
       Math.min(r.bottom, innerHeight) -
-      Math.max(r.top, 0)
+      Math.max(r.top, document.getElementById("grb-social-header")?.getBoundingClientRect().bottom || 0)
     );
 
     return (w * h) /
@@ -268,6 +269,7 @@
     if (
       !autoplay ||
       document.hidden ||
+      document.querySelector("dialog[open]") ||
       !root?.getClientRects().length ||
       !home?.getClientRects().length
     ) {
@@ -412,7 +414,7 @@
 
   async function loadVideos() {
     const results = await Promise.allSettled(
-      ["data/videos.json", "data/shorts.json"]
+      ["data/videos.json", "data/music.json"]
         .map(async path => {
           const r = await fetch(path, {
             cache: "no-store"
@@ -511,10 +513,8 @@
     );
 
     if (oldStories) {
-      oldStories.before(root);
-      oldStories.style.setProperty(
-        "display", "none", "important"
-      );
+      const quick = home.querySelector(".gu-shortcuts");
+      (quick || oldStories).after(root);
     } else {
       home.prepend(root);
     }

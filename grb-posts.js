@@ -3,6 +3,7 @@
 
 const $=id=>document.getElementById(id);
 let selected=null;
+let kind="post";
 let previewURL=null;
 let mediaURLs=[];
 let db;
@@ -68,7 +69,12 @@ function clearPreview(){
   $("grbPostFile").value="";
 }
 
-function openComposer(type){
+function openComposer(type,mode="post"){
+  kind=mode;
+  clearPreview();
+  $("grbPostText").value="";
+  $("grbPostDialog").querySelector("h2").textContent=mode==="story"?"Create local Story":"Create Post";
+  message("");
   $("grbPostDialog").showModal();
   if(type){
     $("grbPostFile").accept=type+"/*";
@@ -89,7 +95,24 @@ async function render(){
 
   posts.sort((a,b)=>b.created-a.created);
 
+  const stories=document.querySelector("#grb-home .grb-stories");
+  stories.querySelectorAll(".grb-private-story").forEach(x=>x.remove());
   for(const p of posts){
+    if(p.kind==="story"){
+      if(Date.now()-p.created>=86400000)continue;
+      const b=element("button","grb-story grb-private-story");
+      const image=element("img"); image.src=p.blob?.type.startsWith("image/")?URL.createObjectURL(p.blob):"guru.jpg";
+      if(image.src.startsWith("blob:"))mediaURLs.push(image.src);
+      image.alt="Local story"; b.append(image,element("span","","My Story · Private"));
+      b.onclick=()=>{
+        const d=element("dialog","grb-story-view"); const close=element("button","","Close ×"); close.onclick=()=>d.close();
+        const urls=[]; d.append(close); if(p.blob)d.append(media(p.blob,p.type,urls));
+        d.append(element("p","",p.text||"Private story"));
+        const del=element("button","","Delete story"); del.onclick=async()=>{if(confirm("Delete story?")){await store("readwrite",s=>s.delete(p.id));d.close();await render();}};d.append(del);
+        document.body.append(d);d.addEventListener("close",()=>{urls.forEach(URL.revokeObjectURL);d.remove();},{once:true});d.showModal();
+      };
+      stories.querySelector("#grbCreateStory").after(b);continue;
+    }
     const card=element("article","grbp-post");
     const row=element("div","grbp-row");
     const avatar=element("img","grbp-avatar");
@@ -98,7 +121,7 @@ async function render(){
 
     const info=element("div");
     info.append(
-      element("strong","","My devotional post"),
+      element("strong","","My post · Private"),
       element("div","grbp-time",
         new Date(p.created).toLocaleString())
     );
@@ -132,7 +155,10 @@ async function render(){
       }
     };
 
-    actions.append(like,del);
+    const note=element("button","grbp-button","Private note");
+    note.onclick=async()=>{const text=prompt("Note saved only on this device",p.note||"");if(text!==null){p.note=text.slice(0,1000);await store("readwrite",s=>s.put(p));await render();}};
+    if(p.note)card.append(element("p","grbp-time",p.note));
+    actions.append(like,note,del);
     card.append(actions);
     feed.append(card);
   }
@@ -140,7 +166,8 @@ async function render(){
 
 async function init(){
   const home=$("home");
-  if(!home||$("grbPostComposer"))return;
+  const root=$("grb-home");
+  if(!home||!root||$("grbPostComposer"))return;
 
   const composer=element("div");
   composer.id="grbPostComposer";
@@ -151,7 +178,7 @@ async function init(){
            alt="Guru Ravidas Bani">
       <button id="grbOpenPost"
         class="grbp-button grbp-open">
-        जय गुरु रविदास जी 🙏
+        आपके मन में क्या है?
       </button>
       <button id="grbQuickPhoto"
         class="grbp-button" aria-label="Add photo">
@@ -159,15 +186,16 @@ async function init(){
       </button>
     </div>
     <div class="grbp-actions">
-      <button id="grbTextPost" class="grbp-button">
-        ✍️ Status
+      <button id="grbTextPost" class="grbp-button" title="Open YouTube live channel">
+        🔴 Live
       </button>
       <button id="grbPhotoPost" class="grbp-button">
         📷 Photo
       </button>
       <button id="grbVideoPost" class="grbp-button">
-        🎥 Video
+        🎬 Reel
       </button>
+      <button id="grbStoryPost" class="grbp-button">📷 Story</button>
     </div>
   `;
 
@@ -183,7 +211,8 @@ async function init(){
       <button id="grbClosePost"
         class="grbp-button">✕</button>
     </div>
-    <p>Guru Ravidas Bani</p>
+    <p>Private device post • केवल इस डिवाइस पर</p>
+    <button id="grbOpenCommunity" class="grbp-button grbp-blue">Online Status / Community</button>
     <textarea id="grbPostText" maxlength="5000"
       placeholder="आप क्या साझा करना चाहते हैं?">
     </textarea>
@@ -207,8 +236,15 @@ async function init(){
       style="width:100%">Post</button>
   `;
 
-  home.prepend(feed);
-  home.prepend(composer);
+  root.prepend(composer);
+  root.querySelector("#grb-feed").before(feed);
+  const stories=root.querySelector(".grb-stories");
+  const create=element("button","grb-story grb-create-story");
+  create.id="grbCreateStory";
+  const cover=element("img"); cover.src="guru.jpg"; cover.alt="Create story";
+  create.append(cover,element("span","","＋ स्टोरी बनाएं"));
+  create.onclick=()=>openComposer("image","story");
+  stories.prepend(create);
   document.body.append(dialog);
 
   $("grbPostText").value="";
@@ -226,7 +262,12 @@ async function init(){
   }
 
   $("grbOpenPost").onclick=()=>openComposer();
-  $("grbTextPost").onclick=()=>openComposer();
+  $("grbTextPost").onclick=()=>window.open("https://www.youtube.com/@officialvijaybadhen/live","_blank","noopener,noreferrer");
+  $("grbStoryPost").onclick=()=>openComposer("image","story");
+  $("grbOpenCommunity").onclick=()=>{
+    if(!$("grbCommunityOpen")){message("Online community unavailable.");return;}
+    dialog.close(); $("grbCommunityOpen").click();
+  };
   $("grbPhotoPost").onclick=()=>openComposer("image");
   $("grbQuickPhoto").onclick=()=>openComposer("image");
   $("grbVideoPost").onclick=()=>openComposer("video");
@@ -273,6 +314,7 @@ async function init(){
   $("grbPublishPost").onclick=async()=>{
     const text=$("grbPostText").value.trim();
 
+    if(kind==="story"&&!selected){message("Choose a story photo or video.");return;}
     if(!text&&!selected){
       message("Write a status or select media.");
       return;
@@ -285,6 +327,7 @@ async function init(){
       await store("readwrite",s=>s.put({
         id:crypto.randomUUID(),
         text,
+        kind,
         blob:selected,
         type:selected?.type||"",
         created:Date.now(),

@@ -447,16 +447,25 @@ function init(){
       ["📅","Calendar",calendar],
       ["🎵","Bhajan",music],
       ["📚","History",biography],
-      ["⭐","Saved",saved]
+      ["⭐","Saved",saved],
+      ["👥","Community",()=>{const b=document.getElementById("grbCommunityOpen");if(b)b.click();else alert("Online community unavailable. Try again when connected.");}],
+      ["▦","See All",()=>document.getElementById("grb-menu")?.click()]
     ]){
       const b=node("button");
       b.append(node("span",icon),node("div",label));
       b.onclick=fn;
       shortcuts.append(b);
     }
-    const welcome=home.querySelector(".grb-welcome");
-    if(welcome)welcome.after(shortcuts);
-    else home.prepend(shortcuts);
+    const stories=home.querySelector(".grb-stories");
+    if(stories){
+      stories.after(shortcuts);
+      const covers=[["Daily Bani",bani,"1764596798247.jpg"],["Darshan",darshan,"guru.jpg"],["Bhajan",music,"1773680201128.png"]];
+      for(const [label,fn,image] of covers.reverse()){
+        const b=node("button","","grb-story");
+        const img=node("img"); img.src=image; img.alt=label;
+        b.append(img,node("span",label)); b.onclick=fn; stories.prepend(b);
+      }
+    } else home.prepend(shortcuts);
   }
 
   const searchButton=$("#grb-search-btn");
