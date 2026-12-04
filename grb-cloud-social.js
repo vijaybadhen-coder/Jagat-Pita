@@ -1,177 +1,22 @@
-import { firebaseConfig } from "./firebase-config.js";
-
-import {
-  initializeApp, getApps
-} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-
-import {
-  getAuth, onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-
-import {
-  getFirestore, collection, addDoc,
-  query, where, limit, onSnapshot,
-  serverTimestamp, deleteDoc, doc
-} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-const app = getApps().length
-  ? getApps()[0]
-  : initializeApp(firebaseConfig);
-
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-function init() {
-  const home = document.querySelector("#grb-home");
-  if (!home || document.querySelector("#cloud-social")) return;
-
-  const box = document.createElement("dialog");
-  box.id = "cloud-social";
-
-  box.innerHTML = `
-    <button id="grbCommunityClose">Close ×</button>
-    <h3>🙏 संगत की पोस्ट</h3>
-    <p>Online text posts • Admin approval required</p>
-    <textarea id="cloud-text"
-      maxlength="2000"
-      placeholder="जय गुरु रविदास जी 🙏">
-    </textarea>
-    <button id="cloud-publish">Publish Status</button>
-    <p id="cloud-message" role="status"></p>
-    <div id="cloud-feed"></div>
-  `;
-
-  const trigger=document.createElement("button");
-  trigger.id="grbCommunityOpen"; trigger.hidden=true;
-  trigger.onclick=()=>{if(!box.open)box.showModal();};
-  document.body.append(trigger,box);
-  box.querySelector("#grbCommunityClose").onclick=()=>box.close();
-
-  const text = box.querySelector("#cloud-text");
-  const message = box.querySelector("#cloud-message");
-  const feed = box.querySelector("#cloud-feed");
-  const publish = box.querySelector("#cloud-publish");
-
-  text.value = "";
-  publish.disabled = true;
-
-  let user = null;
-  let unsubscribe = null;
-  let unsubscribeOwn = null;
-
-  onAuthStateChanged(auth, current => {
-    user = current;
-
-    if (unsubscribe) unsubscribe();
-    if (unsubscribeOwn) unsubscribeOwn();
-    box.querySelector("#grb-own-posts")?.remove();
-    feed.replaceChildren();
-
-    publish.disabled = !user;
-
-    if (!user) {
-      message.textContent = "पोस्ट करने के लिए Login करें।";
-
-      const link = document.createElement("a");
-      link.href = "./portal.html";
-      link.textContent = " Login / Register";
-      message.append(link);
-      return;
-    }
-
-    message.textContent = "";
-
-    const own=document.createElement("div"); own.id="grb-own-posts"; feed.before(own);
-    unsubscribeOwn=onSnapshot(query(collection(db,"socialPosts"),where("uid","==",current.uid),limit(50)), snap=>{
-      own.replaceChildren();
-      for(const d of snap.docs.filter(d=>d.data().approved===false)){
-        const p=document.createElement("p");p.textContent="Pending approval: "+d.data().text;
-        const b=document.createElement("button");b.textContent="Delete"; b.onclick=async()=>{if(confirm("Delete pending post?")){try{await deleteDoc(doc(db,"socialPosts",d.id));}catch{message.textContent="Delete failed";}}}; own.append(p,b);
-      }
-    },()=>{own.textContent="Pending status unavailable.";});
-    const q = query(
-      collection(db, "socialPosts"),
-      where("approved", "==", true),
-      limit(100)
-    );
-
-    unsubscribe = onSnapshot(q, snapshot => {
-      feed.replaceChildren();
-
-      const posts = snapshot.docs.sort((a,b) =>
-        (b.data().createdAt?.seconds || 0) -
-        (a.data().createdAt?.seconds || 0)
-      );
-
-      for (const item of posts) {
-        const data = item.data();
-        const card = document.createElement("article");
-        card.className = "cloud-post";
-
-        const title = document.createElement("strong");
-        title.textContent = "🙏 संगत सदस्य";
-
-        const content = document.createElement("p");
-        content.textContent = data.text;
-
-        card.append(title, content);
-
-        if (data.uid === user?.uid) {
-          const remove = document.createElement("button");
-          remove.textContent = "Delete";
-
-          remove.onclick = async () => {
-            if (!confirm("Delete this post?")) return;
-
-            try {
-              await deleteDoc(doc(db,"socialPosts",item.id));
-            } catch {
-              message.textContent = "Delete failed.";
-            }
-          };
-
-          card.append(remove);
-        }
-
-        feed.append(card);
-      }
-    }, () => {
-      message.textContent = "Feed unavailable. Check Firebase rules.";
-    });
-  });
-
-  publish.onclick = async () => {
-    if (!user) return;
-
-    const content = text.value.trim();
-    if (!content || content.length > 2000) return;
-
-    publish.disabled = true;
-
-    try {
-      await addDoc(collection(db,"socialPosts"), {
-        uid: user.uid,
-        text: content,
-        approved: false,
-        createdAt: serverTimestamp()
-      });
-
-      text.value = "";
-      message.textContent =
-        "पोस्ट Admin approval के लिए भेज दी गई है।";
-    } catch {
-      message.textContent = "Posting failed. Check Firebase rules.";
-    } finally {
-      publish.disabled = !user;
-    }
-  };
-}
-
-const observer = new MutationObserver(init);
-
-observer.observe(document.body, {
-  childList: true,
-  subtree: true
-});
-
-init();
+import {firebaseConfig} from './firebase-config.js';
+import {initializeApp,getApps} from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+import {getAuth,onAuthStateChanged,getIdTokenResult} from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+import {getFirestore,collection,doc,query,where,limit,getDocs,getDoc,setDoc,addDoc,updateDoc,deleteDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+const app=getApps()[0]||initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
+const box=document.createElement('dialog');box.id='cloud-social';
+const trigger=document.createElement('button');trigger.id='grbCommunityOpen';trigger.hidden=true;
+const el=(tag,text)=>{const e=document.createElement(tag);e.textContent=text||'';return e};
+const msg=el('p');msg.setAttribute('role','status');const feed=el('div');const controls=el('div');
+let user=null,admin=false,epoch=0;
+const button=(label,fn)=>{const b=el('button',label);b.type='button';b.onclick=async()=>{b.disabled=true;try{await fn()}catch(e){msg.textContent='कार्य पूरा नहीं हुआ: '+(e.code||e.message)}finally{b.disabled=false}};return b};
+const col=(...p)=>collection(db,...p), ref=(...p)=>doc(db,...p), rows=async(c,...q)=>(await getDocs(query(c,...q,limit(50)))).docs;
+const blocked=()=>{try{return JSON.parse(localStorage.getItem('grb-blocked-'+user.uid)||'[]')}catch{return []}};
+const block=uid=>{localStorage.setItem('grb-blocked-'+user.uid,JSON.stringify([...new Set([...blocked(),uid])]));return refresh()};
+const share=async text=>{const url=location.origin+location.pathname;if(navigator.share)await navigator.share({text,url});else{await navigator.clipboard.writeText(text+' '+url);msg.textContent='Link copied'}};
+async function refresh(){const run=++epoch;feed.replaceChildren();if(!user)return;const uid=user.uid;const posts=await rows(col('socialPosts'),where('approved','==',true));const own=await rows(col('socialPosts'),where('uid','==',uid));if(run!==epoch)return;
+feed.append(el('h3','मेरी पोस्ट की स्थिति'));for(const p of own){const d=p.data();const card=el('article');card.append(el('p',d.text),el('small',d.approved?'स्वीकृत':'Approval बाकी'),button('Delete',async()=>{if(confirm('पोस्ट हटाएँ?')){await deleteDoc(p.ref);await refresh()}}));feed.append(card)}
+if(admin){feed.append(el('h3','Admin moderation'));for(const p of await rows(col('socialPosts'),where('approved','==',false))){const c=el('article');c.append(el('p',p.data().text),button('Approve',async()=>{await updateDoc(p.ref,{approved:true});await refresh()}),button('Reject',async()=>{await deleteDoc(p.ref);await refresh()}));feed.append(c)}for(const r of await rows(col('grbReports'))){const d=r.data(),c=el('article');c.append(el('p','Report: '+d.reason),button('Review post',async()=>{const p=await getDoc(ref('socialPosts',d.postId));msg.textContent=p.exists()?p.data().text:'Post removed'}),button('Remove reported post',async()=>{if(confirm('Remove post?')){await deleteDoc(ref('socialPosts',d.postId));await deleteDoc(r.ref);await refresh()}}),button('Dismiss',async()=>{await deleteDoc(r.ref);await refresh()}));feed.append(c)}}
+if(run!==epoch)return;feed.append(el('h3','संगत की पोस्ट'));for(const p of posts.sort((a,b)=>(b.data().createdAt?.seconds||0)-(a.data().createdAt?.seconds||0))){const d=p.data();if(blocked().includes(d.uid))continue;const c=el('article');c.append(el('strong','🙏 संगत सदस्य'),el('p',d.text));const like=ref('socialPosts',p.id,'likes',uid);c.append(button('🙏 Like / Unlike',async()=>{if((await getDoc(like)).exists())await deleteDoc(like);else await setDoc(like,{uid});msg.textContent='Reaction updated'}),button('Share',()=>share(d.text)),button('Comments',()=>comments(p,c)),button('Report',async()=>{const reason=prompt('Report reason (personal information न लिखें)');if(reason?.trim()){await setDoc(ref('grbReports',p.id+'_'+uid),{uid,postId:p.id,reason:reason.trim().slice(0,300)});msg.textContent='Report submitted'}}));if(d.uid!==uid)c.append(button('Block',()=>block(d.uid)));if(admin)c.append(button('Remove',async()=>{if(confirm('Remove post?')){await deleteDoc(p.ref);await refresh()}}));feed.append(c)}}
+async function comments(p,c){c.querySelector('.grb-comments')?.remove();const area=el('div');area.className='grb-comments';c.append(area);const path=col('socialPosts',p.id,'comments');for(const r of await rows(path,where('approved','==',true))){if(blocked().includes(r.data().uid))continue;const line=el('p',r.data().text);if(admin||r.data().uid===user.uid)line.append(button('Delete',async()=>{await deleteDoc(r.ref);await comments(p,c)}));area.append(line)}if(admin)for(const r of await rows(path,where('approved','==',false))){const line=el('p',r.data().text);line.append(button('Approve',async()=>{await updateDoc(r.ref,{approved:true});await comments(p,c)}),button('Reject',async()=>{await deleteDoc(r.ref);await comments(p,c)}));area.append(line)}const t=el('textarea');t.maxLength=500;t.placeholder='टिप्पणी लिखें';area.append(t,button('Send for approval',async()=>{if(!t.value.trim())return;await addDoc(path,{uid:user.uid,text:t.value.trim(),approved:false,createdAt:serverTimestamp()});t.value='';msg.textContent='Comment approval के लिए भेजा गया'}))}
+box.append(button('Close ×',()=>box.close()),el('h2','🙏 Community'),msg,controls,feed);document.body.append(trigger,box);trigger.onclick=()=>{if(!box.open)box.showModal();refresh().catch(e=>msg.textContent=e.code||e.message)};
+onAuthStateChanged(auth,async u=>{++epoch;user=u;admin=false;controls.replaceChildren();feed.replaceChildren();if(!u){const a=el('a','Login / Register');a.href='./portal.html';controls.append(a);return}try{const token=await getIdTokenResult(u);if(user!==u)return;admin=token.claims.admin===true;const t=el('textarea');t.maxLength=2000;t.placeholder='जय गुरु रविदास जी 🙏';controls.append(t,button('Publish Status',async()=>{if(!t.value.trim())return;await addDoc(col('socialPosts'),{uid:u.uid,text:t.value.trim(),approved:false,createdAt:serverTimestamp()});t.value='';msg.textContent='Approval के लिए भेजा गया';await refresh()}),button('Refresh',refresh),button('Unblock all',()=>{localStorage.removeItem('grb-blocked-'+u.uid);return refresh()}));if(box.open)await refresh()}catch(e){msg.textContent=e.code||e.message}});
