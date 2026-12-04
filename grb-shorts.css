@@ -1,0 +1,129 @@
+
+#grbShorts {
+  margin: 12px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--card-bg, #ffffff);
+  color: var(--text-color, #18202a);
+}
+
+#grbShorts * {
+  box-sizing: border-box;
+}
+
+.grb-shorts-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.grb-shorts-title {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.grb-shorts-track {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.grb-shorts-track::-webkit-scrollbar {
+  display: none;
+}
+
+.grb-reel {
+  flex: 0 0 48%;
+  min-width: 140px;
+  max-width: 240px;
+  aspect-ratio: 9/16;
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #111;
+  scroll-snap-align: start;
+  color: white;
+}
+
+.grb-reel img,
+.grb-reel iframe,
+.grb-reel-player {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+}
+
+.grb-reel-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 32px 10px 12px;
+  background: linear-gradient(
+    transparent, rgba(0,0,0,.85)
+  );
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.grb-reel-actions {
+  position: absolute;
+  right: 7px;
+  bottom: 85px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 3;
+}
+
+#grbShorts button {
+  cursor: pointer;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 11px;
+  font: inherit;
+}
+
+.grb-reel-actions button {
+  background: rgba(0,0,0,.65);
+  color: white;
+}
+
+.grb-shorts-toggle {
+  background: #0866ff;
+  color: white;
+  font-size: 12px !important;
+}
+
+.grb-shorts-message {
+  padding: 20px 8px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.grb-reel:fullscreen {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  border-radius: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  #grbShorts {
+    background: var(--card-bg, #242526);
+    color: var(--text-color, #fff);
+  }
+}
+
+[data-theme="dark"] #grbShorts,
+.dark #grbShorts {
+  background: #242526;
+  color: #fff;
+}

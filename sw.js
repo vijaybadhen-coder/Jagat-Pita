@@ -1,4 +1,4 @@
-const CACHE = "grb-launch-v700";
+const CACHE = "grb-launch-v1796324925";
 
 self.addEventListener("install",event=>{
   event.waitUntil(
