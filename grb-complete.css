@@ -1,0 +1,116 @@
+.gcm-page{
+ margin:0;
+ background:#f0f2f5;
+ color:#182235;
+ font:16px system-ui,sans-serif
+}
+.gcm-page *{box-sizing:border-box}
+.gcm-page main{
+ max-width:850px;
+ margin:auto;
+ padding:12px
+}
+.gcm-header{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ padding:14px;
+ background:#fff;
+ border-bottom:1px solid #dce2ea;
+ position:sticky;
+ top:0;
+ z-index:2
+}
+.gcm-header strong{color:#0866ff}
+.gcm-page a{
+ color:#0866ff;
+ text-decoration:none
+}
+.gcm-page button,
+.gcm-page input,
+.gcm-page select{
+ font:inherit;
+ padding:10px;
+ border:1px solid #ccd5e0;
+ border-radius:9px;
+ background:#fff;
+ color:#182235
+}
+.gcm-page button{cursor:pointer}
+.gcm-page input{width:100%}
+.gcm-nav{
+ display:flex;
+ flex-wrap:wrap;
+ gap:6px
+}
+.gcm-page button[aria-current=true]{
+ background:#0866ff;
+ color:#fff
+}
+.gcm-page h1{font-size:23px}
+.gcm-card{
+ background:white;
+ border-radius:12px;
+ padding:13px;
+ margin:9px 0;
+ overflow-wrap:anywhere
+}
+.gcm-card img{
+ width:92px;
+ height:76px;
+ object-fit:cover;
+ border-radius:8px;
+ float:right;
+ margin-left:10px
+}
+.gcm-card:after{
+ content:'';
+ display:block;
+ clear:both
+}
+.gcm-card button,
+.gcm-card a{
+ margin:6px 8px 0 0;
+ display:inline-block
+}
+.gcm-card audio{
+ width:100%;
+ margin-top:10px
+}
+.gcm-page.gcm-dark,
+.gcm-dark .gcm-header,
+.gcm-dark .gcm-card,
+.gcm-dark button,
+.gcm-dark input,
+.gcm-dark select{
+ background:#19202c;
+ color:#f3f5fa
+}
+.gcm-dark a{color:#91baff}
+#grb-social-header .grb-tabs{
+ grid-template-columns:repeat(5,minmax(0,1fr))!important
+}
+#grb-social-header [data-gcm-hidden]{
+ display:none!important
+}
+#grbPostComposer .grbp-avatar{
+ cursor:pointer
+}
+.gcm-home-tools{
+ display:flex;
+ flex-wrap:wrap;
+ gap:6px;
+ padding:8px;
+ background:var(--gs-card,#fff);
+ border-radius:10px
+}
+.gcm-home-tools a{
+ font:inherit;
+ font-size:13px;
+ color:#0866ff;
+ text-decoration:none;
+ padding:8px;
+ border:1px solid #dce2ea;
+ border-radius:8px
+}
