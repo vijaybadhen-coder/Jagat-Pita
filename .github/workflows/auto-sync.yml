@@ -7,6 +7,7 @@ on:
       - "grb-complete*"
       - "index.html"
       - "bani.html"
+      - "granth-reader.html"
       - "sw.js"
       - ".github/workflows/auto-sync.yml"
   workflow_dispatch:
