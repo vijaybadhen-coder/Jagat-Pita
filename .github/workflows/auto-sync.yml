@@ -6,6 +6,7 @@ on:
     paths:
       - "grb-complete*"
       - "index.html"
+      - "bani.html"
       - "sw.js"
       - ".github/workflows/auto-sync.yml"
   workflow_dispatch:

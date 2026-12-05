@@ -6,6 +6,22 @@
 <meta name="theme-color" content="#0866ff">
 <title>श्री गुरु रविदास जी की अमृत बाणी</title>
 <link rel="stylesheet" href="./grb-bani-master.css">
+
+<script id="grb-full-granth">
+window.addEventListener("click", function(e) {
+  const b = e.target.closest("button,a");
+  if (!b) return;
+
+  if (b.textContent.includes("संपूर्ण ग्रंथ")) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    location.href =
+      "https://www.gururavidassji.com/assets/pdf/05_amrit_bani_punjabi.pdf";
+  }
+}, true);
+</script>
+
 </head>
 <body>
 
