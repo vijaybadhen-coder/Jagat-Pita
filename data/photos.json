@@ -1,6 +1,39 @@
 {
-  "updated": "2026-12-17T01:18:37.281723+00:00",
+  "updated": "2026-12-17T07:18:11.735562+00:00",
   "items": [
+    {
+      "id": "192824172",
+      "title": "Ravidas, detail of a painting of Kabir with Ravidas, Mughal, 1625 (cropped).jpg",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Ravidas%2C_detail_of_a_painting_of_Kabir_with_Ravidas%2C_Mughal%2C_1625_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "url": "https://commons.wikimedia.org/wiki/File:Ravidas,_detail_of_a_painting_of_Kabir_with_Ravidas,_Mughal,_1625_(cropped).jpg",
+      "published": "2026-05-26T14:18:40Z",
+      "artist": "Unknown authorUnknown author",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "id": "185388364",
+      "title": "The incomplete painting of Guru Ravidas by Sobha Singh.png",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/1/19/The_incomplete_painting_of_Guru_Ravidas_by_Sobha_Singh.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "url": "https://commons.wikimedia.org/wiki/File:The_incomplete_painting_of_Guru_Ravidas_by_Sobha_Singh.png",
+      "published": "2026-03-02T22:17:12Z",
+      "artist": "BhairavB",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "id": "184455081",
+      "title": "Guru ravidas dharmshala village chakohi.jpg",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Guru_ravidas_dharmshala_village_chakohi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "url": "https://commons.wikimedia.org/wiki/File:Guru_ravidas_dharmshala_village_chakohi.jpg",
+      "published": "2026-02-19T03:45:12Z",
+      "artist": "ਸਨੀ ਵਰਮਾ",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "Wikimedia Commons"
+    },
     {
       "id": "175281818",
       "title": "Khalsa Day Celebrtion ar Guru Ravidass Gurdwara, Burlington.jpg",
@@ -10,6 +43,17 @@
       "artist": "Peter McCusker",
       "license": "CC0",
       "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "id": "172718328",
+      "title": "Ravidas, detail from an illustrated manuscript, ca.1715 (cropped).jpg",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Ravidas%2C_detail_from_an_illustrated_manuscript%2C_ca.1715_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "url": "https://commons.wikimedia.org/wiki/File:Ravidas,_detail_from_an_illustrated_manuscript,_ca.1715_(cropped).jpg",
+      "published": "2025-08-16T02:32:55Z",
+      "artist": "Unknown authorUnknown author",
+      "license": "Public domain",
+      "licenseUrl": "",
       "source": "Wikimedia Commons"
     },
     {
