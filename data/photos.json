@@ -1,6 +1,39 @@
 {
-  "updated": "2026-12-24T19:02:27.749543+00:00",
+  "updated": "2026-12-25T01:23:07.123610+00:00",
   "items": [
+    {
+      "id": "192824172",
+      "title": "Ravidas, detail of a painting of Kabir with Ravidas, Mughal, 1625 (cropped).jpg",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Ravidas%2C_detail_of_a_painting_of_Kabir_with_Ravidas%2C_Mughal%2C_1625_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "url": "https://commons.wikimedia.org/wiki/File:Ravidas,_detail_of_a_painting_of_Kabir_with_Ravidas,_Mughal,_1625_(cropped).jpg",
+      "published": "2026-05-26T14:18:40Z",
+      "artist": "Unknown authorUnknown author",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "id": "185388364",
+      "title": "The incomplete painting of Guru Ravidas by Sobha Singh.png",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/1/19/The_incomplete_painting_of_Guru_Ravidas_by_Sobha_Singh.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "url": "https://commons.wikimedia.org/wiki/File:The_incomplete_painting_of_Guru_Ravidas_by_Sobha_Singh.png",
+      "published": "2026-03-02T22:17:12Z",
+      "artist": "BhairavB",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "id": "184455081",
+      "title": "Guru ravidas dharmshala village chakohi.jpg",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Guru_ravidas_dharmshala_village_chakohi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "url": "https://commons.wikimedia.org/wiki/File:Guru_ravidas_dharmshala_village_chakohi.jpg",
+      "published": "2026-02-19T03:45:12Z",
+      "artist": "ਸਨੀ ਵਰਮਾ",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "Wikimedia Commons"
+    },
     {
       "id": "175281818",
       "title": "Khalsa Day Celebrtion ar Guru Ravidass Gurdwara, Burlington.jpg",
@@ -13,12 +46,34 @@
       "source": "Wikimedia Commons"
     },
     {
+      "id": "154141663",
+      "title": "Detail of Ravidas from a painting of Bhagat Ravidas the shoemaker meeting a Brahmin, with his wife in the doorway, ca.1780.jpg",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/0/01/Detail_of_Ravidas_from_a_painting_of_Bhagat_Ravidas_the_shoemaker_meeting_a_Brahmin%2C_with_his_wife_in_the_doorway%2C_ca.1780.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "url": "https://commons.wikimedia.org/wiki/File:Detail_of_Ravidas_from_a_painting_of_Bhagat_Ravidas_the_shoemaker_meeting_a_Brahmin,_with_his_wife_in_the_doorway,_ca.1780.jpg",
+      "published": "2024-10-21T15:28:05Z",
+      "artist": "Unknown authorUnknown author",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "source": "Wikimedia Commons"
+    },
+    {
       "id": "127510323",
       "title": "Guru Ravidas.jpg",
       "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Guru_Ravidas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
       "url": "https://commons.wikimedia.org/wiki/File:Guru_Ravidas.jpg",
       "published": "2023-01-07T19:00:47Z",
       "artist": "Mayank.teenu",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "id": "123069809",
+      "title": "Upendra Ravidas.jpg",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Upendra_Ravidas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "url": "https://commons.wikimedia.org/wiki/File:Upendra_Ravidas.jpg",
+      "published": "2022-09-17T03:51:50Z",
+      "artist": "Upendra Ravidas",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "source": "Wikimedia Commons"
@@ -76,6 +131,17 @@
       "artist": "Amoster",
       "license": "CC BY 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "id": "18378382",
+      "title": "ShriGuruRavidasJikijai.png",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/3/38/ShriGuruRavidasJikijai.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "url": "https://commons.wikimedia.org/wiki/File:ShriGuruRavidasJikijai.png",
+      "published": "2012-02-14T09:44:06Z",
+      "artist": "Ravidassia\n\nderivative work:  Phoenix7777 (talk)",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "source": "Wikimedia Commons"
     },
     {
